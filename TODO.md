@@ -8796,8 +8796,8 @@ chains C7b to C7 to C6), `common-of-st-peter` (Peter in Chains; its source point
 Michael (05-08) lacked its `v.` marker and had a typo ("The was"), fixed. Tests in
 `tests/hours/prime-proper-lectio.test.ts`.
 
-Not authored, by design: Holy Family (`Tempora/Epi1-0`) and St. Joseph the Worker (`Sancti/05-01r`) aren't
-modeled in this calendar; the vigil Common has no `[Lectio Prima]` in the reference, so it keeps the season or per-annum
+Not authored, by design: St. Joseph the Worker (`Sancti/05-01r`) isn't modeled in this calendar (Holy Family
+(`Tempora/Epi1-0`) was added later, 2026-11-29, see the entry at the bottom); the vigil Common has no `[Lectio Prima]` in the reference, so it keeps the season or per-annum
 reading. The angel Common is this app's own category (`common-of-an-angel`); the reference has no angel
 Commune file, and St. Michael (Sept 29) has no `[Lectio Prima]`, so it also keeps the season or per-annum reading.
 The Vigil of the Epiphany (Jan 5) is a separate entry below.
@@ -8916,8 +8916,8 @@ to the day it announces and inserted after the date heading, ahead of the fixed 
   placeholder for the moveable slot, shipped as visible text in 132 files. Removed, with a regression test
   over every day of the year.
 
-Open: if the Feast of the Holy Family is ever added, its martyrology entry (Latin and English are in
-`Mobile.txt` under `Nat2-0`) belongs in the same file, anchored to the first Sunday after Epiphany.
+Done 2026-11-29: the Holy Family's `Nat2-0` entry is in `data/calendar/moveable-announcements.yml`, anchored to
+the first Sunday on or after Jan 7 (the feast was added to the calendar).
 
 
 ### St. Mary of Egypt authored from Paul the Deacon's Latin Life (2026-10-14)
@@ -9071,3 +9071,34 @@ St. Francis of Paola.
   got the new one. For the other six it stayed on the first half.
 - `tests/hours/matins.test.ts` checks every ferial weekday has one psalm section per group and no repeated
   antiphon, and that 2026-11-13 frames both halves of Ps 88 and 103 differently.
+
+### Seasonal and temporal-feast Matins invitatories (2026-11-29)
+
+- Reported: Advent I showed the plain Sunday invitatory. No season had an invitatory authored at all, and a
+  test comment recorded the gap as an intended fallthrough. A year-long diff of every day's Matins invitatory
+  against the live reference engine (Monastic Tridentinum 1617) found the rest.
+- Authored (Latin and English, `matins-invitatory` in the season or feast file): Advent I-II ("Regem
+  ventúrum"), Advent III-IV ("Prope est jam", file `advent-3.yml`, chosen from Advent III Sunday on by
+  `seasonalInvitatoryKeys` in `hours/matins.ts`), Lent Sundays only ("Non sit vobis", Lenten weekdays keep the
+  weekday cycle), Passiontide, Paschaltide, Septuagesima/Sexagesima/Quinquagesima, the Vigils of Christmas and
+  Epiphany, Ascension, Pentecost, Trinity, Corpus Christi, Sacred Heart.
+- Paschaltide: a proper or Common invitatory with no Paschal text of its own takes a single closing "allelúia"
+  (`withPaschaltideAlleluia`, now exported); the martyr Commons (martyr, martyr-bishop, several martyrs,
+  pope-martyrs) have their own Paschal text, "Exsúltent in Dómino sancti" (`matins-invitatory/~-paschaltide`).
+- What is left in that diff is saint-versus-feria differences from this calendar's own choices, left alone.
+  Only the Matins invitatory was diffed; the other hours and parts are not yet.
+
+### Holy Family and the Seven Sorrows of Passion Week added (2026-11-29)
+
+- Two later feasts the merged calendar takes from the Divino Afflatu track, both Duplex majus in the source's
+  default `[Rank]` (the 1960 variants are not followed). Holy Family: the Sunday within the Epiphany octave
+  (`Tempora/Epi1-0`), new anchor kind `sunday-on-or-after` (first Sunday on or after Jan 7), displaces
+  `post-epiphany-1`, which is commemorated. Seven Sorrows: Friday of Passion Week, Easter -9
+  (`Tempora/Quad5-5`), a different formulary from Sept 15, commemorates the feria; St. Joseph (Mar 19) beats it.
+- Full offices from the source, Latin and English, in `data/{la,en}/propers/holy-family.yml` and
+  `seven-sorrows-in-passion-week.yml`: collect, Matins hymn, invitatory, psalmody with antiphons, Nocturn 2/3
+  readings, Lauds, Prime, Sext, None, Vespers, both Magnificat antiphons, hymn doxology. Terce has no chapter
+  of its own in either source. Nocturn 1 is the Bible plan, as everywhere. The Seven Sorrows' ferial Lectio9 is
+  not carried. Both are in `ALWAYS_OVERRIDE_TEMPORAL_IDS`; Holy Family has its martyrology announcement.
+- Tests: `tests/calendar/holy-family-and-seven-sorrows.test.ts`; `day-label.test.ts` (Friday of Passion Week
+  is now the Seven Sorrows) and `lauds.test.ts` (St. John Damascene moved to 2031-03-27) re-pointed.
