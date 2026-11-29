@@ -97,8 +97,11 @@ import {
   openingAntiphon,
   substituteName,
   officeWinnerEffectiveRank,
+  withPaschaltideAlleluia,
 } from './resolve-common';
 import { getSaintRecord } from '../calendar/feasts';
+import { adventStart } from '../calendar/temporal';
+import { addDays } from '../calendar/date-math';
 import { lookupPart, lookupPartTiered } from './resolve-part';
 import { getTemporalFeastRecord } from '../calendar/temporal-feasts';
 import { getBiblePlanReadings } from '../propers/bible-plan';
@@ -317,6 +320,23 @@ function psalmRefParts(refs: PsalmRef[]): ResolvedPart[] {
   }));
 }
 
+/** The seasonal invitatory key(s) tried before the weekday cycle
+ * (Psalterium/Special/Matutinum Special.txt's `Invit Adv`/`Adv3`/`Quad`/
+ * `Quad5`/`Pasch`, chosen by `gettempora`). Advent III-IV has its own
+ * antiphon; Lent's applies to Sundays only (Lenten weekdays keep the plain
+ * weekday cycle, live-verified 2026-11-29); Passiontide and Paschaltide
+ * apply every day. */
+function seasonalInvitatoryKeys(day: LiturgicalDay): string[] {
+  const suffix = seasonalOfficeSuffix(day.season);
+  if (!suffix) return [];
+  if (suffix === 'lent') return day.weekday === 'sunday' ? [suffix] : [];
+  if (suffix === 'advent') {
+    const year = Number(day.date.slice(0, 4));
+    return day.date >= addDays(adventStart(year), 14) ? ['advent-3'] : [suffix];
+  }
+  return [suffix];
+}
+
 /** The invitatory antiphon's own text — same override > octave > Common-
  * category > seasonal > ferial precedence as `resolveMatinsHymn`. The
  * octave tier was originally omitted here on the reasoning that no
@@ -361,18 +381,21 @@ function resolveMatinsInvitatoryText(day: LiturgicalDay): ResolvedText {
   // The plain `{Antiphona ex Psalterio secundum tempora}` weekday cycle
   // (Psalterium/Special/Matutinum Special.txt's "Invit Trid_" block); Monday's
   // text lives at the unsuffixed `antiphon` key.
-  const seasonSuffix = seasonalOfficeSuffix(day.season);
   const found = lookupPartTiered({
     day,
     hour: 'matins',
     part: 'invitatory',
-    temporalKeys: [seasonSuffix, day.weekday === 'monday' ? 'antiphon' : `antiphon-${day.weekday}`].filter((k): k is string => !!k),
+    temporalKeys: [...seasonalInvitatoryKeys(day), day.weekday === 'monday' ? 'antiphon' : `antiphon-${day.weekday}`],
   });
   const winner = resolveOfficeWinner(day);
   const saint = winner.kind === 'sanctoral' ? getSaintRecord(winner.id) : undefined;
   // Common-of-a-Holy-Woman's own invitatory antiphon is a name template
   // ("beátæ N..") -- see matins-invitatory-common-of-a-holy-woman.yml.
-  return found && found.tier === 'common' && saint?.invitatoryName ? substituteName(found.text, saint.invitatoryName) : (found?.text ?? { text: {}, status: { la: 'missing', en: 'missing' } });
+  const text = found && found.tier === 'common' && saint?.invitatoryName ? substituteName(found.text, saint.invitatoryName) : (found?.text ?? { text: {}, status: { la: 'missing', en: 'missing' } });
+  // Paschaltide: a proper or Common antiphon with no Paschal text of its own
+  // takes the single closing "allelúia" (the reference engine's postprocess_ant,
+  // live-verified 2026-11-29 on St. Monica and the Common of a Confessor).
+  return found && (found.tier === 'proper' || found.tier === 'common') && !found.paschalFile ? withPaschaltideAlleluia(text, day) : text;
 }
 
 /** The Invitatory (Ps 94) — real practice interleaves its antiphon as a

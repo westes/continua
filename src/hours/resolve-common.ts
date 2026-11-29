@@ -697,7 +697,7 @@ function appendPaschaltideAlleluia(resolved: ResolvedText): ResolvedText {
   const text: Partial<Record<string, string>> = { ...resolved.text };
   for (const [lang, suffix] of Object.entries(suffixByLang)) {
     const t = text[lang];
-    if (!t || /allelú?ia\.?\s*$/i.test(t)) {
+    if (!t || /allelú?[ij]a\.?\)?\.?\s*$/i.test(t)) {
       continue;
     }
     text[lang] = `${t.replace(/\.\s*$/, '')}, ${suffix}.`;
@@ -709,7 +709,7 @@ function appendPaschaltideAlleluia(resolved: ResolvedText): ResolvedText {
  * Paschaltide and there's real text to append it to — the shared guard
  * both resolveMinorHourAntiphon's Common fallback and getBenedictusAntiphon
  * use, so neither has to repeat the two checks inline. */
-function withPaschaltideAlleluia(resolved: ResolvedText, day: LiturgicalDay): ResolvedText {
+export function withPaschaltideAlleluia(resolved: ResolvedText, day: LiturgicalDay): ResolvedText {
   if (!PASCHALTIDE_SEASONS.has(day.season)) {
     return resolved;
   }

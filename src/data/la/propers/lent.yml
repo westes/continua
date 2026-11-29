@@ -218,3 +218,9 @@ vespers-versicle:
     V. Ángelis suis Deus mandávit de te.
     R. Ut custódiant te in ómnibus viis tuis.
   status: verified
+
+# Matins invitatory antiphon: Lent Sundays only (reference `Invit Quad`); Lent weekdays keep the plain weekday cycle. Verified against Divinum Officium
+# (Monastic Tridentinum 1617), 2026-11-29.
+matins-invitatory:
+  text: "Non sit vobis vanum mane súrgere ante lucem: * Quia promísit Dóminus corónam vigilántibus."
+  status: verified

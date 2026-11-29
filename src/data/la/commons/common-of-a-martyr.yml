@@ -530,3 +530,9 @@ vespers-psalmody:
     - psalms:
         - 115
       antiphon: Volo Pater, * ut ubi ego sum, illic sit et miníster meus.
+
+# Paschaltide Matins invitatory antiphon (reference Commune/C2p; C2a/C3/C3b take it too).
+# Live-verified against Divinum Officium (Monastic Tridentinum 1617), 2026-11-29.
+matins-invitatory/~-paschaltide:
+  text: "Exsúltent in Dómino sancti, * Allelúia."
+  status: verified

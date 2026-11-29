@@ -61,11 +61,9 @@ describe('resolveOrdo("matins", ...) ferial (1-nocturn) branch', () => {
     expect(ordo.parts[3]).toMatchObject({ kind: 'section-heading', label: 'Invitatory' });
     expect(ordo.parts[4]).toMatchObject({ kind: 'psalm', psalmNumber: 94 });
     const invitatoryAntiphon = (ordo.parts[4] as { antiphon?: { text: Record<string, string> } }).antiphon;
-    // FERIAL_DATE is a Tuesday — its own weekday-specific invitatory
-    // antiphon (see hours/matins.ts's resolveMatinsInvitatoryText), not
-    // Monday's "Veníte" text every weekday used to share before the
-    // weekday cycle was built (2026-09-06).
-    expect(invitatoryAntiphon?.text.la).toContain('Jubilémus Deo');
+    // FERIAL_DATE is a Tuesday in Advent I: Advent's own seasonal invitatory
+    // outranks the weekday cycle (live-verified 2026-11-29).
+    expect(invitatoryAntiphon?.text.la).toContain('Regem ventúrum Dóminum');
     // Real practice repeats the invitatory antiphon between verse groups —
     // deliberately not modeled that way here (see hours/matins.ts's own
     // header): confirm there's exactly one standalone repeat, not several.
@@ -1192,10 +1190,9 @@ describe('resolveOrdo("matins", ...) Common-of-an-Apostle hymn + invitatory (202
     // ferial one -- season outranks weekday in resolveMatinsHymn's own
     // precedence, same as everywhere else.
     expect(hymnLatin(FERIAL_DATE)).toContain('Verbum supérnum, pródiens');
-    // Advent has no seasonal invitatory antiphon authored, so this falls
-    // through to Tuesday's own weekday text (see hours/matins.ts's
-    // resolveMatinsInvitatoryText and its 2026-09-06 weekday-cycle fix).
-    expect(invitatoryFullLatin(FERIAL_DATE)).toContain('Jubilémus Deo');
+    // Advent's own seasonal invitatory outranks Tuesday's weekday text
+    // (live-verified against the reference engine, 2026-11-29).
+    expect(invitatoryFullLatin(FERIAL_DATE)).toContain('Regem ventúrum Dóminum');
     expect(invitatoryFullLatin(FERIAL_DATE)).not.toContain('Regem Apostolórum');
   });
 });
@@ -1341,7 +1338,7 @@ describe('Matins invitatory for saints on a Common with no per-saint invitatory'
     ['2026-10-08', 'St. Bridget (widow)', 'Laudémus Deum nostrum'],
     ['2027-03-06', 'Ss. Perpetua and Felicity (several women martyrs)', 'Laudémus Deum nostrum'],
     // Duplex: full antiphon, with the name template filled in.
-    ['2026-05-04', 'St. Monica (widow)', 'In confessióne beátæ Mónicæ.'],
+    ['2026-05-04', 'St. Monica (widow)', 'In confessióne beátæ Mónicæ, allelúia.'],
     ['2026-10-24', 'St. Raphael (angel)', 'Regem Archangelórum'],
     ['2026-10-18', 'St. Luke (evangelist)', 'Regem Apostolórum'],
     ['2026-02-07', 'St. Romuald (abbot)', 'Regem Confessórum'],
@@ -1404,5 +1401,49 @@ describe('Matins psalms across the All Saints octave', () => {
     expect(idx.every((i) => i >= 0)).toBe(true);
     expect([...idx].sort((a, b) => a - b)).toEqual(idx);
     expect(text).not.toContain('Laudem dícite');
+  });
+});
+
+describe('resolveOrdo("matins", ...) seasonal invitatory antiphons (live-verified 2026-11-29)', () => {
+  function invit(date: string): string | undefined {
+    const ordo = resolveOrdo('matins', date);
+    const parts = ordo.parts.filter((p) => p.kind === 'antiphon') as { text: { text: Record<string, string> } }[];
+    return parts[0]?.text.text.la;
+  }
+  it.each([
+    ['Advent I Sunday', '2026-11-29', 'Regem ventúrum Dóminum'],
+    ['Advent II Sunday', '2026-12-06', 'Regem ventúrum Dóminum'],
+    ['Advent III Sunday', '2026-12-13', 'Prope est jam Dóminus'],
+    ['Advent III Wednesday', '2026-12-16', 'Prope est jam Dóminus'],
+    ['Vigil of Christmas', '2026-12-24', 'Hódie sciétis quia véniet Dóminus'],
+    ['Septuagesima Sunday', '2027-02-07', 'Præoccupémus fáciem Dómini'],
+    ['Lent I Sunday', '2027-02-21', 'Non sit vobis vanum mane súrgere'],
+    ['Lent weekday keeps the weekday cycle', '2027-03-02', 'Jubilémus Deo'],
+    ['Passion Sunday', '2027-03-14', 'Hódie, si vocem Dómini audiéritis'],
+    ['Passiontide Tuesday', '2027-03-16', 'Hódie, si vocem Dómini audiéritis'],
+    ['Easter Sunday', '2027-03-28', 'Surréxit Dóminus vere'],
+    ['Easter Monday', '2027-03-29', 'Surréxit Dóminus vere'],
+    ['Pentecost', '2027-05-16', 'Spíritus Dómini replévit'],
+    ['Trinity Sunday', '2027-05-23', 'Deum verum, unum in Trinitáte'],
+    ['Corpus Christi', '2027-05-27', 'Christum Regem adorémus dominántem'],
+  ])('%s (%s)', (_label, date, expected) => {
+    expect(invit(date)).toContain(expected);
+  });
+});
+
+describe('resolveOrdo("matins", ...) Paschaltide invitatory antiphons (live-verified 2026-11-29)', () => {
+  function invit(date: string): string | undefined {
+    const ordo = resolveOrdo('matins', date);
+    const parts = ordo.parts.filter((p) => p.kind === 'antiphon') as { text: { text: Record<string, string> } }[];
+    return parts[0]?.text.text.la;
+  }
+  it('a Common antiphon takes the single closing allelúia (St. Monica, 2027-05-04)', () => {
+    expect(invit('2027-05-04')).toMatch(/Mónicæ, allelúia\.$/);
+  });
+  it('a martyr Common has its own Paschal text, not the plain one (2026-04-14)', () => {
+    expect(invit('2026-04-14')).toContain('Exsúltent in Dómino sancti');
+  });
+  it('an antiphon already carrying a parenthetical Allelúia is not doubled (2027-04-07)', () => {
+    expect(invit('2027-04-07')).not.toMatch(/\), allelúia/);
   });
 });
