@@ -1,0 +1,25 @@
+# The Holy Family of Jesus, Mary and Joseph: the Sunday within the Octave of
+# the Epiphany (the first Sunday on or after Jan 7). Instituted 1893 (Leo
+# XIII), extended to the whole Church 1921 (Benedict XV) -- added here as one
+# of the later feasts the merged calendar takes from the Divino Afflatu track.
+# Source: web/www/horas/Latin/Tempora/Epi1-0.txt, whose default [Rank] is
+# "Duplex majus;;5.61" (the 1960 variant raises it to Duplex II classis and
+# drops the Sunday's commemoration -- not followed). It displaces `post-
+# epiphany-1`, the Sunday within the octave, which the source commemorates
+# ([Commemoratio], Epi1-0a's collect), so the displaced Sunday is not
+# suppressed. See `anchor.kind: sunday-on-or-after` in calendar/anchors.ts.
+id: holy-family
+name: "The Holy Family of Jesus, Mary and Joseph"
+nameLa: "Sancta Familia Jesu, Mariæ, Joseph"
+titleName: "Holy Family"
+titleNameLa: "Sancta Familia"
+rank: duplex-majus
+anchor:
+  kind: sunday-on-or-after
+  month: 1
+  day: 7
+  # When Jan 6 is a Sunday the next Sunday is Jan 13, the Octave Day of the
+  # Epiphany, which keeps its day; the feast is anticipated to Saturday Jan 12
+  # (live-verified in the Divino Afflatu 1939/1954 tracks, 2030 and 2036).
+  lastDay: 12
+firstVespers: true

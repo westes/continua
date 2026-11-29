@@ -195,6 +195,11 @@ export const ALWAYS_OVERRIDE_TEMPORAL_IDS = new Set([
   'prayer-on-the-mount-of-olives',
   'commemoration-of-the-passion',
   'precious-blood-in-lent',
+  // Later feasts taken from the Divino Afflatu track: the Holy Family
+  // (Sunday in the Epiphany octave, Tempora/Epi1-0) and the Seven Sorrows on
+  // the Friday of Passion Week (Tempora/Quad5-5).
+  'holy-family',
+  'seven-sorrows-in-passion-week',
   'ascension',
   'pentecost-sunday',
   'corpus-christi',

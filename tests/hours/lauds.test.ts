@@ -237,7 +237,7 @@ describe('resolveOrdo("lauds", ...)', () => {
     // Live-verified 2026-08-26 to be Common-of-a-Confessor-Bishop's own
     // content -- see lauds-capitulum-common-of-a-confessor-doctor.yml's
     // header.
-    const ordo = resolveOrdo('lauds', '2026-03-27');
+    const ordo = resolveOrdo('lauds', '2031-03-27');
     const chapter = ordo.parts.find((p) => p.kind === 'chapter');
     expect(chapter?.kind === 'chapter' ? chapter.text.citation?.en : undefined).toBe('Sir 44:16-17');
     const hymn = ordo.parts.find((p) => p.kind === 'hymn');

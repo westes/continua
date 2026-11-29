@@ -6,8 +6,7 @@
 # 1955 and 1960 variants are deliberately not used. `anchor` is the announced
 # day (the day the text is *about*), same shape as data/calendar/temporal-feasts/*.yml.
 # Nat1-0 (Holy Name) is a fixed-date feast here (Jan 2), so it is the Holy
-# Name feast's own generated announcement instead. Not carried over: Nat2-0 (Holy Family -- not in
-# this calendar), Defuncti
+# Name feast's own generated announcement instead. Not carried over: Defuncti
 # (hours/all-souls.ts has its own intro), DefunctiM, Nativity (12-25.yml).
 entries:
   - id: Adv1-0
@@ -157,4 +156,10 @@ the Resurrection of our Saviour Jesus Christ according to the flesh."
     text:
       la: "Festum Dómini nostri Jesu Christi Regis."
       en: "The Feast of our Lord Jesus Christ the King."
+    status: { la: verified, en: verified }
+  - id: Nat2-0
+    anchor: {kind: sunday-on-or-after, month: 1, day: 7}
+    text:
+      la: "Festum sanctæ Famíliæ Jesu, Maríæ, Joseph; ex qua Christiánis famíliis sanctíssima proponúntur exémpla, et opportúna invocántur auxília."
+      en: "The Feast of the Holy Family of Jesus, Mary, and Joseph, by which a most holy example is afforded to Christian families who properly invoke their aid."
     status: { la: verified, en: verified }

@@ -26,6 +26,8 @@ export type MovableAnchor =
   | { kind: 'easter'; offset: number }
   | { kind: 'nth-sunday-of-month'; month: number; nth: number } // nth: 1-4, or -1 for "last"
   | { kind: 'nth-sunday-of-advent'; nth: number } // nth: 1-4 (Advent always has exactly 4 Sundays)
+  // The first Sunday on or after a civil date (the Sunday within the Epiphany octave: on or after Jan 7). `lastDay`, when set, is the latest day of that month the feast may fall on: a Sunday past it is anticipated to `lastDay` itself (Holy Family on Saturday Jan 12 when the Sunday would be Jan 13, the Octave Day).
+  | { kind: 'sunday-on-or-after'; month: number; day: number; lastDay?: number }
   | { kind: 'fixed-date'; month: number; day: number }; // a plain civil-calendar date, not itself Easter- or Advent-anchored (e.g. the Circumcision, Jan 1)
 
 export interface TemporalFeastRecord {

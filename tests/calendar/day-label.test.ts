@@ -515,7 +515,8 @@ describe('getDayLabel — Passiontide (Passion Sunday through Holy Saturday)', (
   ])('%s has its own distinct name starting with "%s", not a generic weekday-in-Passiontide phrase', (date, expectedName) => {
     const day = resolveDay(date);
     const label = getDayLabel(day);
-    if (day.winner.kind === 'temporal') {
+    // The Friday is the Seven Sorrows (a movable feast over the feria), whose own label wins.
+    if (day.winner.kind === 'temporal' && day.winner.id !== 'seven-sorrows-in-passion-week') {
       expect(label.en?.startsWith(expectedName)).toBe(true);
     }
     expect(label.en).not.toMatch(/in Passiontide/);

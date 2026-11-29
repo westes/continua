@@ -224,7 +224,7 @@ describe('seasonal Sundays, Prime capitulum, Saturday First Vespers, Epiphany oc
   it('apostle First Vespers has its own versicle', () => {
     expect(lat('vespers', '2027-06-28')).toContain('In omnem terram');
   });
-  it('Epiphany on a Sunday (2030): Jan 12 is the 7th octave day with its own Benedictus antiphon', () => {
-    expect(lat('lauds', '2030-01-12')).toContain('Maniféste magnum');
+  it('Epiphany on a Sunday (2030): Holy Family is anticipated to Jan 12 and has its own Benedictus antiphon', () => {
+    expect(lat('lauds', '2030-01-12')).toContain('Illúmina nos');
   });
 });

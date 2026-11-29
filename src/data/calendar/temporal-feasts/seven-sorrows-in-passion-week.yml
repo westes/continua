@@ -1,0 +1,18 @@
+# The Seven Sorrows of the Blessed Virgin Mary on the Friday of Passion Week
+# (Easter -9), instituted by Benedict XIII in 1727 -- added here as one of the
+# later feasts the merged calendar takes from the Divino Afflatu track. Source:
+# web/www/horas/Latin/Tempora/Quad5-5.txt, whose default [Rank] is "Duplex
+# majus;;4" (the 1960 variant reduces it to a commemoration -- not followed).
+# A different formulary from the September 15 feast (`seven-sorrows-of-the-
+# bvm`). It displaces the plain feria (`friday-passion-week`), which the
+# source commemorates ([Commemoratio 2]/[Commemoratio 3]).
+id: seven-sorrows-in-passion-week
+name: "The Seven Sorrows of the Blessed Virgin Mary"
+nameLa: "Septem Dolores Beatæ Mariæ Virginis"
+titleName: "Seven Sorrows"
+titleNameLa: "Septem Dolores"
+rank: duplex-majus
+anchor:
+  kind: easter
+  offset: -9
+firstVespers: true

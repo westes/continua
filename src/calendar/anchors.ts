@@ -33,6 +33,12 @@ export function dateForAnchor(year: number, anchor: MovableAnchor): string {
     }
     case 'nth-sunday-of-advent':
       return addDays(adventStart(year), 7 * (anchor.nth - 1));
+    case 'sunday-on-or-after':
+    {
+      const sunday = sundayOnOrAfter(toIsoDate({ year, month: anchor.month, day: anchor.day }));
+      const limit = anchor.lastDay === undefined ? undefined : toIsoDate({ year, month: anchor.month, day: anchor.lastDay });
+      return limit !== undefined && sunday > limit ? limit : sunday;
+    }
     case 'fixed-date':
       return toIsoDate({ year, month: anchor.month, day: anchor.day });
   }
