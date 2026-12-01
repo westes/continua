@@ -9102,3 +9102,25 @@ St. Francis of Paola.
   not carried. Both are in `ALWAYS_OVERRIDE_TEMPORAL_IDS`; Holy Family has its martyrology announcement.
 - Tests: `tests/calendar/holy-family-and-seven-sorrows.test.ts`; `day-label.test.ts` (Friday of Passion Week
   is now the Seven Sorrows) and `lauds.test.ts` (St. John Damascene moved to 2031-03-27) re-pointed.
+
+### Ferial Matins: closing versicle (2026-12-01)
+
+- A plain ferial (one-nocturn) Matins now closes its psalmody with a versicle, after the last psalm's antiphon
+  and before the readings. The 2026-09-02 note that called the source's versicle inert was about the
+  *mid-nocturn* placement only; the reference engine does show one at the end (live-verified).
+- Data: `data/hours/matins-ferial-versicles.yml`. Seasonal where the source gives one: Advent, Christmastide,
+  Epiphany (to Jan 13), Lent (from its first Sunday; Ash Wednesday to the Saturday after takes the weekday's),
+  Passiontide, Eastertide, three per season by weekday slot (Mon/Thu, Tue/Fri, Wed/Sat), and the Dec 24 Vigil's
+  own. Everything else (Septuagesima, post-Epiphany, Trinitytide) takes the weekday's own. None in the Triduum.
+  Selection is `ferialClosingVersicle` in `hours/matins.ts`, on both the plain and the named-override ferial paths.
+- Temporal feasts with their own versicle come first: the Ascension (Thu/Fri/Sat = Nocturn 1/2/3's), the Pentecost
+  octave (one all week; Ember Wednesday its formulary's own), the Corpus Christi octave (Mon-Sat on slots 1-3),
+  the Holy Name. Christmastide always closes on its first versicle (live-checked on Dec 30, Jan 1, Jan 5 across
+  weekdays), so the Circumcision needs no entry of its own.
+- Checked against the live engine over 384 one-nocturn days (2026-2028). Deliberately not followed: the engine
+  closes a simplex saint's day (and a Marian Saturday, and days in an octave where a saint wins) on that saint's
+  Common's versicle, whereas this app's ferial-path saint days keep the ferial closing; the engine gives the
+  Pentecost Ember Friday/Saturday and the Corpus Christi Monday/Tuesday no versicle and the Corpus Christi
+  Wednesday the Friday's, which are engine quirks; the engine's Jan 2 is St. Stephen's octave, not the Holy Name.
+- Tests: `tests/hours/matins.test.ts` "ferial Matins: closing versicle"; two older no-versicle assertions
+  re-pointed to "one versicle, after the last psalm".
