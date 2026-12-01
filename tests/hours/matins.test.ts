@@ -99,11 +99,14 @@ describe('resolveOrdo("matins", ...) ferial (1-nocturn) branch', () => {
         expect(p.antiphon.text.en).toBeTruthy();
       }
     }
-    // No versicle anywhere in the psalmody (fixed 2026-09-02) — the
-    // source's embedded mid-list V./R. line is live-verified inert; the
-    // real single-nocturn ferial office runs straight to the Capitulum.
-    const nocturnVersicles = ordo.parts.slice(5).filter((p) => p.kind === 'versicle');
-    expect(nocturnVersicles).toHaveLength(0);
+    // No versicle *between* psalms (fixed 2026-09-02); the one versicle sits
+    // after the last psalm and its antiphon, closing the psalmody
+    // (2026-12-01, live-verified).
+    const tail = ordo.parts.slice(5);
+    const lastPsalm = tail.map((p) => p.kind).lastIndexOf('psalm');
+    const versicleIdx = tail.map((p, i) => (p.kind === 'versicle' ? i : -1)).filter((i) => i >= 0);
+    expect(versicleIdx).toHaveLength(1);
+    expect(versicleIdx[0]).toBeGreaterThan(lastPsalm + 1);
   });
 
   it('gives each half of a split ferial psalm its own antiphon (data/hours/matins-ferial-antiphons.yml, 2026-11-13)', () => {
@@ -525,8 +528,12 @@ describe('resolveOrdo("matins", ...) Easter Octave Wednesday-Saturday ferial nam
 
     // No Te Deum -- still the 1-nocturn ferial branch, not promoted to 3.
     expect(ordo.parts.some((p) => p.kind === 'te-deum')).toBe(false);
-    // No stray versicle in the psalmody (same fix as the plain ferial branch).
-    expect(ordo.parts.slice(5).some((p) => p.kind === 'versicle')).toBe(false);
+    // One versicle, closing the psalmody (same as the plain ferial branch).
+    const tail = ordo.parts.slice(5);
+    const lastPsalm = tail.map((p) => p.kind).lastIndexOf('psalm');
+    const versicleIdx = tail.map((p, i) => (p.kind === 'versicle' ? i : -1)).filter((i) => i >= 0);
+    expect(versicleIdx).toHaveLength(1);
+    expect(versicleIdx[0]).toBeGreaterThan(lastPsalm + 1);
   });
 });
 
@@ -1445,5 +1452,55 @@ describe('resolveOrdo("matins", ...) Paschaltide invitatory antiphons (live-veri
   });
   it('an antiphon already carrying a parenthetical Allelúia is not doubled (2027-04-07)', () => {
     expect(invit('2027-04-07')).not.toMatch(/\), allelúia/);
+  });
+});
+
+// The versicle closing a plain ferial nocturn's psalmody. Every date below was
+// compared against the live reference engine (Monastic Tridentinum 1617); see
+// data/hours/matins-ferial-versicles.yml's header.
+describe('ferial Matins: closing versicle', () => {
+  function closing(date: string) {
+    const parts = resolveOrdo('matins', date).parts;
+    let last = -1;
+    parts.forEach((p, i) => {
+      if (p.kind === 'psalm' || p.kind === 'antiphon') last = i;
+    });
+    return parts[last + 1];
+  }
+  it.each([
+    ['2026-12-01', 'Emítte Agnum', 'Advent, Tuesday'],
+    ['2026-12-02', 'Egrediétur Dóminus', 'Advent, Wednesday'],
+    ['2026-12-24', 'Hódie sciétis', 'Vigil of Christmas'],
+    ['2027-02-10', 'Benedícite, gentes', 'Ash Wednesday keeps the weekday versicle'],
+    ['2027-02-16', 'Scápulis suis', 'Lent, Tuesday'],
+    ['2027-02-20', 'Scuto circúmdabit', 'Lent, Saturday'],
+    ['2027-03-15', 'Érue a frámea', 'Passiontide, Monday'],
+    ['2027-04-13', 'Surréxit Dóminus vere', 'Eastertide, Tuesday'],
+    ['2027-04-28', 'Gavísi sunt', 'Eastertide, Wednesday'],
+    ['2027-06-10', 'Deus, in sancto via tua', 'Trinitytide, Thursday: the weekday versicle'],
+    ['2027-10-22', 'Intret orátio', 'Trinitytide, Friday'],
+    ['2027-11-27', 'Dómine, exáudi', 'Trinitytide, Saturday'],
+    ['2027-01-01', 'Tamquam sponsus', 'Circumcision (Christmastide always its first)'],
+    ['2028-12-30', 'Tamquam sponsus', 'Christmastide on a Saturday still takes the first'],
+    ['2027-01-02', 'Propter nomen tuum', 'Holy Name'],
+    ['2026-05-14', 'Ascéndit Deus', 'Ascension Thursday'],
+    ['2026-05-15', 'Ascéndens Christus', 'Ascension octave Friday'],
+    ['2026-05-26', 'Spíritus Dómini replévit', 'Pentecost octave Tuesday'],
+    ['2027-05-19', 'Repléti sunt omnes', 'Pentecost Ember Wednesday'],
+    ['2027-05-21', 'Spíritus Dómini replévit', 'Pentecost Ember Friday takes the octave versicle'],
+    ['2026-06-04', 'Panem cæli', 'Corpus Christi Thursday'],
+    ['2026-06-06', 'Edúcas panem', 'Corpus Christi octave Saturday'],
+    ['2026-06-08', 'Panem cæli', 'Corpus Christi octave Monday (slot 1)'],
+  ])('%s closes on "%s" (%s)', (date, incipit, _why) => {
+    const part = closing(date);
+    expect(part?.kind).toBe('versicle');
+    const text = (part as { text: { text: Record<string, string>; status: Record<string, string> } }).text;
+    expect(text.text.la).toContain(incipit);
+    expect(text.text.la).toMatch(/^V\. .*\nR\. /s);
+    expect(text.text.en).toMatch(/^V\. .*\nR\. /s);
+    expect(text.status).toEqual({ la: 'verified', en: 'verified' });
+  });
+  it('has none in the Triduum (2027-03-25)', () => {
+    expect(closing('2027-03-25')?.kind).not.toBe('versicle');
   });
 });

@@ -100,7 +100,7 @@ import {
   withPaschaltideAlleluia,
 } from './resolve-common';
 import { getSaintRecord } from '../calendar/feasts';
-import { adventStart } from '../calendar/temporal';
+import { adventStart, easterOffsetOf, isInTriduum } from '../calendar/temporal';
 import { addDays } from '../calendar/date-math';
 import { lookupPart, lookupPartTiered } from './resolve-part';
 import { getTemporalFeastRecord } from '../calendar/temporal-feasts';
@@ -117,6 +117,7 @@ import matinsSundayAdventOverridesData from '../data/hours/matins-sunday-advent-
 import matinsSundayPaschaltideOverridesData from '../data/hours/matins-sunday-paschaltide-nocturn-overrides.yml';
 import matinsSundayNamedOverridesData from '../data/hours/matins-sunday-named-nocturn-overrides.yml';
 import matinsFerialAntiphonsData from '../data/hours/matins-ferial-antiphons.yml';
+import matinsFerialVersiclesData from '../data/hours/matins-ferial-versicles.yml';
 import matinsFerialNamedOverridesData from '../data/hours/matins-ferial-named-antiphon-overrides.yml';
 import type { Weekday } from '../calendar/types';
 
@@ -250,6 +251,16 @@ interface FerialNocturn {
 }
 type MatinsFerialAntiphons = Record<Exclude<Weekday, 'sunday'>, FerialNocturn>;
 const ferialAntiphons = matinsFerialAntiphonsData as unknown as MatinsFerialAntiphons;
+
+type FerialVersicle = { v: BilingualText; r: BilingualText };
+interface FerialVersicles {
+  seasons: Record<'advent' | 'christmastide' | 'epiphany' | 'lent' | 'passiontide' | 'paschaltide', Record<1 | 2 | 3, FerialVersicle>>;
+  dec24: FerialVersicle;
+  /** By temporal-feast id: `all`, or slots 1-3 by weekday. */
+  temporal: Record<string, { all: FerialVersicle } | Record<1 | 2 | 3, FerialVersicle>>;
+  weekdays: Record<Exclude<Weekday, 'sunday'>, FerialVersicle>;
+}
+const ferialVersicles = matinsFerialVersiclesData as unknown as FerialVersicles;
 
 // Ferial-side counterpart to `MatinsSundayNamedOverride` — a temporal id
 // whose own real antiphons should replace the plain per-weekday default
@@ -541,16 +552,16 @@ function resolveMatinsHymn(day: LiturgicalDay): ResolvedText {
  * weekday's groups were reconciled against psalter-distribution.yml's own
  * "editorial redistribution" of the historical per-weekday psalm set).
  * Every psalm-group carries its own antiphon (incipit-or-full opening,
- * same rank rule as Sunday's own nocturns). No versicle: an earlier
- * version of this ported a mid-list V./R. line embedded in the source
- * `Psalmi matutinum.txt`, but that line is live-verified inert there — the
- * real single-nocturn ferial office runs straight from the last psalm to
- * the Capitulum (fixed 2026-09-02, see the data file's own header). */
+ * same rank rule as Sunday's own nocturns). No *mid-nocturn* versicle: an
+ * earlier version ported the V./R. line embedded partway through the source
+ * `Psalmi matutinum.txt` psalm list, rendered as if marking a nocturn
+ * boundary (removed 2026-09-02). The versicle is real, but it closes the
+ * psalmody (`ferialClosingVersicle`, added 2026-12-01, live-verified). */
 function ferialAntiphonedNocturn(day: LiturgicalDay): ResolvedPart[] {
   const winner = resolveOfficeWinner(day);
   const namedOverride = winner.kind === 'temporal' ? ferialNamedOverrides[winner.id] : undefined;
   if (namedOverride && namedOverride.weekdays.includes(day.weekday)) {
-    return ferialNamedAntiphonedNocturn(day, namedOverride, winner);
+    return [...ferialNamedAntiphonedNocturn(day, namedOverride, winner), ...closingVersicleParts(day, winner)];
   }
   const nocturn = ferialAntiphons[day.weekday as Exclude<Weekday, 'sunday'>];
   const parts: ResolvedPart[] = [];
@@ -571,7 +582,49 @@ function ferialAntiphonedNocturn(day: LiturgicalDay): ResolvedPart[] {
     });
     parts.push({ kind: 'antiphon', text: full });
   }
+  parts.push(...closingVersicleParts(day, winner));
   return parts;
+}
+
+/** The versicle that closes a plain ferial nocturn's psalmody (see
+ * data/hours/matins-ferial-versicles.yml's own header for sourcing). Chosen,
+ * live-verified against the reference engine over a year of one-nocturn days:
+ *   - none in the Triduum;
+ *   - the Vigil of Christmas' own on Dec 24;
+ *   - Christmastide and Epiphany (to Jan 13), the season's own;
+ *   - Advent, Lent (from its first Sunday: Ash Wednesday to the Saturday after
+ *     keeps the weekday's) and Passiontide, the season's own whoever wins the
+ *     day — a simplex saint there still closes on the season's versicle;
+ *   - Eastertide, the season's own;
+ *   - anything left (Septuagesima, post-Epiphany, Trinitytide), the weekday's.
+ * A governing temporal feast with its own versicle (the Ascension, Pentecost
+ * and Corpus Christi octaves, the Holy Name) comes first.
+ * Deliberately not followed: on a simplex saint's day outside Advent/Lent/
+ * Passiontide the engine closes on that saint's Common's versicle; this app's
+ * ferial-path saint days keep the ferial psalms and antiphons, so they keep
+ * the ferial closing too.
+ * Thursday-Saturday take slots 1-3 again. */
+function ferialClosingVersicle(day: LiturgicalDay, winner: DayWinner): ResolvedPart | undefined {
+  if (isInTriduum(day.date)) return undefined;
+  const [, month, dom] = day.date.split('-').map(Number) as [number, number, number];
+  const weekday = day.weekday as Exclude<Weekday, 'sunday'>;
+  const closing = (v: FerialVersicle): ResolvedPart => ({ kind: 'versicle', text: versicleText(v) });
+  if (month === 12 && dom === 24) return closing(ferialVersicles.dec24);
+  const slot = ({ monday: 1, tuesday: 2, wednesday: 3, thursday: 1, friday: 2, saturday: 3 } as const)[weekday];
+  const own = winner.kind === 'temporal' ? ferialVersicles.temporal[winner.id] : undefined;
+  if (own) return closing('all' in own ? own.all : own[slot]);
+  const seasonal = (name: keyof FerialVersicles['seasons']): ResolvedPart => closing(ferialVersicles.seasons[name][slot]);
+  if (day.season === 'christmastide') return closing(ferialVersicles.seasons.christmastide[1]);
+  if (day.season === 'epiphanytide' && month === 1 && dom < 14) return seasonal('epiphany');
+  if (day.season === 'advent' || day.season === 'passiontide') return seasonal(day.season);
+  if (day.season === 'lent' && easterOffsetOf(day.date) >= -42) return seasonal('lent');
+  if (day.season === 'eastertide') return seasonal('paschaltide');
+  return closing(ferialVersicles.weekdays[weekday]);
+}
+
+function closingVersicleParts(day: LiturgicalDay, winner: DayWinner): ResolvedPart[] {
+  const part = ferialClosingVersicle(day, winner);
+  return part ? [part] : [];
 }
 
 /** A ferial named override's antiphons, distributed as evenly as possible

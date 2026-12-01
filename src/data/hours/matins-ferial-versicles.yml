@@ -1,0 +1,164 @@
+# The versicle that closes the psalmody of a plain ferial (one-nocturn) Matins,
+# said after the last psalm's antiphon and before the Pater and the readings.
+#
+# Sourced from Divinum Officium's Monastic-labeled block, `Latin/Psalterium/
+# Psalmi/Psalmi matutinum.txt` (English parallel in the `English/` tree), as
+# selected by `psalmi_matutinum_monastic` in `cgi-bin/horas/monastic.pl`, and
+# live-verified against a real `prayMatutinum` query (Monastic Tridentinum
+# 1617): Wed 2026-12-02 (Advent) closes on "Egrediétur Dóminus de loco sancto
+# suo", Wed 2026-07-15 (Trinitytide) on "Benedícite, gentes, Deum nostrum".
+#
+# Two tiers, seasonal over weekday:
+#   - `seasons`: Advent, Christmastide (Dec 25 - Jan 5), Epiphany (Jan 6 - 13
+#     only), Lent, Passiontide, Paschaltide. Three versicles per season,
+#     chosen by weekday slot (Christmastide always takes its first, live-
+#     verified on Dec 30, Jan 1 and Jan 5 across different weekdays): Mon/Thu = 1, Tue/Fri = 2, Wed/Sat = 3 (the
+#     source's own `$i -= 3` for Thu-Sat). Where the source gives a slot no
+#     text of its own it points at another (Advent 3 = Advent's Sunday
+#     versicle; Lent 3 = Lent's Sunday versicle; Passiontide likewise);
+#     those are written out here. `dec24` is the Vigil of Christmas' own
+#     (source key `Nat24 Versum`).
+#   - `weekdays`: each weekday's own versicle, used wherever no seasonal one
+#     applies — Septuagesima, post-Epiphany after Jan 13, and Trinitytide.
+#     These are the V./R. lines embedded in `[Daym1]`-`[Daym6]`.
+#
+# A third tier sits above both, `temporal`, keyed by the governing temporal
+# feast's id: the Ascension, Pentecost and Corpus Christi octaves, and the
+# Holy Name. Sourced from each feast's own Tempora file (`Pasc5-4`'s Nocturn
+# versicles, `Pasc7-0`'s closing antiphon-block V./R., `Pent01-4`'s Nocturn
+# versicles, `Nat2-0`'s Nocturn 1 versicle) and checked live. Ascension and Corpus Christi give Nocturn 1/2/3's versicle on the
+# weekday slots 1/2/3 (Thu-Sat on the engine; extended here to Mon-Wed of the
+# Corpus Christi octave, where the engine yields nothing or repeats a slot, a
+# quirk not followed). The Pentecost octave has one versicle all week, its
+# Ember Wednesday the Pentecost formulary's own; the Ember Friday and Saturday,
+# for which the engine yields nothing, take the octave's.
+#
+# This is the *end-of-psalmody* versicle. A different placement of the same
+# embedded weekday lines — partway through the nocturn, as if marking a
+# nocturn boundary — was removed 2026-09-02 and must not come back; see
+# matins-ferial-antiphons.yml's header.
+#
+# The source's English parallel for the Paschal versicles lists R. before V.
+# (an authoring slip); V./R. here follow the Latin order.
+
+seasons:
+  advent:
+    1:
+      v: { la: "Ex Sion spécies decóris ejus.", en: "From Sion, from the place of his greatness." }
+      r: { la: "Deus noster maniféste véniet.", en: "Our God shall come manifestly." }
+    2:
+      v: { la: "Emítte Agnum, Dómine, Dominatórem terræ.", en: "Send forth, O Lord, the lamb, the ruler of the earth," }
+      r: { la: "De Petra desérti ad montem fíliæ Sion.", en: "From Petra of the desert, to the mount of the daughter of Sion." }
+    3:
+      v: { la: "Egrediétur Dóminus de loco sancto suo.", en: "The Lord will come out of his place." }
+      r: { la: "Véniet ut salvet pópulum suum.", en: "He comes to save his people." }
+  christmastide:
+    1:
+      v: { la: "Tamquam sponsus.", en: "As a bridegroom." }
+      r: { la: "Dóminus procédens de thálamo suo.", en: "The Lord cometh forth out of his chamber." }
+    2:
+      v: { la: "Speciósus forma præ fíliis hóminum.", en: "Thou art fairer than the children of men." }
+      r: { la: "Diffúsa est grátia in lábiis tuis.", en: "Grace is poured forth upon thy lips." }
+    3:
+      v: { la: "Notum fecit Dóminus, allelúja.", en: "The Lord hath declared, alleluia." }
+      r: { la: "Salutáre suum, allelúja.", en: "His salvation, alleluia." }
+  epiphany:
+    1:
+      v: { la: "Omnis terra adóret te, et psallat tibi.", en: "All the world shall worship thee and sing of thee." }
+      r: { la: "Psalmum dicat nómini tuo, Dómine.", en: "And shall give praise unto thy Name, O Lord." }
+    2:
+      v: { la: "Reges Tharsis et ínsulæ múnera ófferent.", en: "The kings of Tharsis and of the isles shall give presents." }
+      r: { la: "Reges Arabum et Saba dona addúcent.", en: "The kings of Arabia and Saba shall bring gifts." }
+    3:
+      v: { la: "Adoráte Dóminum, allelúja.", en: "O worship the Lord, alleluia." }
+      r: { la: "In aula sancta ejus, allelúja.", en: "In his holy courts, alleluia." }
+  lent:
+    1:
+      v: { la: "Ipse liberávit me de láqueo venántium.", en: "For he hath delivered me from the snare of the hunters." }
+      r: { la: "Et a verbo áspero.", en: "And from the sharp word." }
+    2:
+      v: { la: "Scápulis suis obumbrábit tibi.", en: "He will overshadow thee with his shoulders." }
+      r: { la: "Et sub pennis ejus sperábis.", en: "And under his wings thou shalt trust." }
+    3:
+      v: { la: "Scuto circúmdabit te véritas ejus.", en: "His truth shall compass thee with a shield." }
+      r: { la: "Non timébis a timóre noctúrno.", en: "Thou shalt not be afraid of the terror of the night." }
+  passiontide:
+    1:
+      v: { la: "Érue a frámea, Deus, ánimam meam.", en: "Deliver, O God, my soul from the sword." }
+      r: { la: "Et de manu canis únicam meam.", en: "My only one from the hand of the dog." }
+    2:
+      v: { la: "De ore leónis líbera me, Dómine.", en: "From the lion's mouth, O Lord, save me." }
+      r: { la: "Et a córnibus unicórnium humilitátem meam.", en: "And my lowness from the horns of the unicorns." }
+    3:
+      v: { la: "Ne perdas cum ímpiis, Deus, ánimam meam.", en: "Take not away my soul, O God, with the wicked." }
+      r: { la: "Et cum viris sánguinum vitam meam.", en: "Nor my life with bloody men." }
+  paschaltide:
+    1:
+      v: { la: "Surréxit Dóminus de sepúlcro, allelúja.", en: "The Lord is risen from the sepulchre, alleluia." }
+      r: { la: "Qui pro nobis pepéndit in ligno, allelúja.", en: "Who for us was hanged on the tree, alleluia." }
+    2:
+      v: { la: "Surréxit Dóminus vere, allelúja.", en: "The Lord is risen indeed, alleluia." }
+      r: { la: "Et appáruit Simóni, allelúja.", en: "And hath appeared to Simon, alleluia." }
+    3:
+      v: { la: "Gavísi sunt discípuli, allelúja.", en: "The disciples were glad, alleluia." }
+      r: { la: "Viso Dómino, allelúja.", en: "When they see the Lord, alleluia." }
+
+dec24:
+  v: { la: "Hódie sciétis quia véniet Dóminus.", en: "Today you will know that the Lord is coming." }
+  r: { la: "Et mane vidébitis glóriam ejus.", en: "At the morning you will see His glory." }
+
+weekdays:
+  monday:
+    v: { la: "Dómine, in cælo misericórdia tua.", en: "O Lord, thy mercy is in heaven," }
+    r: { la: "Et véritas tua usque ad nubes.", en: "And thy truth reacheth even to the clouds." }
+  tuesday:
+    v: { la: "Ímmola Deo sacrifícium laudis.", en: "Offer to God the sacrifice of praise." }
+    r: { la: "Et redde Altíssimo vota tua.", en: "And pay thy vows to the most High." }
+  wednesday:
+    v: { la: "Benedícite, gentes, Deum nostrum.", en: "O bless our God, ye people." }
+    r: { la: "Et audítam fácite vocem laudis ejus.", en: "And make the voice of his praise to be heard." }
+  thursday:
+    v: { la: "Deus, in sancto via tua.", en: "Thy way, O God, is in the holy place." }
+    r: { la: "Quis Deus magnus sicut Deus noster.", en: "Who is the great God like our God?" }
+  friday:
+    v: { la: "Intret orátio mea in conspéctu tuo, Dómine.", en: "Let my prayer come before Thee, O Lord." }
+    r: { la: "Inclína aurem tuam ad precem meam.", en: "Incline Thine ear unto my cry." }
+  saturday:
+    v: { la: "Dómine, exáudi oratiónem meam.", en: "O Lord, hear my prayer." }
+    r: { la: "Et clamor meus ad te véniat.", en: "And let my cry come unto thee." }
+
+temporal:
+  ascension:
+    1:
+      v: { la: "Ascéndit Deus in jubilatióne, allelúja.", en: "God is ascended with jubilee, alleluia." }
+      r: { la: "Et Dóminus in voce tubæ, allelúja.", en: "And the Lord with the sound of trumpet, alleluia." }
+    2:
+      v: { la: "Ascéndens Christus in altum, allelúja.", en: "When Christ ascended up on high, alleluia." }
+      r: { la: "Captívam duxit captivitátem, allelúja.", en: "He led captivity captive, alleluia." }
+    3:
+      v: { la: "Ascéndo ad Patrem meum, et Patrem vestrum, allelúja.", en: "I ascend to my Father and to your Father, alleluia." }
+      r: { la: "Deum meum, et Deum vestrum, allelúja.", en: "To my God and your God, alleluia." }
+  pentecost-sunday: &pentecost-octave
+    all:
+      v: { la: "Spíritus Dómini replévit orbem terrárum, allelúja.", en: "The Spirit of the Lord filleth the world, alleluia." }
+      r: { la: "Et hoc quod cóntinet ómnia, sciéntiam habet vocis, allelúja.", en: "And That Which containeth all things hath knowledge of the voice, alleluia." }
+  ember-pentecost-friday: *pentecost-octave
+  ember-pentecost-saturday: *pentecost-octave
+  ember-pentecost-wednesday:
+    all:
+      v: { la: "Repléti sunt omnes Spíritu Sancto, allelúja.", en: "They were all filled with the Holy Ghost, alleluia." }
+      r: { la: "Et cœpérunt loqui, allelúja.", en: "And began to speak, alleluia." }
+  corpus-christi:
+    1:
+      v: { la: "Panem cæli dedit eis, allelúja.", en: "He gave them of the bread of heaven, alleluia." }
+      r: { la: "Panem Angelórum manducávit homo, allelúja.", en: "Man did eat Angels' bread, alleluia." }
+    2:
+      v: { la: "Cibávit illos ex ádipe fruménti, allelúja.", en: "He fed them with the finest of the wheat, alleluia." }
+      r: { la: "Et de petra, melle saturávit eos, allelúja.", en: "And with honey out of the Rock did He satisfy them, alleluia." }
+    3:
+      v: { la: "Edúcas panem de terra, allelúja.", en: "Thou bringest forth food out of the earth, alleluia." }
+      r: { la: "Et vinum lætíficet cor hóminis, allelúja.", en: "And wine that maketh glad the heart of man, alleluia." }
+  holy-name-of-jesus:
+    all:
+      v: { la: "Propter nomen tuum, Dómine, propitiáberis peccáto meo.", en: "For thy Name's sake, O Lord, pardon mine iniquity." }
+      r: { la: "Multum est enim.", en: "For it is great." }
