@@ -197,11 +197,6 @@ interface OrdinalSeason {
    * and shows no parenthetical, same "omit rather than guess" convention
    * `formatRank`/`status` fields use elsewhere. */
   anchorRank?: FeastClass;
-  /** Advent and Lent only: once the header always shows the day's weekday
-   * on its own, repeating it at the front of this label is redundant — so
-   * those two seasons drop it here, in both languages. Every other season
-   * keeps the weekday prefix (explicit, narrower scope decision). */
-  dropWeekdayPrefix?: boolean;
 }
 
 const ORDINAL_SEASONS: Partial<Record<string, OrdinalSeason>> = {
@@ -213,7 +208,6 @@ const ORDINAL_SEASONS: Partial<Record<string, OrdinalSeason>> = {
     // linking word needed: "Hebdomada II Adventus".
     ordinalName: bi('Advent', 'Adventus'),
     preposition: 'of',
-    dropWeekdayPrefix: true,
   },
   epiphanytide: {
     anchorDate: (year) => `${year}-01-06`,
@@ -233,7 +227,6 @@ const ORDINAL_SEASONS: Partial<Record<string, OrdinalSeason>> = {
     // "post Cineres" instead (see temporalLabel below), not this field.
     ordinalName: bi('Lent', 'Quadragesimae'),
     preposition: 'of',
-    dropWeekdayPrefix: true,
   },
   eastertide: {
     anchorDate: (year) => toIsoDate(easterSunday(year)),
@@ -318,8 +311,7 @@ const SEPTUAGESIMATIDE_NAMES: Record<string, Bi> = {
  *     every year, not just overflow ones.
  * Only ever fires within trinitytide, since that's the only season
  * resolveTemporalId can return either of these ids for a date outside
- * their own native season. Trinitytide isn't in the weekday-drop set, so
- * both languages keep their weekday prefix here.
+ * their own native season. Both languages keep their weekday prefix here.
  */
 function trinitytideOverrideLabel(day: LiturgicalDay): Bi | undefined {
   if (day.season !== 'trinitytide') {
@@ -449,9 +441,7 @@ export function temporalLabel(day: LiturgicalDay): Bi {
     // Cineres" rather than the season's genitive `ordinalName` (which is
     // built for the "of Lent" construction, not "after Ash Wednesday").
     const afterAnchorLa = day.season === 'lent' ? 'Cineres' : config.anchorName.la;
-    return config.dropWeekdayPrefix
-      ? bi(`After ${config.anchorName.en}`, `Post ${afterAnchorLa}`)
-      : bi(`${weekdayName.en} after ${config.anchorName.en}`, `${weekdayName.la} post ${afterAnchorLa}`);
+    return bi(`${weekdayName.en} after ${config.anchorName.en}`, `${weekdayName.la} post ${afterAnchorLa}`);
   }
 
   const weeksSince = daysBetween(firstNumberedSunday, sundayOnOrBefore(day.date)) / 7;
@@ -464,9 +454,7 @@ export function temporalLabel(day: LiturgicalDay): Bi {
   }
   const weekPhraseLa =
     config.preposition === 'of' ? `hebdomada ${ordinalStrLa} ${config.ordinalName.la}` : `hebdomada ${ordinalStrLa} post ${config.ordinalName.la}`;
-  return config.dropWeekdayPrefix
-    ? bi(`In the ${ordinalStr} week ${config.preposition} ${config.ordinalName.en}`, `In ${weekPhraseLa}`)
-    : bi(`${weekdayName.en} in the ${ordinalStr} week ${config.preposition} ${config.ordinalName.en}`, `${weekdayName.la} in ${weekPhraseLa}`);
+  return bi(`${weekdayName.en} in the ${ordinalStr} week ${config.preposition} ${config.ordinalName.en}`, `${weekdayName.la} in ${weekPhraseLa}`);
 }
 
 // Lowercases a feast's own leading "The" article when it's embedded
@@ -1039,7 +1027,7 @@ const WEEKDAY_ABBREVIATIONS_LA: Record<string, string> = {
  * being cut off after "after". Derived from the already-built label by
  * rewriting its closed weekday vocabulary, so it can never disagree with
  * the header. Labels that don't start with a weekday phrase (Sundays,
- * Advent/Lent's weekday-less form, named days) pass through unchanged.
+ * named days) pass through unchanged.
  */
 function compactWeekdayPhrase(label: Bi): Bi {
   const en = label.en.replace(/^(\w+) in (?:the )?/, (whole, weekday: string) => {

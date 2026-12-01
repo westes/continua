@@ -101,14 +101,13 @@ describe('getDayLabel — ordinal temporal label', () => {
     // Dec 5 (no saint of its own) is a clean example of the season-ordinal
     // label itself. (Dec 4 used to be, with St. Barbara commemorated; it now
     // belongs to St. Peter Chrysologus.)
-    // Advent drops the redundant leading weekday word now that the header
-    // always shows the weekday on its own (see temporalLabel's
-    // `dropWeekdayPrefix`).
-    expect(getDayLabel(resolveDay('2025-12-05')).en).toBe('In the 1st week of Advent (Feria)');
-    // Latin: same weekday-drop, and the season-ordinal genitive
+    // Advent keeps its weekday word (the earlier weekday-drop was reversed
+    // 2026-12-01).
+    expect(getDayLabel(resolveDay('2025-12-05')).en).toBe('Friday in the 1st week of Advent (Feria)');
+    // Latin: weekday kept too, and the season-ordinal genitive
     // construction ("Hebdomada prima Adventus") needs no extra linking
     // word — 4th-declension "Adventus" has the same genitive form.
-    expect(getDayLabel(resolveDay('2025-12-05')).la).toBe('In hebdomada prima Adventus (Feria)');
+    expect(getDayLabel(resolveDay('2025-12-05')).la).toBe('Feria Sexta in hebdomada prima Adventus (Feria)');
   });
 
   it('falls back to weekday + season name for seasons with no ordinal convention modeled', () => {
@@ -539,6 +538,12 @@ describe('getDayTitleName — compact plain-ordinal form', () => {
     expect(documentTitle('lauds', getDayLabel(resolveDay('2026-11-10')), ['en'], title)).toBe(
       'Continua · Lauds · Tue, 5th week after Epiphany, resumed',
     );
+  });
+
+  it('names the weekday in an Advent feria, header and tab title', () => {
+    const day = resolveDay('2026-12-01');
+    expect(getDayLabel(day).en).toMatch(/^Tuesday in the 1st week of Advent/);
+    expect(documentTitle('lauds', getDayLabel(day), ['en'], getDayTitleName(day))).toBe('Continua · Lauds · Tue, 1st week of Advent');
   });
 
   it('abbreviates the weekday in Latin too', () => {
