@@ -3,6 +3,17 @@ import { resolveEveningDay } from '../../src/calendar/vespers';
 import { sortCommemorations } from '../../src/calendar/commemoration-order';
 
 describe('resolveEveningDay', () => {
+  it("First Vespers commemorates only today's feria, not tomorrow's own (2026-12-02: Wednesday, not Thursday)", () => {
+    const temporal = resolveEveningDay('2026-12-02').commemorations.filter((c) => c.kind === 'temporal');
+    expect(temporal).toHaveLength(1);
+    expect(temporal[0]?.kind === 'temporal' ? temporal[0].name : undefined).toMatch(/Wednesday/);
+  });
+
+  it('a Passion-week feria is commemorated once at the First Vespers of tomorrow\'s saint (2026-03-23)', () => {
+    const temporal = resolveEveningDay('2026-03-23').commemorations.filter((c) => c.kind === 'temporal');
+    expect(temporal.map((c) => c.id)).toEqual(['monday-passion-week']);
+  });
+
   it.each([
     ['2026-12-07', 'immaculate-conception'],
     ['2026-12-29', 'st-john-apostle'],

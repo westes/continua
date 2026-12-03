@@ -272,7 +272,18 @@ function isVigilOfTomorrow(today: LiturgicalDay, tomorrow: LiturgicalDay): boole
  * privileged-sunday/privileged-feria-major do during the day — see
  * commemorations.ts), so it deliberately doesn't inherit this behavior. */
 function anticipated(today: LiturgicalDay, tomorrow: LiturgicalDay): LiturgicalDay {
-  const tagged = tagVespersFrom(tomorrow);
+  const taggedWithFeria = tagVespersFrom(tomorrow);
+  // Tomorrow's own feria (the one its saint displaces by day) has no First
+  // Vespers, so it is not commemorated the evening before; only today's is
+  // (engine, Divino Afflatu 1954 and Tridentine 1910, 2026-12-02: "Feria IV"
+  // alone, not Thursday's). Every unnamed temporal commemoration on tomorrow's
+  // list renders under tomorrow's own label, so all of them go; today's carry
+  // a name and stay. A displaced Sunday, or a named movable feast with its own
+  // First Vespers, stays.
+  const tagged =
+    tomorrow.weekday === 'sunday'
+      ? taggedWithFeria
+      : { ...taggedWithFeria, commemorations: taggedWithFeria.commemorations.filter((c) => !(c.kind === 'temporal' && !c.name && !getTemporalFeastRecord(c.id)?.firstVespers)) };
   // A plain temporal day yielding to tomorrow's Sunday (or other temporal
   // feast) is not commemorated there (engine: Saturday Dec 5 -> "Dominica II
   // Adventus", no commemoration line).
@@ -321,7 +332,10 @@ function carriedOverCommemorations(today: LiturgicalDay, tomorrowTagged: Liturgi
     }
     let carried: Commemoration;
     if (c.kind === 'temporal') {
-      if (today.temporalCategory === 'ordinary-feria') {
+      // Today's own temporal winner is already the displaced commemoration;
+      // an unnamed temporal entry relabels to the very same day, so skip it
+      // (engine, 2026-03-23: "Feria Secunda" once, not twice).
+      if (today.temporalCategory === 'ordinary-feria' || displacedWinner.kind === 'temporal') {
         continue;
       }
       const label = temporalLabel(today);
