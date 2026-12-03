@@ -3,6 +3,47 @@ import { resolveEveningDay } from '../../src/calendar/vespers';
 import { sortCommemorations } from '../../src/calendar/commemoration-order';
 
 describe('resolveEveningDay', () => {
+  it.each([
+    ['2026-12-07', 'immaculate-conception'],
+    ['2026-12-29', 'st-john-apostle'],
+    ['2026-12-31', 'circumcision'],
+    ['2026-03-24', 'annunciation'],
+    ['2027-03-18', 'st-joseph'],
+  ])('%s: a saint winning on a feria tier still yields to a higher tomorrow (%s), as the engine does', (date, id) => {
+    expect(resolveEveningDay(date).winner.id).toBe(id);
+  });
+
+  it.each(['2026-12-26', '2027-12-27'])('%s: the Christmas-octave Duplex II. classis saint keeps his own evening', (date) => {
+    expect(resolveEveningDay(date).date).toBe(date);
+  });
+
+  it.each([
+    ['2026-03-23', 'st-gabriel-archangel', 'Passion-week feria before a Duplex saint'],
+    ['2026-09-16', 'stigmata-of-st-francis', 'September Ember Wednesday before a Duplex saint'],
+    ['2028-12-20', 'st-thomas-apostle', 'Advent Ember Wednesday before a Duplex II. classis saint'],
+    ['2029-02-21', 'chair-of-st-peter-at-antioch', 'Lent Ember Wednesday before a Duplex majus feast'],
+  ])('%s: a privileged feria yields the evening to First Vespers of %s (%s)', (date, id) => {
+    const day = resolveEveningDay(date);
+    expect(day.winner.kind === 'sanctoral' ? day.winner.id : undefined).toBe(id);
+    expect(day.winner.kind === 'sanctoral' ? day.winner.vespersFrom : undefined).toBe('firstVespersOfTomorrow');
+    expect(day.commemorations.some((c) => c.kind === 'temporal')).toBe(true);
+  });
+
+  it('Holy Week and Ash Wednesday still keep their own evening whatever follows (2027-03-23, Tuesday of Holy Week)', () => {
+    expect(resolveEveningDay('2027-03-23').date).toBe('2027-03-23');
+  });
+
+  it('an Advent feria yields the evening to the First Vespers of a following Duplex+ saint, and is commemorated (2026-12-02 -> St. Francis Xavier)', () => {
+    const day = resolveEveningDay('2026-12-02');
+    expect(day.date).toBe('2026-12-03');
+    expect(day.winner.kind === 'sanctoral' ? day.winner.id : undefined).toBe('st-francis-xavier');
+    expect(day.winner.kind === 'sanctoral' ? day.winner.vespersFrom : undefined).toBe('firstVespersOfTomorrow');
+    expect(day.commemorations.some((c) => c.kind === 'temporal')).toBe(true);
+  });
+
+  it('an Advent feria keeps its own Vespers before a lower-ranked saint (2026-12-01)', () => {
+    expect(resolveEveningDay('2026-12-01').date).toBe('2026-12-01');
+  });
   it('anticipates tomorrow when tomorrow is a Sunday and today is a plain feria (Saturday before Advent I)', () => {
     // Nov 30, 2025 is Advent I Sunday.
     const day = resolveEveningDay('2025-11-29');

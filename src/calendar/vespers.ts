@@ -29,8 +29,8 @@ import { getTemporalFeastRecord } from './temporal-feasts';
  */
 function isMajorFixedFeastOfTheLord(isoDate: string): boolean {
   const monthDay = isoDate.slice(5);
-  if (monthDay === '12-25' || monthDay === '01-06' || monthDay === '02-02') {
-    return true; // Christmas, Epiphany, Candlemas
+  if (monthDay === '12-25' || monthDay === '01-01' || monthDay === '01-06' || monthDay === '02-02') {
+    return true; // Christmas, Circumcision (live-checked 2026-12-03: Dec 31 yields to it), Epiphany, Candlemas
   }
   const offset = easterOffsetOf(isoDate);
   return offset === 0 || offset === 39 || offset === 60 || offset === 68; // Easter, Ascension, Corpus Christi, Sacred Heart
@@ -70,12 +70,13 @@ function hasFirstVespers(day: LiturgicalDay): boolean {
 }
 
 /** Does this day keep its own Second Vespers regardless of what tomorrow is?
- * `privileged-sunday`, `privileged-feria-major`/`-minor`/`-ember`/`-advent`,
- * `privileged-feria`, and a major fixed feast of the Lord all stay genuine, rank-independent
- * absolutes here — each already has its own live-verified Vespers behavior
- * (Advent's Dec 2 seasonal content regardless of Dec 3's rank; St. Gregory
- * the Great keeping his own Vespers into a privileged Lent Sunday, etc.)
- * that doesn't come from a rank comparison and shouldn't be disturbed by one.
+ * `privileged-sunday`, `privileged-feria-major`/`-major-commemorating` (Ash
+ * Wednesday, Holy Week: no saint ever beats them by day), and a major fixed
+ * feast of the Lord all stay genuine, rank-independent absolutes here — each already has its own live-verified Vespers behavior
+ * (St. Gregory the Great keeping his own Vespers into a privileged Lent
+ * Sunday, etc.) that doesn't come from a rank comparison and shouldn't be
+ * disturbed by one. The other privileged ferias are not: they
+ * yield at their own daytime threshold, see the branch below.
  *
  * `ordinary-sunday` is the one exception, and only when today's own winner
  * is still the bare Sunday (not already a sanctoral winner that beat the
@@ -107,13 +108,32 @@ function keepsOwnSecondVespers(today: LiturgicalDay, tomorrow: LiturgicalDay): b
   if (today.winner.kind === 'temporal' && tomorrow.weekday === 'sunday' && today.temporalCategory !== 'privileged-sunday') {
     return false;
   }
+  // A feria with a daytime threshold (Christmastide's, an Ember day, Advent's,
+  // Lent's/Passiontide's privileged ferias) has no claim against a following
+  // saint who would beat it by day: it yields the evening at that same
+  // threshold (reference engine: a feria's rank is below a Duplex's in
+  // concurrence), and a lower saint is only commemorated. When a saint won
+  // today's office instead, the saint-vs-saint comparison in
+  // `resolveEveningDay` decides, not the feria underneath (Divino Afflatu and
+  // Tridentine 1910, live-checked 2026-12-03: Ambrose, Lucy, Becket, Silvester,
+  // Gabriel, Cyril all yield to a higher or octave-closing tomorrow). Exception,
+  // matching all three engine versions: the Duplex II. classis saints of the
+  // Christmas octave (Stephen, John, Innocents) keep their own evening.
+  if (
+    today.temporalCategory === 'privileged-feria-minor' ||
+    today.temporalCategory === 'privileged-feria-ember' ||
+    today.temporalCategory === 'privileged-feria-advent' ||
+    today.temporalCategory === 'privileged-feria'
+  ) {
+    if (today.winner.kind === 'sanctoral') {
+      return isAtLeast(today.winner.rank, 'duplex-2-classis');
+    }
+    const tierThreshold = minimumOutrightWinningRank(today.temporalCategory)!;
+    return !(tomorrow.winner.kind === 'sanctoral' && isAtLeast(tomorrow.winner.rank, tierThreshold));
+  }
   if (today.temporalCategory !== 'ordinary-sunday') {
     return (
       today.temporalCategory === 'privileged-sunday' ||
-      today.temporalCategory === 'privileged-feria-minor' ||
-      today.temporalCategory === 'privileged-feria-ember' ||
-      today.temporalCategory === 'privileged-feria-advent' ||
-      today.temporalCategory === 'privileged-feria' ||
       today.temporalCategory === 'privileged-feria-major' ||
       today.temporalCategory === 'privileged-feria-major-commemorating'
     );

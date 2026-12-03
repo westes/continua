@@ -356,9 +356,10 @@ describe('resolveOrdo("vespers", ...)', () => {
   });
 
   it("renders Advent's seasonal chapter/hymn/versicle instead of the plain weekday default", () => {
-    // 2025-12-02 is a Tuesday in Advent (St. Bibiana, Simplex, merely
-    // commemorated — the day's own winner stays temporal either way).
-    const ordo = resolveOrdo('vespers', '2025-12-02');
+    // 2026-12-01 is a Tuesday in Advent; tomorrow has no Duplex+ saint, so the
+    // evening stays the feria's own. (2025-12-02 was used here before the
+    // feria began yielding to Francis Xavier's First Vespers on Dec 3.)
+    const ordo = resolveOrdo('vespers', '2026-12-01');
     const chapter = ordo.parts.find((p) => p.kind === 'chapter');
     expect(chapter?.kind === 'chapter' ? chapter.text.citation?.en : undefined).toBe('Gen 49:10');
     const hymn = ordo.parts.find((p) => p.kind === 'hymn');
