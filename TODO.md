@@ -170,8 +170,8 @@ Not carried:
 Date consequences worth knowing: Ss. Jerome, Remigius and others lose Sep 30/Oct 1 evenings; Jerome's
 Second Vespers never happens now (Mediatrix's First Vespers, Duplex majus, outranks him). The Guardian
 Angels (Oct 2, equal rank) take the evening of Oct 1; the Archangel Raphael (Oct 24) takes the evening of
-Oct 23. In Advent the privileged feria keeps the evening of Dec 9 over the Holy House's First Vespers (the
-existing Advent-feria concurrence rule, not changed here).
+Oct 23. (The Advent feria used to keep the evening of Dec 9 over the Holy House's First Vespers; it no longer
+does, see the 2026-12-03 entry at the bottom.)
 
 Also fixed on the way: a Doctor commemorated at Vespers read "beáte N." in the commemoration antiphon
 (the saint's own invocation name is now filled in there as it already was at the Magnificat).
@@ -9124,3 +9124,26 @@ St. Francis of Paola.
   Wednesday the Friday's, which are engine quirks; the engine's Jan 2 is St. Stephen's octave, not the Holy Name.
 - Tests: `tests/hours/matins.test.ts` "ferial Matins: closing versicle"; two older no-versicle assertions
   re-pointed to "one versicle, after the last psalm".
+
+### 2026-12-03 — Advent feria yields the evening to a Duplex+ saint
+
+- Dec 2 evening showed the Advent feria's own Second Vespers with St. Francis Xavier (Duplex majus) only
+  commemorated. `keepsOwnSecondVespers` (`calendar/vespers.ts`) had `privileged-feria-advent` among the
+  rank-independent absolutes; it now keeps its evening only unless tomorrow's saint reaches the tier's daytime
+  threshold (Duplex), the same test the ordinary Sunday uses. Lower saints are still only commemorated.
+- Advent evenings that flip (feria today, Duplex+ saint tomorrow): 2026 Dec 2 (Francis Xavier), Dec 9 (Holy House),
+  Dec 11 (Our Lady of Guadalupe); the Dec 9 note under the sanctoral thinning entry is updated to match.
+- Same rule now applies to every feria tier with a daytime threshold (Christmastide `privileged-feria-minor`,
+  Ember days, Lent/Passiontide `privileged-feria`), only when the feria itself is today's winner: it yields the
+  evening to a following saint at its own threshold. Holy Week/Ash Wednesday (`-major`) and privileged Sundays
+  stay absolute, as nothing beats them by day.
+- A saint who won today's office on a feria tier now goes through the saint-vs-saint comparison too (it used to
+  keep the evening whatever tomorrow was), except Duplex II. classis saints, who keep it: that is the Christmas
+  octave's Stephen/John/Innocents, which all three engine versions (Monastic 1617, Divino Afflatu, Tridentine
+  1910) keep. Live-checked 2026-12-03 against the local engine; Ambrose, Lucy, Becket, Gabriel, Cyril, Isidore
+  and Nicholas now yield to a higher or equal tomorrow.
+- Jan 1 (Circumcision, Duplex II. classis) joined the major fixed feasts that take First Vespers, so Dec 31's
+  St. Silvester yields to it (engine, DA and 1910). `firstVespers: true` on its record was tried and dropped: it
+  also switches Matins to the named-feast path.
+- Remaining engine disagreements in the sweep are calendar differences (Holy House, Guadalupe, Holy Name and the
+  other Continua-only feasts), not rule differences.
