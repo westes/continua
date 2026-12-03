@@ -9147,3 +9147,13 @@ St. Francis of Paola.
   also switches Matins to the named-feast path.
 - Remaining engine disagreements in the sweep are calendar differences (Holy House, Guadalupe, Holy Name and the
   other Continua-only feasts), not rule differences.
+
+### First Vespers commemorates only today's feria (2026-12-03)
+
+- The evening of Dec 2 listed both Wednesday's and Thursday's Advent feria. A feria has no First Vespers, so
+  tomorrow's own unnamed temporal commemorations are now dropped when tomorrow isn't a Sunday (`anticipated()` in
+  `calendar/vespers.ts`); a named movable feast with its own First Vespers (Holy Shroud, Five Holy Wounds...) and
+  a displaced Sunday stay. Engine (Divino Afflatu 1954, Tridentine 1910) commemorates "Feria IV" alone.
+- Also: today's own temporal winner is no longer repeated by a relabelled Sunday entry (Passion-week Monday
+  showed twice).
+
