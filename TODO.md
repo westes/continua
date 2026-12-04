@@ -9157,3 +9157,11 @@ St. Francis of Paola.
 - Also: today's own temporal winner is no longer repeated by a relabelled Sunday entry (Passion-week Monday
   showed twice).
 
+
+### St. Barbara off the calendar (2026-12-04)
+
+- Dec 4 is now St. Peter Chrysologus alone; `st-barbara` is dropped from the `12-04` line of
+  `sanctoral-calendar.yml`. Her saint file, propers, commemoration bundle and martyrology entry stay on disk;
+  re-adding the list entry restores her. The reference engine has no proper lessons for her (Common of a
+  Virgin Martyr only), which is why there was little to lose. `ported-saints-wiring.test.ts` expects no
+  commemoration on 2026-12-04.

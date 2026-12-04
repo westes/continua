@@ -16,7 +16,7 @@ const WINS: [string, string, string[]][] = [
   ['2026-10-16', 'st-hedwig', []],
   ['2026-11-14', 'st-josaphat', ['st-martin-i']],
   ['2026-11-24', 'st-john-of-the-cross', []],
-  ['2026-12-04', 'st-peter-chrysologus', ['st-barbara']],
+  ['2026-12-04', 'st-peter-chrysologus', []],
 ];
 // Simplex saints that always sit under a higher feast on their day.
 const COMMEMORATED: [string, string, string][] = [
