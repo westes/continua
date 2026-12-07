@@ -265,3 +265,13 @@ magnificat-antiphon:
 magnificat-antiphon/~-paschaltide:
   text: 'Amávit eum Dóminus, * et ornávit eum: stolam glóriæ índuit eum, et ad portas paradísi coronávit eum, allelúia.'
   status: verified
+
+# Commemoration (Lauds [Ant 2] / [Versum 2]): C4a and C4b define neither, so
+# both inherit Latin/Commune/C4.txt's own -- same text as
+# common-of-a-confessor-bishop.yml's. Without this key a propers-less saint
+# of this Common (St. Ambrose, the Confessor-Popes) rendered its
+# commemoration as a bare collect.
+commemoration-antiphon:
+  text: |
+    Euge, serve bone * et fidélis, quia in pauca fuísti fidélis, supra multa te constítuam, dicit Dóminus.
+  status: verified

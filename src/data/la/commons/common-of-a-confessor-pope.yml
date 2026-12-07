@@ -152,3 +152,20 @@ magnificat-antiphon:
 magnificat-antiphon/~-first:
   text: Sacérdos et Póntifex, * et virtútum ópifex, pastor bone in pópulo, ora pro nobis Dóminum.
   status: verified
+
+# Commemoration (Lauds [Ant 2] / [Versum 2]): C4a and C4b define neither, so
+# both inherit Latin/Commune/C4.txt's own -- same text as
+# common-of-a-confessor-bishop.yml's. Without this key a propers-less saint
+# of this Common (St. Ambrose, the Confessor-Popes) rendered its
+# commemoration as a bare collect.
+commemoration-antiphon:
+  text: |
+    Euge, serve bone * et fidélis, quia in pauca fuísti fidélis, supra multa te constítuam, dicit Dóminus.
+  status: verified
+
+# [Versum 2] of C4, inherited through C4b -- same as the Vespers versicle above.
+lauds-versicle:
+  text: |
+    V. Justum dedúxit Dóminus per vias rectas.
+    R. Et osténdit illi regnum Dei.
+  status: verified

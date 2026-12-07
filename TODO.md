@@ -9165,3 +9165,19 @@ St. Francis of Paola.
   re-adding the list entry restores her. The reference engine has no proper lessons for her (Common of a
   Virgin Martyr only), which is why there was little to lose. `ported-saints-wiring.test.ts` expects no
   commemoration on 2026-12-04.
+
+
+### Commemorations that rendered as a bare collect (2026-12-06)
+
+- St. Ambrose's First Vespers commemoration (Dec 6) showed only the collect. Cause: saints with `propers: null`
+  take their commemoration Ant. and V/R from their Common (`commemoration-antiphon`, `lauds-versicle`), and
+  `common-of-a-confessor-doctor` and `common-of-a-confessor-pope` had neither, so the fallback returned the bare
+  collect still marked verified. 44 saints were affected at Lauds and Vespers: 5 Doctors, 33 Confessor-Popes and
+  6 propers-null Vigils.
+- Fixed: both Commons gained the C4 `[Ant 2]`/`[Versum 2]` (C4a/C4b inherit them); the Vigil weekday rule now
+  covers propers-null Vigils; a bare-collect fallback is marked `draft`; `forVespersEvening` puts the evening's
+  Magnificat antiphon and versicle in front of a bare collect.
+- `tests/hours/commemoration-completeness.test.ts` walks every saint on the calendar, at Lauds, Vespers and First
+  Vespers, so a saint authored later can't regress silently.
+- Not fixed: `first-martyrs-of-the-church-of-rome` and `ss-andrew-dung-lac-and-companions` have no collect at all;
+  both are unwired, so unreachable until authored.

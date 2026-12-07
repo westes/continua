@@ -893,6 +893,23 @@ function vigilCommemorationAntiphon(weekday: Weekday): ResolvedText | undefined 
   return entry ? (entry.status ? { text: entry.antiphon, status: entry.status } : verifiedText(entry.antiphon)) : undefined;
 }
 
+/** A Vigil's commemoration: the weekday antiphon + fixed versicle borrowed
+ * from the plain feria around the Vigil's own collect, whichever route
+ * (proper collect or Common collect template) supplied that collect. */
+function vigilBundle(common: string | undefined, weekday: Weekday, collect: ResolvedText): ResolvedText | undefined {
+  if (common !== 'common-of-a-vigil') return undefined;
+  const antiphon = vigilCommemorationAntiphon(weekday);
+  return antiphon ? combineCommemorationBundle(antiphon, resolveCommon('lauds-versicle-monday'), collect) : undefined;
+}
+
+/** A commemoration that fell back to a bare collect has no antiphon or V/R:
+ * a content gap, so it must not read as verified. */
+function asDraft(t: ResolvedText): ResolvedText {
+  const status: Partial<Record<string, 'verified' | 'draft' | 'missing'>> = {};
+  for (const [lang, s] of Object.entries(t.status)) status[lang] = s === 'verified' ? 'draft' : s;
+  return { ...t, status } as ResolvedText;
+}
+
 function combineCommemorationBundle(antiphon: ResolvedText, versicle: ResolvedText, collect: ResolvedText): ResolvedText {
   const text: Partial<Record<string, string>> = {};
   const status: Partial<Record<string, 'verified' | 'draft' | 'missing'>> = {};
@@ -942,15 +959,27 @@ function forVespersEvening(text: ResolvedText, commemoration: Extract<Commemorat
     const lines = t.split('\n');
     const ai = lines.findIndex((l) => l.startsWith('Ant.'));
     const vi = lines.findIndex((l, i) => i > ai && l.startsWith('V.'));
-    if (ai < 0 || vi < 0 || !lines[vi + 1]?.startsWith('R.')) continue;
     const newAnt = ant?.text[lang];
-    if (newAnt) lines[ai] = 'Ant. ' + (paschal ? ensureSingleAlleluia(newAnt, lang) : newAnt);
     const newV = vers?.text[lang]?.split('\n').filter((l) => l.trim());
-    if (newV && newV.length >= 2) {
-      const v = paschal ? ensureSingleAlleluia(newV[0]!, lang) : newV[0]!;
-      const r = paschal ? ensureSingleAlleluia(newV[1]!, lang) : newV[1]!;
-      lines[vi] = v.startsWith('V.') ? v : 'V. ' + v;
-      lines[vi + 1] = r.startsWith('R.') ? r : 'R. ' + r;
+    const antLine = newAnt ? 'Ant. ' + (paschal ? ensureSingleAlleluia(newAnt, lang) : newAnt) : undefined;
+    const vrLines =
+      newV && newV.length >= 2
+        ? [paschal ? ensureSingleAlleluia(newV[0]!, lang) : newV[0]!, paschal ? ensureSingleAlleluia(newV[1]!, lang) : newV[1]!].map((l, i) =>
+            l.startsWith(i === 0 ? 'V.' : 'R.') ? l : (i === 0 ? 'V. ' : 'R. ') + l,
+          )
+        : undefined;
+    if (ai < 0 || vi < 0 || !lines[vi + 1]?.startsWith('R.')) {
+      // A bare collect (no Lauds-shaped bundle to rewrite): the evening's own
+      // Magnificat antiphon and versicle are still the commemoration's
+      // Ant. and V/R, so put them in front of the collect.
+      const prefix = [...(antLine ? [antLine] : []), ...(vrLines ?? [])];
+      if (prefix.length > 0) out[lang] = [...prefix, ...lines].join('\n');
+      continue;
+    }
+    if (antLine) lines[ai] = antLine;
+    if (vrLines) {
+      lines[vi] = vrLines[0]!;
+      lines[vi + 1] = vrLines[1]!;
     }
     out[lang] = lines.join('\n');
   }
@@ -968,7 +997,7 @@ function forVespersEvening(text: ResolvedText, commemoration: Extract<Commemorat
  * written up yet," not as a mystery blank prayer. A Vigil is a special
  * case within this same fallback chain: see vigilCommemorationAntiphon's
  * own doc comment. */
-function sanctoralCommemorationPart(
+export function sanctoralCommemorationPart(
   commemoration: Extract<Commemoration, { kind: 'sanctoral' }>,
   day: LiturgicalDay,
   hour: 'lauds' | 'vespers',
@@ -1000,26 +1029,21 @@ function sanctoralCommemorationBase(
     }
     const properCollect = resolveCommon(`collect-${saint.propers}`);
     if (properCollect.status.la !== 'missing' || properCollect.status.en !== 'missing') {
-      if (saint.common === 'common-of-a-vigil') {
-        const antiphon = vigilCommemorationAntiphon(weekday);
-        if (antiphon) {
-          const versicle = resolveCommon('lauds-versicle-monday');
-          return { kind: 'preces', text: combineCommemorationBundle(antiphon, versicle, properCollect), label };
-        }
-      }
-      return { kind: 'preces', text: properCollect, label };
+      return { kind: 'preces', text: vigilBundle(saint.common, weekday, properCollect) ?? asDraft(properCollect), label };
     }
   }
   if (saint?.collectCommon && saint.collectName) {
     const template = resolveCommon(saint.collectCommon);
     if (template.status.la !== 'missing' || template.status.en !== 'missing') {
       const collect = substituteName(template, saint.collectName);
+      const vigil = vigilBundle(saint.common, weekday, collect);
+      if (vigil) return { kind: 'preces', text: vigil, label };
       const antiphon = resolveCommon(`commemoration-antiphon-${saint.common}`);
       const versicle = resolveCommon(`lauds-versicle-${saint.common}`);
       if (antiphon.status.la !== 'missing' || antiphon.status.en !== 'missing') {
         return { kind: 'preces', text: combineCommemorationBundle(antiphon, versicle, collect), label };
       }
-      return { kind: 'preces', text: collect, label };
+      return { kind: 'preces', text: asDraft(collect), label };
     }
   }
   return { kind: 'preces', text: { text: {}, status: { la: 'missing', en: 'missing' } }, label };
