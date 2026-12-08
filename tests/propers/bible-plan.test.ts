@@ -10,7 +10,7 @@ describe('getBiblePlanReadings citation labels', () => {
   });
 
   it('leaves a single-chapter reading unchanged', () => {
-    expect(readings[1]?.citation.la).toBe('Sir 42');
+    expect(readings[1]?.citation.la).toBe('Eccli 42');
   });
 
   it('leaves a verse-qualified citation unchanged, never merged into a range', () => {
@@ -38,7 +38,7 @@ describe('getBiblePlanReadings label uses the same book-alias normalization as v
     const readings = getBiblePlanReadings('post-pentecost-16', 'friday', '2026-09-18');
     expect(readings[0]?.citation.en).toBe('Jdt 11-13');
     // Latin column: canonicalBook('jdt') -> 'jdth', the Vulgate-canonical form.
-    expect(readings[0]?.citation.la).toBe('Jdth 11-13');
+    expect(readings[0]?.citation.la).toBe('Judith 11-13');
     expect(readings[0]?.label?.en).toBe('A reading from the book of Judith');
     expect(readings[0]?.label?.la).toBe('Léctio libri Judith');
   });

@@ -2,33 +2,59 @@
 // passages -- the one place that turns authored `passages:` into the line a
 // scripture reading shows under its heading, for every source that authors
 // readings this way (the bible plan, octave readings).
-import { canonicalBook } from '../scripture';
 import type { LanguageCode } from '../psalter/types';
 import type { ScriptureCitation } from './octave-readings';
 
-/** Capitalizes a book abbreviation for display, correctly handling a
- * leading ordinal digit (bible-plan.ts's book keys, both the raw English-
- * style ones authored in the TSV and canonicalBook's Vulgate-style ones,
- * both put the digit directly against the letters — "1sam", "1reg" — with
- * no space to capitalize past) by inserting the space and capitalizing
- * the letters that follow it instead of the digit itself. */
-function formatBookAbbrev(book: string): string {
-  const ordinal = book.match(/^(\d+)(.+)$/);
-  if (ordinal) {
-    const [, num, rest] = ordinal;
-    return `${num} ${rest!.charAt(0).toUpperCase()}${rest!.slice(1)}`;
-  }
-  return book.charAt(0).toUpperCase() + book.slice(1);
+/** Every book as [Latin abbreviation, English abbreviation, ...other spellings
+ * met in the data]. The Apocalypse is "Apoc" in both, never "Rev". */
+const BOOKS: readonly (readonly string[])[] = [
+  ['Gen', 'Gen'], ['Exod', 'Exod'], ['Lev', 'Lev'], ['Num', 'Num'], ['Deut', 'Deut'],
+  ['Jos', 'Josh'], ['Judic', 'Judg', 'jdc'], ['Ruth', 'Ruth'],
+  ['1 Reg', '1 Sam'], ['2 Reg', '2 Sam'], ['3 Reg', '1 Kgs'], ['4 Reg', '2 Kgs'],
+  ['1 Par', '1 Chr'], ['2 Par', '2 Chr'], ['1 Esdr', 'Ezra'], ['2 Esdr', 'Neh'],
+  ['Tob', 'Tob', 'tobias'], ['Judith', 'Jdt', 'jdth'], ['Esth', 'Esth'], ['Job', 'Job'], ['Ps', 'Ps'],
+  ['Prov', 'Prov'], ['Eccl', 'Eccl'], ['Cant', 'Song', 'canticleofcanticles'], ['Sap', 'Wis'],
+  ['Eccli', 'Sir', 'ecclesiasticus'], ['Isa', 'Isa', 'is', 'isaiah'], ['Jer', 'Jer'], ['Lam', 'Lam'],
+  ['Bar', 'Bar'], ['Ezech', 'Ezek'], ['Dan', 'Dan'], ['Osee', 'Hos'], ['Joel', 'Joel'], ['Amos', 'Amos'],
+  ['Abd', 'Obad'], ['Jon', 'Jonah'], ['Mich', 'Mic'], ['Nah', 'Nah'], ['Hab', 'Hab'], ['Soph', 'Zeph'],
+  ['Agg', 'Hag'], ['Zach', 'Zech', 'zechariah'], ['Mal', 'Mal'], ['1 Mach', '1 Macc'], ['2 Mach', '2 Macc'],
+  ['Matt', 'Matt', 'matth', 'matthew', 'matthaeus', 'matthæus', 'mt'], ['Marc', 'Mark'], ['Luc', 'Luke', 'lucas'],
+  ['Joann', 'John', 'joan', 'joannes', 'joh'], ['Act', 'Acts'], ['Rom', 'Rom', 'romans'],
+  ['1 Cor', '1 Cor', '1corinthians'], ['2 Cor', '2 Cor'], ['Gal', 'Gal'], ['Eph', 'Eph'],
+  ['Phil', 'Phil', 'philipp', 'philippians'], ['Col', 'Col'], ['1 Thess', '1 Thess'], ['2 Thess', '2 Thess'],
+  ['1 Tim', '1 Tim'], ['2 Tim', '2 Tim'], ['Tit', 'Titus'], ['Phlm', 'Phlm', 'philem'], ['Hebr', 'Heb'],
+  ['Jac', 'Jas'], ['1 Petr', '1 Pet', '1peter'], ['2 Petr', '2 Pet', '2peter'], ['1 Joann', '1 John', '1joan'],
+  ['2 Joann', '2 John', '2joan'], ['3 Joann', '3 John', '3joan'], ['Jud', 'Jude'], ['Apoc', 'Apoc', 'apo'],
+];
+
+const bookKey = (name: string) => name.toLowerCase().replace(/[\s.]/g, '');
+
+const BOOK_BY_KEY = new Map<string, readonly string[]>();
+for (const book of BOOKS) {
+  for (const name of book) BOOK_BY_KEY.set(bookKey(name), book);
+}
+// The scripture store's and bible plan's own keys for the two historical books.
+for (const [alias, la] of [['1kgs', '3reg'], ['2kgs', '4reg']]) BOOK_BY_KEY.set(alias!, BOOK_BY_KEY.get(la!)!);
+
+/** A book name: optional number, then a word, ahead of a chapter number. */
+const BOOK_IN_CITATION = /((?:[1-4] ?)?(?:Canticle of Canticles|[A-Za-zæœ]+))\.?(?= ?\d)/g;
+
+/** The book names in `citation` that no entry above knows. */
+export function unknownBooks(citation: string): string[] {
+  return [...citation.matchAll(BOOK_IN_CITATION)].map((m) => m[1]!).filter((name) => !BOOK_BY_KEY.has(bookKey(name)));
 }
 
-/** `lang: 'en'` displays the book as authored (bible-plan.ts's own TSV
- * import already prefers the familiar English abbreviation where it
- * diverges from the Vulgate one — see scripture/index.ts's BOOK_ALIASES
- * comment); `lang: 'la'` runs it through `canonicalBook` first so the
- * Latin column gets the real Vulgate form instead ("1 Reg" not "1 Sam"). */
-function citationLabel(citation: ScriptureCitation, lang: 'la' | 'en'): string {
-  const book = formatBookAbbrev(lang === 'la' ? canonicalBook(citation.book) : citation.book);
-  return citation.verses ? `${book} ${citation.chapter}:${citation.verses}` : `${book} ${citation.chapter}`;
+/** Rewrites every book name in `citation` to `lang`'s abbreviation, however
+ * the source spelled it ("Sap 5:5" is "Wis 5:5" in English). */
+export function normalizeCitation(citation: string, lang: 'la' | 'en'): string {
+  return citation.replace(BOOK_IN_CITATION, (whole, name: string) => {
+    const book = BOOK_BY_KEY.get(bookKey(name));
+    return book ? `${book[lang === 'la' ? 0 : 1]} ` : whole;
+  }).replace(/  +/g, ' ');
+}
+
+function citationLabel({ book, chapter, verses }: ScriptureCitation): string {
+  return verses ? `${book} ${chapter}:${verses}` : `${book} ${chapter}`;
 }
 
 /** Joins back-to-back verse ranges of one chapter ("1:1-3", "1:4-6", "1:7-9")
@@ -57,17 +83,15 @@ function mergeContiguousVerses(passages: ScriptureCitation[]): ScriptureCitation
  * 36, 37 — the source data authors one entry per chapter) into a compact
  * "Book start-end" range, since `citationLabel` alone would otherwise
  * produce a separate "Book N" for each chapter. Verse-qualified citations
- * never merge into a range. Grouping compares passages' raw (English-side)
- * `book` key regardless of `lang` — the same passages merge the same way
- * in both languages, only the displayed book name differs. */
-function formatCitationLabel(rawPassages: ScriptureCitation[], lang: 'la' | 'en'): string {
+ * never merge into a range. */
+function formatCitationLabel(rawPassages: ScriptureCitation[]): string {
   const passages = mergeContiguousVerses(rawPassages);
   const segments: string[] = [];
   let i = 0;
   while (i < passages.length) {
     const start = passages[i]!;
     if (start.verses) {
-      segments.push(citationLabel(start, lang));
+      segments.push(citationLabel(start));
       i++;
       continue;
     }
@@ -80,8 +104,7 @@ function formatCitationLabel(rawPassages: ScriptureCitation[], lang: 'la' | 'en'
     ) {
       j++;
     }
-    const book = formatBookAbbrev(lang === 'la' ? canonicalBook(start.book) : start.book);
-    segments.push(j > i ? `${book} ${start.chapter}-${passages[j]!.chapter}` : `${book} ${start.chapter}`);
+    segments.push(j > i ? `${start.book} ${start.chapter}-${passages[j]!.chapter}` : `${start.book} ${start.chapter}`);
     i = j + 1;
   }
   return segments.join('; ');
@@ -89,5 +112,6 @@ function formatCitationLabel(rawPassages: ScriptureCitation[], lang: 'la' | 'en'
 
 /** The bilingual citation for a reading made of `passages`. */
 export function formatCitation(passages: ScriptureCitation[]): Partial<Record<LanguageCode, string>> {
-  return { la: formatCitationLabel(passages, 'la'), en: formatCitationLabel(passages, 'en') };
+  const label = formatCitationLabel(passages);
+  return { la: normalizeCitation(label, 'la'), en: normalizeCitation(label, 'en') };
 }

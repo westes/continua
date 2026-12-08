@@ -74,7 +74,7 @@ matins-invitatory:
 # per id (see lauds-capitulum-apparition-of-the-immaculate-bvm.yml).
 lauds-capitulum:
   text: In me grátia omnis viæ et veritátis, in me omnis spes vitæ et virtútis. Ego, quasi rosa plantáta super rivos aquárum, fructificávi.
-  citation: Sir 24:25; 39:17
+  citation: Eccli 24:25; 39:17
   status: verified
 
 # Read from web/www/horas/Latin/Sancti/10-07.txt's own [Hymnus Laudes]
@@ -146,7 +146,7 @@ lauds-versicle:
 # and its English counterpart.
 prime-lectio:
   text: 'Quasi cedrus exaltáta sum in Líbano, et quasi cypréssus in monte Sion: quasi palma exaltáta sum in Cades, et quasi plantátio rosæ in Jéricho.'
-  citation: Sir 24:17-18
+  citation: Eccli 24:17-18
   status: verified
 
 # web/www/horas/Latin/Sancti/10-07.txt's own [Capitulum Sexta] and
@@ -158,7 +158,7 @@ sext-capitulum:
     R. Deo grátias.
     V. Post partum, Virgo, invioláta permansísti.
     R. Dei Génetrix, intercéde pro nobis.
-  citation: Sir 39:19
+  citation: Eccli 39:19
   status: verified
 
 # web/www/horas/Latin/Sancti/10-07.txt's own [Capitulum Nona], which is
@@ -173,7 +173,7 @@ none-capitulum:
     R. Deo grátias.
     V. Speciósa facta es et suávis.
     R. In delíciis tuis, sancta Dei Génetrix.
-  citation: Sir 24:17-18
+  citation: Eccli 24:17-18
   status: verified
 
 # Second Vespers hymn (also the default when no `-first` variant applies):
@@ -462,7 +462,7 @@ nocturn-readings:
   readings:
     - nocturn: 2
       isGospel: false
-      citation: Sir 24:24-31
+      citation: Eccli 24:24-31
       text: Ego mater pulchræ dilectiónis, et timóris, et agnitiónis, et sanctæ spei. In me grátia omnis viæ et veritátis, in me omnis spes vitæ et virtútis. Transíte ad me, omnes qui concupíscitis me, et a generatiónibus meis implémini; spíritus enim meus super mel dulcis, et heréditas mea super mel et favum. Memória mea in generatiónes sæculórum. Qui edunt me, adhuc esúrient, et qui bíbunt me, adhuc sítient. Qui audit me non confundétur, et qui operántur in me non peccábunt. Qui elúcidant me, vitam ætérnam habébunt.
       responsory: |-
         R. Quæ est ista quæ procéssit sicut sol, et formósa tamquam Jerúsalem? Vidérunt eam fíliæ Sion, et beátam dixérunt, * Et regínæ laudavérunt eam.

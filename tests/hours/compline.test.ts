@@ -52,7 +52,7 @@ describe('resolveOrdo("compline", ...)', () => {
   it('gives the capitulum its scripture citation (fixed, not Sunday/feria-split)', () => {
     const ordo = resolveOrdo('compline', MONDAY);
     const chapter = ordo.parts.find((p) => p.kind === 'chapter');
-    expect(chapter && chapter.kind === 'chapter' ? chapter.text.citation?.en : undefined).toBe('Jer. 14:9');
+    expect(chapter && chapter.kind === 'chapter' ? chapter.text.citation?.en : undefined).toBe('Jer 14:9');
   });
 
   it('resolves the Nunc Dimittis as a canticle with an opening antiphon, plus a full antiphon reprise', () => {

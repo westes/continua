@@ -11,6 +11,7 @@ import * as matins from './matins';
 import { resolveDay } from '../calendar';
 import { resolveEveningDay } from '../calendar/vespers';
 import { resolveGloriaPatri } from './resolve-common';
+import { normalizeCitation } from '../propers/citations';
 
 // Vespers and Compline resolve their *content* off resolveEveningDay's
 // possibly-anticipated identity (e.g. Holy Saturday evening is already
@@ -52,11 +53,27 @@ function withGloriaPatri(parts: ResolvedPart[], gloriaPatri: ResolvedText | unde
   });
 }
 
+/** Spells every citation's book names for its column, in one place, so no
+ * source file's habit ("Sap" in an English file) reaches the page. */
+function withBookNames<T>(value: T): T {
+  if (Array.isArray(value)) return value.map(withBookNames) as T;
+  if (!value || typeof value !== 'object') return value;
+  return Object.fromEntries(
+    Object.entries(value).map(([key, inner]) => {
+      if (key !== 'citation' || !inner || typeof inner !== 'object') return [key, withBookNames(inner)];
+      const named = Object.entries(inner as Record<string, string | undefined>).map(
+        ([lang, text]) => [lang, text && normalizeCitation(text, lang === 'la' ? 'la' : 'en')],
+      );
+      return [key, Object.fromEntries(named)];
+    }),
+  ) as T;
+}
+
 export function resolveOrdo(hourId: HourId, date: string): ResolvedOrdo {
   const ordo = registry[hourId](date);
   const day = EVENING_HOURS.has(hourId) ? resolveEveningDay(date) : resolveDay(date);
   const gloriaPatri = resolveGloriaPatri(day);
-  return { ...ordo, parts: withGloriaPatri(ordo.parts, gloriaPatri) };
+  return { ...ordo, parts: withBookNames(withGloriaPatri(ordo.parts, gloriaPatri)) };
 }
 
 export { HOUR_IDS };

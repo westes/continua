@@ -148,7 +148,7 @@ describe('resolveOrdo("matins", ...) ferial (1-nocturn) branch', () => {
     // commemorated saint here) — see the next test for the 3-reading case.
     expect(lessons).toHaveLength(2);
     const citations = lessons.map((l) => l.text.citation?.en);
-    expect(citations).toEqual(['Isa 6-7', 'Sap 2']);
+    expect(citations).toEqual(['Isa 6-7', 'Wis 2']);
     // The Vulgate/Douay-Rheims bulk import (2026-09-03) landed the real
     // text for these passages.
     expect(lessons[0]?.text.status.en).toBe('verified');
@@ -171,7 +171,7 @@ describe('resolveOrdo("matins", ...) ferial (1-nocturn) branch', () => {
     // advent-1.yml's patristic content also pools into this date.
     const bookLessons = lessons.filter((l) => l.text.citation?.en !== undefined);
     expect(bookLessons).toHaveLength(2);
-    expect(bookLessons.map((l) => l.text.citation?.en)).toEqual(['Isa 6-7', 'Sap 2']);
+    expect(bookLessons.map((l) => l.text.citation?.en)).toEqual(['Isa 6-7', 'Wis 2']);
     expect(bookLessons[0]?.text.status.en).toBe('verified');
     // St. Bibiana's own proper reading (no citation of her own — it's a
     // continuous vita, not a scripture pericope) — the actual 3rd reading
