@@ -232,7 +232,7 @@ export interface HourDefinition {
 /** A part with its text actually filled in, ready for the UI to render. */
 export type ResolvedPart =
   | { kind: 'hymn' | 'chapter' | 'responsory' | 'versicle' | 'prayer'; text: ResolvedText }
-  // `labelLa` (here and on 'section-heading'/'lesson'/'gospel') is the Latin
+  // `labelLa` (and 'lesson' `labelLa`, 'gospel' `sourceLa` below) is the Latin
   // column's wording of a heading built at resolve time; fixed headings are
   // translated by the UI (ui/headings.ts).
   | { kind: 'preces'; text: ResolvedText; label?: string; labelLa?: string }
