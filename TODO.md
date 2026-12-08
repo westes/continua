@@ -61,17 +61,6 @@ content in the same shape, not a design change. The dated log below is that pipe
 
 4. **Content and display fixes (noted 2026-11-03)**
    Each item is independent; work and close them one at a time.
-   - Apocalypse naming sweep. New convention: the long form is "the Apocalypse of Saint John" (or
-     similar) and the book abbreviation is "Apoc". Scan `src`, tests and this file for Revelation,
-     Revelations, Apocal and Apoc. Known places: the `apoc` English incipit in
-     `propers/bible-book-incipits.ts` ("Revelation of Saint John the Apostle"); `citation:` fields in
-     `en/propers/most-holy-redeemer.yml` and `crown-of-thorns.yml`; the header comment of
-     `la/propers/dedication-of-the-basilica-of-the-most-holy-savior.yml`; a comment in
-     `data/hours/matins-responsories-by-book.yml`; martyrology prose in `04-11.yml` and `12-27.yml`;
-     the abbreviation table in `propers/citations.ts`; and the bible-plan chapter entries
-     (`apoc` key in `post-pentecost-23-*` and `post-pentecost-24-*`; check what displays). Leave
-     scripture text itself alone ("The Revelation of Jesus Christ" in `data/scripture/apoc-*.yml`).
-     Update any test that asserts the old labels.
    - All Souls entries at Prime on Nov 1 (the Nov 2 martyrology) look garbled or repeated. First
      reproduce the rendered Prime for 2026-11-01 and read it back; do not guess a cause. Places to
      check: `11-02.yml` (`leadEntries: 1`), the All Souls handling in `hours/prime.ts` (~line 157),
@@ -9184,3 +9173,10 @@ St. Francis of Paola.
 
 - Cut the English parenthetical about the Greek tradition (the Latin had none) and the stray first mention of
   Proculus, who keeps his own paragraph.
+
+
+### Apocalypse naming sweep (2026-12-08)
+
+- The book is "the Apocalypse" and is cited "Apoc": fixed the citations on Most Holy Redeemer and the Crown of
+  Thorns, and "Revelation" in two Matins readings (St. Michael, St. Raphael) and two Martyrology entries.
+  Scripture text itself is unchanged.
