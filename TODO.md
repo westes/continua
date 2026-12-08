@@ -67,10 +67,6 @@ content in the same shape, not a design change. The dated log below is that pipe
      `hours/martyrology-announcement.ts`, `martyrology/index.ts`. Then settle with Will what it should
      say. Also in `11-02.yml`: the Latin Sebaste entry and the "In monastério Agaunénsi" entry run
      together with no blank line between them.
-   - St. Siricius: take him off the Oct 31 calendar but keep him in the app. In
-     `calendar/sanctoral-calendar.yml`, change `"10-31": [vigil-of-all-saints, st-siricius]` to just the
-     Vigil. Keep his saint file and both propers files, as with the Sept 1 saints. Check tests that
-     depend on him, and note in his file header that he is off-calendar.
    - Octave day headings, every octave (decided 2026-11-03): in the main area of the app, show "the nth
      day in the octave of X" (e.g. "the third day in the octave of All Saints") for days 2-7; leave the
      tab title as "Octave of X (nth Day)". Code is in `calendar/day-label.ts` (`octaveLabel`,
@@ -9180,3 +9176,8 @@ St. Francis of Paola.
 - The book is "the Apocalypse" and is cited "Apoc": fixed the citations on Most Holy Redeemer and the Crown of
   Thorns, and "Revelation" in two Matins readings (St. Michael, St. Raphael) and two Martyrology entries.
   Scripture text itself is unchanged.
+
+
+### St. Siricius off the calendar (2026-12-08)
+
+- Oct 31 is the Vigil of All Saints alone. His saint file and propers stay on disk, restorable.
