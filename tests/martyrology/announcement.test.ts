@@ -13,8 +13,6 @@ const CASES: [string, string][] = [
   ['2026-07-06', 'On the morrow is the Octave Day of Ss. Peter and Paul, Apostles.'],
   ['2026-08-17', 'On the morrow is the octave day of St. Lawrence, Deacon and Martyr.'],
   ['2026-12-15', 'On the morrow is the octave day of the Immaculate Conception of the Blessed Virgin Mary.'],
-  ['2026-11-02', 'On the morrow we celebrate the feast of the Commemoration of All the Faithful Departed.'],
-  ['2025-11-03', 'On the morrow we celebrate the feast of the Commemoration of All the Faithful Departed.'],
   ['2027-08-30', 'On the morrow we celebrate the feast of St. Rose of Lima, Virgin.'],
   ['2026-11-04', 'On the morrow we celebrate the feast of St. Charles Borromeo, Bishop and Confessor.'],
   ['2026-05-27', 'On the morrow we celebrate the feast of St. Bede the Venerable, Priest, Confessor and Doctor of the Church.'],
@@ -48,5 +46,14 @@ describe('martyrology feast announcements', () => {
     const p = (part && 'text' in part ? part.text.text?.en ?? '' : '').split('\n\n');
     expect(p[1]).toBe('On the morrow we celebrate the feast of the Nativity of St. John the Baptist.');
     expect(p[2]).toBe('Upon the same 24th day of June, were born into the better life:');
+  });
+
+  it("reads All Souls once, as its own introduction under the date", () => {
+    const part = resolveOrdo('2026-11-01').parts.find((x) => x.kind === 'lesson' && x.label === 'Martyrology');
+    const p = (part && 'text' in part ? part.text.text?.en ?? '' : '').split('\n\n');
+    expect(p[0]).toMatch(/^November 2, 2026/);
+    expect(p[1]).toMatch(/^On this day, the Commemoration of all the Faithful Departed/);
+    expect(p[2]).toBe('Upon the same 2nd day of November, were born into the better life:');
+    expect(p[3]).toMatch(/^Holy Victorinus/);
   });
 });

@@ -152,20 +152,14 @@ function resolvePart(part: HourPart, date: string, day: LiturgicalDay): Resolved
     }
     case 'martyrology': {
       // Prime reads tomorrow's entry; the announcement is tomorrow's winner's.
-      const entry = getMartyrologyEntryFor(date, martyrologyAnnouncementFor(addDays(date, 1)));
-      // A feast may open its own Martyrology entry with an introduction (All
-      // Souls' "Hac die Commemoratio..."); that entry is read at Prime the
-      // day before, so it comes from tomorrow's winner.
+      // A feast with its own Martyrology introduction (All Souls' "Hac die
+      // Commemoratio...") reads that in place of the generated announcement.
       const winner = resolveOfficeWinner(resolveDay(addDays(date, 1)));
       const saint = winner.kind === 'sanctoral' ? getSaintRecord(winner.id) : undefined;
       const intro = saint?.propers ? resolveCommon(`martyrology-intro-${saint.propers}`) : undefined;
-      const text: Partial<Record<string, string>> = { ...entry.text };
-      if (intro) {
-        for (const lang of ['la', 'en'] as const) {
-          if (intro.text[lang] && text[lang]) text[lang] = `${intro.text[lang]}\n\n${text[lang]}`;
-        }
-      }
-      return [{ kind: 'lesson', text: { text, status: entry.status }, label: 'Martyrology' }];
+      const announcement = intro?.text.la ? intro.text : martyrologyAnnouncementFor(addDays(date, 1));
+      const entry = getMartyrologyEntryFor(date, announcement);
+      return [{ kind: 'lesson', text: { text: entry.text, status: entry.status }, label: 'Martyrology' }];
     }
     case 'rule-reading': {
       const reading = getRegulaReadingFor(date);

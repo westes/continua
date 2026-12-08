@@ -59,13 +59,6 @@ content in the same shape, not a design change. The dated log below is that pipe
      knobs: demoting a feast's `rank` alone leaves its octave strength, so the UI should set
      or present both together.
 
-4. **Content and display fixes (noted 2026-11-03)**
-   Each item is independent; work and close them one at a time.
-   - All Souls at Prime on Nov 1: reproduced 2026-12-08. The commemoration is stated three times: the
-     "Hac die / On this day" introduction (`hours/prime.ts`, printed above the date heading), the generated
-     "On the morrow" announcement, and the lead entry in `11-02.yml`. Waiting on Will for what it should
-     say. (The run-together Sebaste/Agaunum paragraphs once noted here are already separate.)
-
 # Work Log
 
 ### St. Benedict Joseph Labre, St. Felix of Cantalice and St. Stanislaus Kostka added (2026-10-11)
@@ -9179,3 +9172,10 @@ St. Francis of Paola.
 - The header now reads "The third day in the octave of All Saints" / "Dies tertia infra Octavam Omnium
   Sanctorum" for days within an octave; the tab title is unchanged. Each octave record gained
   `nameLaGenitive`, which the closing day's "In Octava ..." uses too.
+
+
+### All Souls said once in the Martyrology (2026-12-08)
+
+- Prime on the eve read it three times. Will chose to keep only the "Hac die / On this day" paragraph, under the
+  date, in place of the generated announcement; the lead entry in `11-02.yml` and the saint's
+  `martyrologyAnnouncement` flag are gone.
