@@ -221,6 +221,12 @@ describe('getDayLabel — commemorated Sunday/feria under a sanctoral winner', (
   });
 });
 
+describe('getDayLabel — Latin octave days', () => {
+  it('puts the feast in the genitive', () => {
+    expect(getDayLabel(resolveDay('2028-11-03')).la).toContain('Dies tertia infra Octavam Omnium Sanctorum');
+  });
+});
+
 describe('getDayLabel — active octave', () => {
   it('shows the octave day itself as the primary label, plus a lesser saint commemorated alongside it', () => {
     // St. Lawrence's own octave (Aug 10-17); Aug 12 is day 3, and also St.
@@ -228,7 +234,7 @@ describe('getDayLabel — active octave', () => {
     // so she's commemorated rather than winning. Matches the live engine's
     // own title for this date directly (see saints/st-clare.yml).
     expect(getDayLabel(resolveDay('2026-08-12')).en).toBe(
-      'Octave of St. Lawrence, Deacon and Martyr (3rd Day, Semidouble) — St. Clare, Virgin',
+      'The third day in the octave of St. Lawrence, Deacon and Martyr (Semidouble) — St. Clare, Virgin',
     );
   });
 
@@ -246,7 +252,7 @@ describe('getDayLabel — active octave', () => {
     // "real content closed the gap" shape as August's Lawrence/Assumption
     // overlap. Day 3 of the same octave (2028-11-03, a Friday) is still
     // genuinely open -- no sanctoral entry, no separate commemoration.
-    expect(getDayLabel(resolveDay('2028-11-03')).en).toBe('Octave of All Saints (3rd Day, Semidouble)');
+    expect(getDayLabel(resolveDay('2028-11-03')).en).toBe('The third day in the octave of All Saints (Semidouble)');
   });
 
   it("Trinity Sunday itself outranks Pentecost's own octave, which is technically still active on the same day (day 8)", () => {
@@ -304,10 +310,10 @@ describe('getDayLabel — active octave', () => {
     // Assumption octave's Day 3, whose governing start date is Aug 15)
     // ahead of it, before he left the calendar.
     expect(getDayLabel(resolveDay('2026-08-17')).en).toBe(
-      'Octave of St. Lawrence, Deacon and Martyr (Double) — Octave of the Assumption of the Blessed Virgin Mary (3rd Day)',
+      'Octave of St. Lawrence, Deacon and Martyr (Double) — The third day in the octave of the Assumption of the Blessed Virgin Mary',
     );
     expect(getDayLabel(resolveDay('2026-08-18')).en).toBe(
-      'Octave of the Assumption of the Blessed Virgin Mary (4th Day, Double)',
+      'The fourth day in the octave of the Assumption of the Blessed Virgin Mary (Double)',
     );
   });
 
@@ -384,7 +390,7 @@ describe('getDayLabel — active octave', () => {
     // reference engine's own live behavior (which has Eudes winning
     // outright as Duplex) -- see this project's "not a reconstruction" note.
     expect(getDayLabel(resolveDay('2026-08-19')).en).toBe(
-      'Octave of the Assumption of the Blessed Virgin Mary (5th Day, Double) — St. John Eudes, Confessor',
+      'The fifth day in the octave of the Assumption of the Blessed Virgin Mary (Double) — St. John Eudes, Confessor',
     );
   });
 });

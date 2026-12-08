@@ -25,7 +25,7 @@ describe('an ordinary Sunday on a mere mid-octave day, no other contender', () =
   it("mentions the Sunday in the header, alongside the octave's own commemoration", () => {
     const label = getDayLabel(day);
     expect(label.en).toContain('Sunday after Trinity');
-    expect(label.en).toContain('Octave of the Nativity');
+    expect(label.en).toContain('in the octave of the Nativity');
   });
 
   it("resolveOfficeWinner doesn't synthesize a fake sanctoral winner from the octave", () => {

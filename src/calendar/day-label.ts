@@ -496,36 +496,30 @@ function appendParen(base: Bi, parts: readonly (Bi | undefined)[]): Bi {
 /** The octave's own day count as a standalone fragment ("3rd Day" /
  * "Dies Tertia"), for `appendParen` to fold into whichever headline needs
  * it — `undefined` on the octave's own closing day, which doesn't carry a
- * day count at all (see `octaveCoreName`'s doc comment for why). */
+ * day count at all (it is "the octave" itself). */
 function octaveDayPhrase(octave: ActiveOctave): Bi | undefined {
   return octave.isClosingDay ? undefined : bi(`${ordinal(octave.dayNumber)} Day`, `Dies ${ordinalLa(octave.dayNumber)}`);
 }
 
-/** "Octave of St. Lawrence" for an ordinary mid-octave day ("Octava S.
- * Laurentii Martyris") or the octave's own closing day ("In Octava S.
- * Laurentii Martyris") — real DO Latin distinguishes "infra octavam"
- * (within the octave, days 2-7) from "in octava" (on the octave day
- * itself, day 8), live-verified: Aug 17 (St. Lawrence's closing day)
- * titles itself "In Octava S. Laurentii Martyris", not "Octava die infra
- * Octavam...". Day 1 shouldn't normally reach either branch (that day's
- * own winner is the feast itself, handled above before this is ever
- * called) — kept simple rather than special-cased for that rare edge case
- * (see applyOctaves's own `isOwnStartDay` comment in calendar/index.ts for
- * when it can happen). Falls back to the English name for `la` too when
- * the octave's own record has no authored `nameLa` yet (see file header).
- * Bare — no day count, no rank; every caller folds those in itself via
- * `appendParen`/`octaveDayPhrase`, since which of them belongs depends on
- * context (a commemoration gets the day count but not the rank; the
- * primary headline gets both; the title gets the day count but a curated
- * short name instead of the full one — see `octaveTitleName`). */
-function octaveCoreName(octave: ActiveOctave): Bi {
+const ORDINAL_WORD_EN = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
+
+/** The header's wording of an octave day: "The third day in the octave of
+ * All Saints" for the days within it, "Octave of ..." for the closing day.
+ * The tab title keeps its own shorter form (`octaveTitleName`). */
+function octaveHeadline(octave: ActiveOctave): Bi {
   const name = biName(octave.name, octave.nameLa);
-  const octaveOf = bi(`Octave of ${lowercaseLeadingArticle(name.en)}`, `Octava ${name.la}`);
-  return octave.isClosingDay ? bi(octaveOf.en, `In ${octaveOf.la}`) : octaveOf;
+  const en = lowercaseLeadingArticle(name.en);
+  const la = octave.nameLaGenitive ?? name.la;
+  return octave.isClosingDay
+    ? bi(`Octave of ${en}`, `In Octava ${la}`)
+    : bi(
+        `The ${ORDINAL_WORD_EN[octave.dayNumber] ?? ordinal(octave.dayNumber)} day in the octave of ${en}`,
+        `Dies ${ordinalLa(octave.dayNumber)} infra Octavam ${la}`,
+      );
 }
 
 function octaveLabel(octave: ActiveOctave): Bi {
-  return appendParen(octaveCoreName(octave), [octaveDayPhrase(octave), formatRank(octave.wins)]);
+  return appendParen(octaveHeadline(octave), [formatRank(octave.wins)]);
 }
 
 /** Same phrasing as `octaveLabel`, but without the rank — the real DO
@@ -539,7 +533,7 @@ function octaveLabel(octave: ActiveOctave): Bi {
  * unlike the rank, still belongs here regardless (it's not a "won as"
  * fact, just which day of the octave this is). */
 function octaveCommemorationLabel(octave: ActiveOctave): Bi {
-  return appendParen(octaveCoreName(octave), [octaveDayPhrase(octave)]);
+  return octaveHeadline(octave);
 }
 
 /** `getDayTitleName`'s own octave form — "Octave of {short name}", plus

@@ -146,7 +146,7 @@ describe('Ember days', () => {
     // own Ember identity -- the Octave still rides along as a
     // commemoration, not dropped.
     expect(getDayLabel(resolveDay('2026-05-27')).en).toContain('Ember Wednesday in Pentecost');
-    expect(getDayLabel(resolveDay('2026-05-27')).en).toContain('Octave of Pentecost');
+    expect(getDayLabel(resolveDay('2026-05-27')).en).toContain('in the octave of Pentecost');
     expect(getDayLabel(resolveDay('2026-05-29')).en).toContain('Ember Friday in Pentecost');
     expect(getDayLabel(resolveDay('2026-05-30')).en).toContain('Ember Saturday in Pentecost');
   });

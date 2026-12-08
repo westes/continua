@@ -21,6 +21,8 @@ export interface ActiveOctave {
   /** Latin form of `name`, when authored — see calendar/types.ts's
    * `SanctoralIdentity.nameLa` doc comment for the display fallback. */
   nameLa?: string;
+  /** `nameLa` in the genitive (OctaveConfig). */
+  nameLaGenitive?: string;
   /** Short form of `name` for the browser tab title only — see
    * `calendar/feasts.ts`'s `SaintRecord.titleName` doc comment. Sourced
    * from whichever underlying record (saint or temporal feast) declared
@@ -86,7 +88,7 @@ function considerCandidate(
   seen.add(id);
   const isClosingDay = closing;
   const wins = isClosingDay ? (octave.closingDayRank ?? DEFAULT_CLOSING_DAY_RANK) : (octave.wins ?? DEFAULT_WINS);
-  active.push({ id, name, nameLa, titleName, titleNameLa, wins, dayNumber, isClosingDay });
+  active.push({ id, name, nameLa, nameLaGenitive: octave.nameLaGenitive, titleName, titleNameLa, wins, dayNumber, isClosingDay });
 }
 
 /** Every octave (sanctoral or temporal) whose window covers `isoDate`,

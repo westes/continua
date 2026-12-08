@@ -67,13 +67,6 @@ content in the same shape, not a design change. The dated log below is that pipe
      `hours/martyrology-announcement.ts`, `martyrology/index.ts`. Then settle with Will what it should
      say. Also in `11-02.yml`: the Latin Sebaste entry and the "In monastério Agaunénsi" entry run
      together with no blank line between them.
-   - Octave day headings, every octave (decided 2026-11-03): in the main area of the app, show "the nth
-     day in the octave of X" (e.g. "the third day in the octave of All Saints") for days 2-7; leave the
-     tab title as "Octave of X (nth Day)". Code is in `calendar/day-label.ts` (`octaveLabel`,
-     `octaveDayPhrase`, `octaveTitleName`), which today share one form for both. Latin headline:
-     "Dies tertia infra Octavam Omnium Sanctorum" (ordinal agreeing with dies, as `ordinalLa` already
-     does; "infra Octavam" is the breviary's own idiom). The closing day (Nov 8) keeps its "In Octava"
-     form.
 
 # Work Log
 
@@ -9181,3 +9174,10 @@ St. Francis of Paola.
 ### St. Siricius off the calendar (2026-12-08)
 
 - Oct 31 is the Vigil of All Saints alone. His saint file and propers stay on disk, restorable.
+
+
+### Octave day headings (2026-12-08)
+
+- The header now reads "The third day in the octave of All Saints" / "Dies tertia infra Octavam Omnium
+  Sanctorum" for days within an octave; the tab title is unchanged. Each octave record gained
+  `nameLaGenitive`, which the closing day's "In Octava ..." uses too.

@@ -181,6 +181,8 @@ export interface SanctoralIdentity {
  */
 export interface OctaveConfig {
   enabled: boolean;
+  /** The feast's Latin name in the genitive, for "infra Octavam ...". */
+  nameLaGenitive?: string;
   /** Length of the octave in days, inclusive of the feast's own day. Default 8. */
   days?: number;
   /** Rank threshold: an occurring saint at this rank or higher keeps the
