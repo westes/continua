@@ -61,12 +61,10 @@ content in the same shape, not a design change. The dated log below is that pipe
 
 4. **Content and display fixes (noted 2026-11-03)**
    Each item is independent; work and close them one at a time.
-   - All Souls entries at Prime on Nov 1 (the Nov 2 martyrology) look garbled or repeated. First
-     reproduce the rendered Prime for 2026-11-01 and read it back; do not guess a cause. Places to
-     check: `11-02.yml` (`leadEntries: 1`), the All Souls handling in `hours/prime.ts` (~line 157),
-     `hours/martyrology-announcement.ts`, `martyrology/index.ts`. Then settle with Will what it should
-     say. Also in `11-02.yml`: the Latin Sebaste entry and the "In monastério Agaunénsi" entry run
-     together with no blank line between them.
+   - All Souls at Prime on Nov 1: reproduced 2026-12-08. The commemoration is stated three times: the
+     "Hac die / On this day" introduction (`hours/prime.ts`, printed above the date heading), the generated
+     "On the morrow" announcement, and the lead entry in `11-02.yml`. Waiting on Will for what it should
+     say. (The run-together Sebaste/Agaunum paragraphs once noted here are already separate.)
 
 # Work Log
 
