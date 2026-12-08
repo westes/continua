@@ -61,11 +61,6 @@ content in the same shape, not a design change. The dated log below is that pipe
 
 4. **Content and display fixes (noted 2026-11-03)**
    Each item is independent; work and close them one at a time.
-   - Philologus and Patrobas (`11-04.yml`): cut the parenthetical "(According to the Greek tradition
-     Patrobas was Bishop of Pozzuoli and then of Naples, and Philologus of Sinope, in Paphlagonia.)"
-     and check the Latin for a counterpart. The same entry runs "At Autun, the holy martyr Proculus"
-     onto the Philologus line and then gives Proculus again as his own paragraph; fix that duplicate
-     while there.
    - Apocalypse naming sweep. New convention: the long form is "the Apocalypse of Saint John" (or
      similar) and the book abbreviation is "Apoc". Scan `src`, tests and this file for Revelation,
      Revelations, Apocal and Apoc. Known places: the `apoc` English incipit in
@@ -9183,3 +9178,9 @@ St. Francis of Paola.
 
 - Removed "His feast, however, is kept upon the next day" (and its Latin) from the Nov 3 entry; his record now
   sets `martyrologyAnnouncement`, so Prime on Nov 3 announces him from the calendar.
+
+
+### Philologus and Patrobas entry (2026-12-08)
+
+- Cut the English parenthetical about the Greek tradition (the Latin had none) and the stray first mention of
+  Proculus, who keeps his own paragraph.
