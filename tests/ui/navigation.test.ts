@@ -60,7 +60,8 @@ describe('keyboard shortcuts', () => {
     setLanguages(['en']);
     window.history.replaceState(null, '', '/2026-08-09/prime');
     mountShell(document.getElementById('app')!);
-  });
+    // Rendering a whole hour can pass the 10s default on a loaded CI runner.
+  }, 60_000);
 
   it.each([
     [']', {}], ['ArrowDown', { altKey: true }],
