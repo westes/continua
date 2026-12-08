@@ -61,13 +61,6 @@ content in the same shape, not a design change. The dated log below is that pipe
 
 4. **Content and display fixes (noted 2026-11-03)**
    Each item is independent; work and close them one at a time.
-   - Felix de Valois martyrology entry (`src/data/martyrology/11-04.yml`, the entry read at Prime on
-     Nov 3): cut the clause "whose feast is kept by decree of Innocent XI upon the 20th day of this same
-     month of November, but by us upon the 26th day of the same" from both languages. Felix gets his own
-     calendaring note through the `martyrologyAnnouncement` mechanism on
-     `calendar/saints/st-felix-of-valois.yml` (already set; wording is generated in
-     `hours/martyrology-announcement.ts`). Check that the generated note can say "kept on Nov 26", and
-     extend it if not. Do together with the Charles Borromeo item below.
    - Philologus and Patrobas (`11-04.yml`): cut the parenthetical "(According to the Greek tradition
      Patrobas was Bishop of Pozzuoli and then of Naples, and Philologus of Sinope, in Paphlagonia.)"
      and check the Latin for a counterpart. The same entry runs "At Autun, the holy martyr Proculus"
@@ -9181,3 +9174,10 @@ St. Francis of Paola.
   Vespers, so a saint authored later can't regress silently.
 - Not fixed: `first-martyrs-of-the-church-of-rome` and `ss-andrew-dung-lac-and-companions` have no collect at all;
   both are unwired, so unreachable until authored.
+
+
+### Felix de Valois martyrology entry (2026-12-08)
+
+- Cut the sentence naming other feast days for him from the Nov 4 entry, in both languages. No calendar note is
+  generated: he has been off the calendar since the sanctoral thinning (his record keeps
+  `martyrologyAnnouncement`, so restoring him restores the note).
