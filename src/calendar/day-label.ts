@@ -102,6 +102,15 @@ export function emberDayLabel(id: string): Bi | undefined {
   return EMBER_DAY_NAMES[id];
 }
 
+const LATIN_SEASON_PHRASE: Partial<Record<string, string>> = {
+  christmastide: 'in Tempore Nativitatis',
+  epiphanytide: 'post Epiphaniam',
+  ascensiontide: 'in Tempore Ascensionis',
+  pentecost: 'in Tempore Pentecostes',
+  'corpus-christi': 'in Festo Corporis Christi',
+  'sacred-heart': 'in Festo Sacratissimi Cordis',
+};
+
 function capitalize(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
@@ -424,8 +433,8 @@ export function temporalLabel(day: LiturgicalDay): Bi {
     // a gap to fill later. No authored Latin season name exists for these
     // yet, so `la` falls back to the same
     // English season word.
-    const seasonName = capitalize(day.season.replace(/-/g, ' '));
-    return bi(`${weekdayName.en} in ${seasonName}`, `${weekdayName.la} in ${seasonName}`);
+    const seasonName = day.season.split('-').map(capitalize).join(' ');
+    return bi(`${weekdayName.en} in ${seasonName}`, `${weekdayName.la} ${LATIN_SEASON_PHRASE[day.season] ?? `in ${seasonName}`}`);
   }
 
   const year = Number(day.date.slice(0, 4));
@@ -693,13 +702,13 @@ function collectCommemorations(
 }
 
 const RANK_LABELS: Record<FeastClass, Bi> = {
-  simplex: bi('Simplex', 'Simplex'),
+  simplex: bi('Simple', 'Simplex'),
   vigil: bi('Vigil', 'Vigilia'),
-  semiduplex: bi('Semiduplex', 'Semiduplex'),
-  duplex: bi('Duplex', 'Duplex'),
-  'duplex-majus': bi('Duplex Majus', 'Duplex Majus'),
-  'duplex-2-classis': bi('Duplex II Class', 'Duplex II. Classis'),
-  'duplex-1-classis': bi('Duplex I Class', 'Duplex I. Classis'),
+  semiduplex: bi('Semidouble', 'Semiduplex'),
+  duplex: bi('Double', 'Duplex'),
+  'duplex-majus': bi('Greater Double', 'Duplex Majus'),
+  'duplex-2-classis': bi('Double of the II Class', 'Duplex II. Classis'),
+  'duplex-1-classis': bi('Double of the I Class', 'Duplex I. Classis'),
 };
 
 /** The day's own winning saint's rank, parenthesized after their name —
@@ -719,11 +728,11 @@ function formatRank(rank: FeastClass): Bi {
  * Semiduplex regardless of whether it's additionally "privileged"
  * (privilege is about resisting supersession, a property of
  * `temporalCategory`, not a higher spot on the duplex scale) — so both
- * Sunday categories share one label here. Both "Semiduplex" and "Feria"
- * are already the real Latin words, so `en`/`la` coincide here too. */
+ * Sunday categories share one label here. "Feria" is the usual word in
+ * English too, so `en`/`la` coincide for it. */
 const TEMPORAL_CATEGORY_RANK_LABELS: Record<TemporalCategory, Bi> = {
-  'ordinary-sunday': bi('Semiduplex', 'Semiduplex'),
-  'privileged-sunday': bi('Semiduplex', 'Semiduplex'),
+  'ordinary-sunday': bi('Semidouble', 'Semiduplex'),
+  'privileged-sunday': bi('Semidouble', 'Semiduplex'),
   'ordinary-feria': bi('Feria', 'Feria'),
   'privileged-feria-minor': bi('Feria', 'Feria'),
   'privileged-feria-ember': bi('Feria', 'Feria'),

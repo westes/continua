@@ -122,7 +122,7 @@ describe('resolveOrdo("compline", ...)', () => {
     const last = eve.parts[eve.parts.length - 1];
     expect(last?.kind === 'preces' ? last.label : undefined).toBe('Alma Redemptoris Mater');
     expect(eve.dayLabel?.en).toBe(
-      'The 1st Sunday of Advent (Semiduplex) — Vigil of St. Andrew (of today) — St. Andrew, Apostle (transferred away)',
+      'The 1st Sunday of Advent (Semidouble) — Vigil of St. Andrew (of today) — St. Andrew, Apostle (transferred away)',
     );
 
     const dayBefore = resolveOrdo('compline', '2025-11-28');

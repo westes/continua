@@ -62,14 +62,14 @@ describe('Advent 4 Sunday landing on Dec 24 (the Vigil of Christmas)', () => {
     expect(vigilGospel?.kind).toBe('gospel');
     if (vigilGospel?.kind === 'gospel') {
       expect(vigilGospel.text.status.la).toBe('verified');
-      expect(vigilGospel.homily?.source).toContain('Jerome');
+      expect(vigilGospel.homily?.source).toMatchObject({ en: expect.stringContaining('Jerome') });
       expect(vigilGospel.homily?.text.status.la).toBe('verified');
     }
     const advent4Gospel = gospels.find((g) => g.kind === 'gospel' && g.text.citation?.la === 'Luc 3:1-6');
     expect(advent4Gospel?.kind).toBe('gospel');
     if (advent4Gospel?.kind === 'gospel') {
       expect(advent4Gospel.text.status.la).toBe('verified');
-      expect(advent4Gospel.homily?.source).toContain('Gregory');
+      expect(advent4Gospel.homily?.source).toMatchObject({ en: expect.stringContaining('Gregory') });
       expect(advent4Gospel.homily?.text.status.la).toBe('verified');
     }
     // Nocturns 1-2 keep the ordinary Sunday psalm table (Ps 20-31),

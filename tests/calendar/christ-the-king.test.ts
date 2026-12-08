@@ -16,7 +16,7 @@ describe('Christ the King (applyChristTheKing)', () => {
     // already carrying (St. Boniface I, Simplex, per the next
     // test below) -- this app's day label now surfaces every commemorated
     // saint, not just the Sunday itself.
-    expect(getDayLabel(day).en).toBe('Christ the King (Duplex I Class) — St. Boniface I, Pope and Confessor');
+    expect(getDayLabel(day).en).toBe('Christ the King (Double of the I Class) — St. Boniface I, Pope and Confessor');
   });
 
   it('preserves a nested commemoration: a Simplex saint already commemorated under the ordinary Sunday stays commemorated', () => {

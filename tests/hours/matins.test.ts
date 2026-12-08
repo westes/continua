@@ -243,7 +243,7 @@ describe('resolveOrdo("matins", ...) Sunday (3-nocturn) branch', () => {
     expect(gospels).toHaveLength(1);
     const gospel = gospels[0]!;
     expect(gospel.text.text.la).toContain('Naim');
-    expect(gospel.homily?.source).toContain('Augustine');
+    expect(gospel.homily?.source).toMatchObject({ en: expect.stringContaining('Augustine') });
     expect(gospel.homily?.text.text.la).toBeTruthy();
   });
 

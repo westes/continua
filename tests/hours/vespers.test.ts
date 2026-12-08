@@ -268,7 +268,7 @@ describe('resolveOrdo("vespers", ...)', () => {
     expect(override?.groups.map((g) => g.psalms)).toEqual([[109], [112], [121], [126]]);
   });
 
-  it('stays on the plain ferial default for a below-threshold feast (Semiduplex), even on its own kept evening', () => {
+  it('stays on the plain ferial default for a below-threshold feast (Semidouble), even on its own kept evening', () => {
     // 2026-10-13 (St. Edward the Confessor, Semiduplex) is below the
     // duplex-majus+ override threshold -- confirmed live against Divinum
     // Officium, which also keeps such a date on the plain ferial set (Tuesday's), not
@@ -344,7 +344,7 @@ describe('resolveOrdo("vespers", ...)', () => {
     expect(octaveParts.map((p) => p.label).sort()).toEqual(
       [
         'Commemoration of the Octave of Christmas',
-        'Commemoration of the Octave of The Holy Innocents, Martyrs',
+        'Commemoration of the Octave of the Holy Innocents, Martyrs',
         'Commemoration of the Octave of St. John, Apostle and Evangelist',
         'Commemoration of the Octave of St. Stephen, Protomartyr',
       ].sort(),

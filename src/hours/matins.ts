@@ -905,10 +905,14 @@ function nocturnReadingIds(
  * the record's `name` nor `nameLa` reliably declines into the "on ___"
  * phrasing this needs. Undefined when `id` matches neither record (e.g. a
  * plain temporal id with no TemporalFeastRecord of its own). */
-function fallbackHagiographicLabel(id: string): string | undefined {
-  const name = getSaintRecord(id)?.name ?? getTemporalFeastRecord(id)?.name;
+function fallbackHagiographicLabel(id: string): { en: string; la?: string } | undefined {
+  const record = getSaintRecord(id) ?? getTemporalFeastRecord(id);
+  const name = record?.name;
   if (!name) return undefined;
-  return name.startsWith('The ') ? `On the ${name.slice(4)}` : `On ${name}`;
+  return {
+    en: name.startsWith('The ') ? `On the ${name.slice(4)}` : `On ${name}`,
+    la: record.nameLa ? `De: ${record.nameLa}` : undefined,
+  };
 }
 
 /** The human-readable occasion a `nocturn-readings` id stands for — a
@@ -925,28 +929,35 @@ function fallbackHagiographicLabel(id: string): string | undefined {
  * Gospel homily alongside the winning saint's own) and a bare "Pope St.
  * Gregory the Great, Homily 33" doesn't tell a reader which occasion that
  * homily belongs to. */
-function occasionName(id: string, day: LiturgicalDay): string | undefined {
-  const named = getSaintRecord(id)?.name ?? getTemporalFeastRecord(id)?.name ?? emberDayLabel(id)?.en;
-  if (named) return named;
+function occasionName(id: string, day: LiturgicalDay): { en: string; la: string } | undefined {
+  const record = getSaintRecord(id) ?? getTemporalFeastRecord(id);
+  if (record) return { en: record.name, la: record.nameLa ?? record.name };
+  const ember = emberDayLabel(id);
   const monthWeek = monthWeekId(day.date);
-  if (id === resolveTemporalId(day.date) || (monthWeek && id === `month-week-${monthWeek}`)) {
-    // Always the bare Sunday/feria name — never `getDayLabel`, which bakes
-    // in the day's rank and every commemoration/transfer note. This
-    // annotation names the single occasion that pooled this one reading,
-    // not the whole day's heading.
-    return temporalLabel(day).en;
-  }
-  return undefined;
+  // Always the bare Sunday/feria name — never `getDayLabel`, which bakes
+  // in the day's rank and every commemoration/transfer note. This
+  // annotation names the single occasion that pooled this one reading,
+  // not the whole day's heading.
+  const label =
+    ember ?? (id === resolveTemporalId(day.date) || (monthWeek && id === `month-week-${monthWeek}`) ? temporalLabel(day) : undefined);
+  return label ? { en: label.en!, la: label.la! } : undefined;
 }
 
-/** Appends `(for <occasion>)` to an authored patristic `source` string,
- * when the contributing id resolves to a human-readable occasion name —
- * see `occasionName`. A no-op when `source` is undefined (the hagiographic
- * fallback case, which already names its own saint). */
-function withOccasion(source: string | undefined, id: string, day: LiturgicalDay): string | undefined {
-  if (!source) return source;
+/** Appends the occasion — "(for <occasion>)" — to an authored patristic
+ * `source`, in each language, when the contributing id resolves to a
+ * human-readable name (see `occasionName`). */
+function withOccasion(
+  source: Partial<Record<string, string>> | undefined,
+  id: string,
+  day: LiturgicalDay,
+): { en: string; la?: string } | undefined {
+  if (!source?.en) return undefined;
   const occasion = occasionName(id, day);
-  return occasion ? `${source} (for ${occasion})` : source;
+  if (!occasion) return { en: source.en, la: source.la };
+  return {
+    en: `${source.en} (for ${occasion.en.replace(/^The /, 'the ')})`,
+    la: source.la ? `${source.la} (${occasion.la})` : undefined,
+  };
 }
 
 /** Normalizes reading text to one consistent paragraph-break convention
@@ -989,11 +1000,21 @@ function scriptureLabel(r: NocturnReading): { la: string; en: string } | undefin
 
 function nocturnReadingPart(r: NocturnReading, id: string, index: number, day: LiturgicalDay): ResolvedPart {
   const responsoryText = r.responsory ?? getResponsoryForCommon(getSaintRecord(id)?.common, index);
+  const attribution = withOccasion(r.source, id, day);
+  const fallback = fallbackHagiographicLabel(id);
+  const scripture = scriptureLabel(r);
+  const heading = r.label
+    ? { label: r.label }
+    : attribution
+      ? { label: attribution.en, labelLa: attribution.la }
+      : scripture
+        ? { label: scripture }
+        : { label: fallback?.en, labelLa: fallback?.la };
   return {
     kind: 'lesson',
     nocturn: r.nocturn,
     text: { text: normalizeParagraphs(r.text), status: r.status, citation: r.citation },
-    label: r.label ?? withOccasion(r.source, id, day) ?? scriptureLabel(r) ?? fallbackHagiographicLabel(id),
+    ...heading,
     responsory: responsoryText ? { text: responsoryText, status: { la: 'verified', en: 'verified' } } : undefined,
   };
 }
@@ -1026,7 +1047,8 @@ function gospelReadingPart(
   return {
     kind: 'gospel',
     text: { text: normalizeParagraphs(r.text), status: r.status, citation: r.citation },
-    source: withOccasion(r.source, id, day),
+    source: withOccasion(r.source, id, day)?.en,
+    sourceLa: withOccasion(r.source, id, day)?.la,
     label: incipit ? { la: incipit.la, en: incipit.en } : undefined,
     responsory: responsoryText ? { text: responsoryText, status: { la: 'verified', en: 'verified' } } : undefined,
     homily: homily

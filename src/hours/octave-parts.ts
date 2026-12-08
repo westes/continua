@@ -15,7 +15,7 @@ export interface OctavePart {
 export function octaveReadingParts(
   octaveId: string,
   dayNumber: number,
-  occasion: string | undefined,
+  occasion: { en: string; la: string } | undefined,
   normalize: <T extends Partial<Record<string, string>>>(text: T) => T,
   isDuplicate: (text: Partial<Record<string, string>>) => boolean = () => false,
 ): OctavePart[] {
@@ -24,8 +24,8 @@ export function octaveReadingParts(
   const labelOf = (source: { la?: string; en?: string }) =>
     occasion
       ? {
-          la: source.la ? `${source.la} (for ${occasion})` : source.la,
-          en: source.en ? `${source.en} (for ${occasion})` : source.en,
+          la: source.la ? `${source.la} (${occasion.la})` : source.la,
+          en: source.en ? `${source.en} (for ${occasion.en.replace(/^The /, 'the ')})` : source.en,
         }
       : source;
   for (let i = 0; i < readings.length; i++) {

@@ -2,6 +2,7 @@ import { getState } from '../app-state';
 import { resolveOrdo } from '../hours';
 import type { ResolvedPart, ResolvedText, ResolvedVerse } from '../hours/types';
 import { hourLabel } from './format';
+import { latinHeading } from './headings';
 import { tryGetCanticleName } from '../hours/lauds-canticles';
 
 function escapeHtml(value: string): string {
@@ -41,26 +42,22 @@ function renderCitation(text: ResolvedText, languages: readonly string[]): strin
   return values.length ? `<p class="ordo-part-citation">${escapeHtml(values.join(' / '))}</p>` : '';
 }
 
-// A lesson's `label` is either a plain string (an editorial attribution
-// written once and reused in both language columns) or a per-language
-// object (a genuine translation, e.g. an octave reading's Latin incipit
-// vs. its English title) — render the latter as its own lang-columns row
-// matching the body text underneath it.
-function renderLessonLabel(
-  label: string | Partial<Record<string, string>> | undefined,
+// A heading is either a plain English string (with the Latin supplied
+// alongside it, or looked up in ui/headings.ts) or a per-language object —
+// either way it renders as a lang-columns row matching the text underneath.
+function renderHeading(
+  label: string | Partial<Record<string, string>>,
   languages: readonly string[],
-  fallback = 'Reading',
+  labelLa?: string,
+  tag = 'h3',
+  className = 'ordo-part-label',
 ): string {
-  if (!label) {
-    return `<h3 class="ordo-part-label">${escapeHtml(fallback)}</h3>`;
-  }
-  if (typeof label === 'string') {
-    return `<h3 class="ordo-part-label">${escapeHtml(label)}</h3>`;
-  }
+  const byLang: Partial<Record<string, string>> =
+    typeof label === 'string' ? { en: label, la: labelLa ?? latinHeading(label) } : label;
   const cols = languages
-    .map((lang) => `<span class="lang-column" lang="${lang}">${escapeHtml(label[lang] ?? '')}</span>`)
+    .map((lang) => `<span class="lang-column" lang="${lang}">${escapeHtml(byLang[lang] ?? '')}</span>`)
     .join('');
-  return `<h3 class="ordo-part-label lang-columns lang-columns-${languages.length}">${cols}</h3>`;
+  return `<${tag} class="${className} lang-columns lang-columns-${languages.length}">${cols}</${tag}>`;
 }
 
 function renderPart(part: ResolvedPart, languages: readonly string[]): string {
@@ -70,7 +67,7 @@ function renderPart(part: ResolvedPart, languages: readonly string[]): string {
     case 'prayer':
       return `
         <section class="ordo-part ordo-part-${part.kind}">
-          <h3 class="ordo-part-label">${hourLabel(part.kind)}</h3>
+          ${renderHeading(hourLabel(part.kind), languages)}
           ${renderCitation(part.text, languages)}
           ${renderColumns(part.text, languages)}
         </section>
@@ -92,14 +89,14 @@ function renderPart(part: ResolvedPart, languages: readonly string[]): string {
     case 'preces':
       return `
         <section class="ordo-part ordo-part-preces">
-          ${part.label ? `<h3 class="ordo-part-label">${escapeHtml(part.label)}</h3>` : ''}
+          ${part.label ? renderHeading(part.label, languages, part.labelLa) : ''}
           ${renderColumns(part.text, languages)}
         </section>
       `;
     case 'lesson':
       return `
         <section class="ordo-part ordo-part-lesson">
-          ${renderLessonLabel(part.label, languages)}
+          ${renderHeading(part.label || 'Reading', languages, part.labelLa)}
           ${renderCitation(part.text, languages)}
           ${renderColumns(part.text, languages)}
           ${part.responsory ? `<div class="ordo-part-responsory">${renderColumns(part.responsory, languages)}</div>` : ''}
@@ -116,15 +113,15 @@ function renderPart(part: ResolvedPart, languages: readonly string[]): string {
     case 'gospel':
       return `
         <section class="ordo-part ordo-part-lesson ordo-part-gospel">
-          ${renderLessonLabel(part.label, languages, 'Gospel')}
+          ${renderHeading(part.label || 'Gospel', languages)}
           ${renderCitation(part.text, languages)}
           ${renderColumns(part.text, languages)}
-          ${part.source ? `<p class="ordo-part-citation">${escapeHtml(part.source)}</p>` : ''}
+          ${part.source ? renderHeading(part.source, languages, part.sourceLa, 'p', 'ordo-part-citation') : ''}
           ${
             part.homily
               ? `
             <div class="ordo-part-homily">
-              ${renderLessonLabel(part.homily.source, languages)}
+              ${renderHeading(part.homily.source || 'Reading', languages)}
               ${renderColumns(part.homily.text, languages)}
             </div>
           `
@@ -142,7 +139,7 @@ function renderPart(part: ResolvedPart, languages: readonly string[]): string {
       return `
         <section class="ordo-part ordo-part-psalm">
           ${part.antiphon ? renderColumns(part.antiphon, languages) : ''}
-          <h3 class="ordo-part-label">${citation}</h3>
+          ${renderHeading({ en: citation, la: citation.replace('Psalm', 'Psalmus') }, languages)}
           <div class="psalm-verses">
             ${part.verses.map((v) => `<div class="psalm-verse">${renderColumns(v, languages)}</div>`).join('')}
           </div>
@@ -179,7 +176,7 @@ function renderPart(part: ResolvedPart, languages: readonly string[]): string {
       `;
     }
     case 'section-heading':
-      return `<h2 class="section-heading">${escapeHtml(part.label)}</h2>`;
+      return renderHeading(part.label, languages, undefined, 'h2', 'section-heading');
     case 'te-deum':
       return `
         <section class="ordo-part ordo-part-te-deum">

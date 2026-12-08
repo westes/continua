@@ -36,7 +36,7 @@ describe('getDayLabel — ordinal temporal label', () => {
     // commemoration never carries a rank parenthetical, only the day's
     // own winner does.
     expect(getDayLabel(resolveDay('2026-05-31')).en).toBe(
-      'The Most Holy Trinity (Duplex II Class) — The Queenship of the Blessed Virgin Mary',
+      'The Most Holy Trinity (Double of the II Class) — The Queenship of the Blessed Virgin Mary',
     );
     // St. Vincent Ferrer is only Duplex, below the Easter-octave backlog's
     // duplex-majus floor (calendar/index.ts's `EASTER_OCTAVE_BACKLOG_FLOOR`)
@@ -44,7 +44,7 @@ describe('getDayLabel — ordinal temporal label', () => {
     // so the label says so plainly instead of claiming an "elsewhere" that
     // doesn't exist.
     expect(getDayLabel(resolveDay('2026-04-05')).en).toBe(
-      "Easter (Duplex I Class) — St. Vincent Ferrer, Priest (omitted this year)",
+      "Easter (Double of the I Class) — St. Vincent Ferrer, Priest (omitted this year)",
     );
     expect(getDayLabel(resolveDay('2026-02-18')).en).toBe(
       "Ash Wednesday",
@@ -86,7 +86,7 @@ describe('getDayLabel — ordinal temporal label', () => {
     // shows "Transfer: S. Andreæ Apostoli", not a commemoration), so the
     // label shows him as transferred away rather than paired alongside
     // Advent I.
-    expect(getDayLabel(resolveDay('2025-11-30')).en).toBe('The 1st Sunday of Advent (Semiduplex) — St. Andrew, Apostle (transferred away)');
+    expect(getDayLabel(resolveDay('2025-11-30')).en).toBe('The 1st Sunday of Advent (Semidouble) — St. Andrew, Apostle (transferred away)');
     // Dec 1 is where Andrew's own transfer actually lands (the next open
     // day, `privileged-feria-advent`'s Duplex threshold easily clears
     // for a Duplex II. classis) — live-verified 2026-09-01, the real
@@ -97,7 +97,7 @@ describe('getDayLabel — ordinal temporal label', () => {
     // still has it) is no longer shown in the label (2026-09-05: a plain
     // temporal commemoration is dropped from the label whenever anything
     // else is already being celebrated — general, not Ember-specific).
-    expect(getDayLabel(resolveDay('2025-12-01')).en).toBe('St. Andrew, Apostle (Duplex II Class, transferred)');
+    expect(getDayLabel(resolveDay('2025-12-01')).en).toBe('St. Andrew, Apostle (Double of the II Class, transferred)');
     // Dec 5 (no saint of its own) is a clean example of the season-ordinal
     // label itself. (Dec 4 used to be, with St. Barbara commemorated; it now
     // belongs to St. Peter Chrysologus.)
@@ -137,7 +137,7 @@ describe('getDayLabel — resumed post-Epiphany Sunday (overflow years)', () => 
     // Simplex commemoration (Ss. Tryphon, Respicius, and Nympha) until the
     // 2026-10 thinning pass removed them, so the label is the Sunday alone.
     expect(getDayLabel(resolveDay('2024-11-10')).en).toBe(
-      'The 5th Sunday after Epiphany, resumed (Semiduplex)',
+      'The 5th Sunday after Epiphany, resumed (Semidouble)',
     );
     // 2024-11-11 is St. Martin of Tours (Duplex, pre-existing content) --
     // an ordinary (non-privileged) Monday fully yields to a real winning
@@ -149,10 +149,10 @@ describe('getDayLabel — resumed post-Epiphany Sunday (overflow years)', () => 
     // Sunday pair is clean any more, now that Nov 4/8/15/16/20 are all
     // fixed real content).
     expect(getDayLabel(resolveDay('2024-11-11')).en).toBe(
-      'St. Martin of Tours, Bishop and Confessor (Duplex Majus)',
+      'St. Martin of Tours, Bishop and Confessor (Greater Double)',
     );
     expect(getDayLabel(resolveDay('2024-11-17')).en).toBe(
-      "The 6th Sunday after Epiphany, resumed (Semiduplex) — St. Gregory Thaumaturgus, Bishop and Confessor (transferred away)",
+      "The 6th Sunday after Epiphany, resumed (Semidouble) — St. Gregory Thaumaturgus, Bishop and Confessor (transferred away)",
     );
     // 2024-11-18 is the Dedication of the Basilicas of Ss. Peter and Paul
     // (pre-existing fixed content) -- again a real winning saint, not the
@@ -162,7 +162,7 @@ describe('getDayLabel — resumed post-Epiphany Sunday (overflow years)', () => 
     // transfers to the next open day rather than being commemorated in
     // place, and Nov 18 is that day.
     expect(getDayLabel(resolveDay('2024-11-18')).en).toBe(
-      'Dedication of the Basilicas of Ss. Peter and Paul (Duplex) — St. Gregory Thaumaturgus, Bishop and Confessor (transferred)',
+      'Dedication of the Basilicas of Ss. Peter and Paul (Double) — St. Gregory Thaumaturgus, Bishop and Confessor (transferred)',
     );
     // 2035-10-29, a Monday in the 3rd week of a different overflow
     // stretch, is genuinely clean (no sanctoral entry, no commemoration)
@@ -184,10 +184,10 @@ describe('getDayLabel — resumed post-Epiphany Sunday (overflow years)', () => 
     // Clement already natively wins; Cecilia loses that tied collision
     // (both Semiduplex) and is commemorated there.
     expect(getDayLabel(resolveDay('2026-11-22')).en).toBe(
-      "The 23rd Sunday after Trinity (Semiduplex) — St. Cecilia, Virgin and Martyr (transferred away)",
+      "The 23rd Sunday after Trinity (Semidouble) — St. Cecilia, Virgin and Martyr (transferred away)",
     );
     expect(getDayLabel(resolveDay('2026-11-23')).en).toBe(
-      'St. Clement I, Pope and Martyr (Semiduplex) — St. Cecilia, Virgin and Martyr (transferred)',
+      'St. Clement I, Pope and Martyr (Semidouble) — St. Cecilia, Virgin and Martyr (transferred)',
     );
     // 1943-11-21 is also the Presentation of the BVM (Duplex Majus, added
     // 2026-08 — see presentation-of-the-bvm.yml). It's `ordinary-sunday`
@@ -200,7 +200,7 @@ describe('getDayLabel — resumed post-Epiphany Sunday (overflow years)', () => 
     // the label itself, using the same fixed 23rd-after-Trinity ordinal,
     // not a raw elapsed-week count recomputed for 1943.
     expect(getDayLabel(resolveDay('1943-11-21')).en).toBe(
-      'The Presentation of the Blessed Virgin Mary (Duplex Majus) — The 23rd Sunday after Trinity',
+      'The Presentation of the Blessed Virgin Mary (Greater Double) — The 23rd Sunday after Trinity',
     );
   });
 });
@@ -217,7 +217,7 @@ describe('getDayLabel — commemorated Sunday/feria under a sanctoral winner', (
     // of Advent") is dropped from the label once something else already
     // has the primary slot -- it isn't Ember-specific, and it applies here
     // too even though this is a feria, not an Ember day.
-    expect(getDayLabel(resolveDay('2027-12-07')).en).toBe('St. Ambrose, Bishop, Confessor and Doctor of the Church (Duplex)');
+    expect(getDayLabel(resolveDay('2027-12-07')).en).toBe('St. Ambrose, Bishop, Confessor and Doctor of the Church (Double)');
   });
 });
 
@@ -228,7 +228,7 @@ describe('getDayLabel — active octave', () => {
     // so she's commemorated rather than winning. Matches the live engine's
     // own title for this date directly (see saints/st-clare.yml).
     expect(getDayLabel(resolveDay('2026-08-12')).en).toBe(
-      'Octave of St. Lawrence, Deacon and Martyr (3rd Day, Semiduplex) — St. Clare, Virgin',
+      'Octave of St. Lawrence, Deacon and Martyr (3rd Day, Semidouble) — St. Clare, Virgin',
     );
   });
 
@@ -246,7 +246,7 @@ describe('getDayLabel — active octave', () => {
     // "real content closed the gap" shape as August's Lawrence/Assumption
     // overlap. Day 3 of the same octave (2028-11-03, a Friday) is still
     // genuinely open -- no sanctoral entry, no separate commemoration.
-    expect(getDayLabel(resolveDay('2028-11-03')).en).toBe('Octave of All Saints (3rd Day, Semiduplex)');
+    expect(getDayLabel(resolveDay('2028-11-03')).en).toBe('Octave of All Saints (3rd Day, Semidouble)');
   });
 
   it("Trinity Sunday itself outranks Pentecost's own octave, which is technically still active on the same day (day 8)", () => {
@@ -262,7 +262,7 @@ describe('getDayLabel — active octave', () => {
     // Duplex II Class, its own live-verified rank, not the earlier
     // (never-verified) "Duplex I Class" placeholder this test used to
     // assert.
-    expect(getDayLabel(resolveDay('2030-06-16')).en).toBe('The Most Holy Trinity (Duplex II Class)');
+    expect(getDayLabel(resolveDay('2030-06-16')).en).toBe('The Most Holy Trinity (Double of the II Class)');
   });
 
   it("a temporal day with real standing of its own (not ordinary-feria) never shows an octave name at all, even with one active -- live-verified counterexample: the Christmas Octave's own stack (Dec 30) titles itself off the Sunday, never any of the four octaves layered on top of it", () => {
@@ -304,10 +304,10 @@ describe('getDayLabel — active octave', () => {
     // Assumption octave's Day 3, whose governing start date is Aug 15)
     // ahead of it, before he left the calendar.
     expect(getDayLabel(resolveDay('2026-08-17')).en).toBe(
-      'Octave of St. Lawrence, Deacon and Martyr (Duplex) — Octave of the Assumption of the Blessed Virgin Mary (3rd Day)',
+      'Octave of St. Lawrence, Deacon and Martyr (Double) — Octave of the Assumption of the Blessed Virgin Mary (3rd Day)',
     );
     expect(getDayLabel(resolveDay('2026-08-18')).en).toBe(
-      'Octave of the Assumption of the Blessed Virgin Mary (4th Day, Duplex)',
+      'Octave of the Assumption of the Blessed Virgin Mary (4th Day, Double)',
     );
   });
 
@@ -331,7 +331,7 @@ describe('getDayLabel — active octave', () => {
     const day = resolveDay('2026-08-16');
     expect(day.weekday).toBe('sunday');
     expect(getDayLabel(day).en).toBe(
-      'St. Joachim, Confessor, Father of the Blessed Virgin Mary (Duplex II Class) — The 11th Sunday after Trinity',
+      'St. Joachim, Confessor, Father of the Blessed Virgin Mary (Double of the II Class) — The 11th Sunday after Trinity',
     );
     expect(getDayLabel(day).en).not.toContain('Octave');
   });
@@ -356,7 +356,7 @@ describe('getDayLabel — active octave', () => {
     // resolveOfficeWinner for the actual office content, not just this
     // label).
     expect(getDayLabel(resolveDay('2026-12-15')).en).toBe(
-      'Octave of the Immaculate Conception of the Blessed Virgin Mary (Duplex)',
+      'Octave of the Immaculate Conception of the Blessed Virgin Mary (Double)',
     );
   });
 
@@ -384,7 +384,7 @@ describe('getDayLabel — active octave', () => {
     // reference engine's own live behavior (which has Eudes winning
     // outright as Duplex) -- see this project's "not a reconstruction" note.
     expect(getDayLabel(resolveDay('2026-08-19')).en).toBe(
-      'Octave of the Assumption of the Blessed Virgin Mary (5th Day, Duplex) — St. John Eudes, Confessor',
+      'Octave of the Assumption of the Blessed Virgin Mary (5th Day, Double) — St. John Eudes, Confessor',
     );
   });
 });
@@ -401,7 +401,7 @@ describe('getDayLabel — named temporal feast rank', () => {
     // 2025's Pentecost (June 8) has no saint of its own to be "transferred
     // away" in the label, unlike 2026's (May 24, Our Lady, Help of
     // Christians).
-    expect(getDayLabel(resolveDay('2025-06-08')).en).toBe('Pentecost (Duplex I Class)');
+    expect(getDayLabel(resolveDay('2025-06-08')).en).toBe('Pentecost (Double of the I Class)');
   });
 });
 
@@ -428,7 +428,7 @@ describe('getDayLabel — feast name combination', () => {
       ...base,
       winner: { kind: 'sanctoral', id: 'x', name: 'St. Ereden', rank: 'duplex' },
     };
-    expect(getDayLabel(day).en).toBe('St. Ereden (Duplex)');
+    expect(getDayLabel(day).en).toBe('St. Ereden (Double)');
   });
 
   it('shows both, winner first, when a feast is merely commemorated', () => {
@@ -464,7 +464,7 @@ describe('getDayLabel/getVespersStatusLabel — Vespers evening with a temporal 
     const day = resolveEveningDay('2027-08-07');
     expect(day.date).toBe('2027-08-08');
     expect(day.winner).toEqual({ kind: 'temporal', id: 'post-pentecost-12' });
-    expect(getDayLabel(day).en).toBe('The 11th Sunday after Trinity (Semiduplex) — St. Cajetan, Confessor (of today)');
+    expect(getDayLabel(day).en).toBe('The 11th Sunday after Trinity (Semidouble) — St. Cajetan, Confessor (of today)');
     expect(getVespersStatusLabel(day, '2027-08-07').en).toBe('First Vespers (of tomorrow)');
   });
 
@@ -526,8 +526,8 @@ describe('getDayLabel — Passiontide (Passion Sunday through Holy Saturday)', (
   });
 
   it('Passion Sunday and Palm Sunday show their real name via getDayLabel on a real date', () => {
-    expect(getDayLabel(resolveDay('2026-03-22')).en).toBe('Passion Sunday (Semiduplex)');
-    expect(getDayLabel(resolveDay('2026-03-29')).en).toBe('Palm Sunday (Semiduplex)');
+    expect(getDayLabel(resolveDay('2026-03-22')).en).toBe('Passion Sunday (Semidouble)');
+    expect(getDayLabel(resolveDay('2026-03-29')).en).toBe('Palm Sunday (Semidouble)');
   });
 });
 

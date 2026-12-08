@@ -170,9 +170,10 @@ function resolvePart(part: HourPart, date: string, day: LiturgicalDay): Resolved
     case 'rule-reading': {
       const reading = getRegulaReadingFor(date);
       const label = reading.label.en ?? reading.label.la;
+      const labelLa = reading.label.la;
       return [
         { kind: 'preces', text: resolveCommon('prime-regula-blessing') },
-        { kind: 'lesson', text: { text: reading.text, status: reading.status }, label },
+        { kind: 'lesson', text: { text: reading.text, status: reading.status }, label, labelLa },
         { kind: 'preces', text: resolveCommon('lesson-close') },
       ];
     }

@@ -1013,23 +1013,37 @@ export function sanctoralCommemorationPart(
   return invocationName && evening.kind === 'preces' ? { ...evening, text: fillInvocationName(evening.text, invocationName) } : evening;
 }
 
+/** A feast name as it reads after "of": "of the Annunciation", "of the Vigil of ...". */
+function withinSentence(name: string): string {
+  return name.replace(/^The /, 'the ').replace(/^(Vigil|Translation|Octave Day) /, 'the $1 ');
+}
+
+/** A name that already begins "Commemoration of" (All Souls, St. Paul) is its own heading. */
+function commemorationLabel(name: string): string {
+  const own = name.replace(/^The (?=Commemoration of )/, '');
+  return own.startsWith('Commemoration of ') ? own : `Commemoration of ${withinSentence(name)}`;
+}
+
+function commemorationLabelLa(nameLa: string | undefined): string | undefined {
+  if (!nameLa) return undefined;
+  return nameLa.startsWith('Commemoratio ') ? nameLa : `Commemoratio: ${nameLa}`;
+}
+
 function sanctoralCommemorationBase(
   commemoration: Extract<Commemoration, { kind: 'sanctoral' }>,
   weekday: Weekday,
 ): ResolvedPart {
-  // A feast already named "The Commemoration of ..." (All Souls) must not read "Commemoration of The Commemoration of ...".
-  const label = /^The Commemoration of /.test(commemoration.name)
-    ? commemoration.name.slice(4)
-    : `Commemoration of ${commemoration.name}`;
+  const label = commemorationLabel(commemoration.name);
+  const labelLa = commemorationLabelLa(commemoration.nameLa);
   const saint = getSaintRecord(commemoration.id);
   if (saint?.propers) {
     const combined = resolveCommon(`commemoration-${saint.propers}`);
     if (combined.status.la !== 'missing' || combined.status.en !== 'missing') {
-      return { kind: 'preces', text: combined, label };
+      return { kind: 'preces', text: combined, label, labelLa };
     }
     const properCollect = resolveCommon(`collect-${saint.propers}`);
     if (properCollect.status.la !== 'missing' || properCollect.status.en !== 'missing') {
-      return { kind: 'preces', text: vigilBundle(saint.common, weekday, properCollect) ?? asDraft(properCollect), label };
+      return { kind: 'preces', text: vigilBundle(saint.common, weekday, properCollect) ?? asDraft(properCollect), label, labelLa };
     }
   }
   if (saint?.collectCommon && saint.collectName) {
@@ -1037,16 +1051,16 @@ function sanctoralCommemorationBase(
     if (template.status.la !== 'missing' || template.status.en !== 'missing') {
       const collect = substituteName(template, saint.collectName);
       const vigil = vigilBundle(saint.common, weekday, collect);
-      if (vigil) return { kind: 'preces', text: vigil, label };
+      if (vigil) return { kind: 'preces', text: vigil, label, labelLa };
       const antiphon = resolveCommon(`commemoration-antiphon-${saint.common}`);
       const versicle = resolveCommon(`lauds-versicle-${saint.common}`);
       if (antiphon.status.la !== 'missing' || antiphon.status.en !== 'missing') {
-        return { kind: 'preces', text: combineCommemorationBundle(antiphon, versicle, collect), label };
+        return { kind: 'preces', text: combineCommemorationBundle(antiphon, versicle, collect), label, labelLa };
       }
-      return { kind: 'preces', text: asDraft(collect), label };
+      return { kind: 'preces', text: asDraft(collect), label, labelLa };
     }
   }
-  return { kind: 'preces', text: { text: {}, status: { la: 'missing', en: 'missing' } }, label };
+  return { kind: 'preces', text: { text: {}, status: { la: 'missing', en: 'missing' } }, label, labelLa };
 }
 
 /** An octave commemoration's own rendering — the fuller "Commemoratio
@@ -1068,20 +1082,21 @@ function sanctoralCommemorationBase(
  * `sanctoralCommemorationPart` already uses — rather than rendering a
  * fully empty commemoration when a real collect exists to show. */
 export function octaveCommemorationPart(commemoration: Extract<Commemoration, { kind: 'octave' }>): ResolvedPart {
-  const label = `Commemoration of the Octave of ${commemoration.name}`;
+  const label = `Commemoration of the Octave of ${withinSentence(commemoration.name)}`;
+  const labelLa = commemoration.nameLa ? `Commemoratio Octavæ: ${commemoration.nameLa}` : undefined;
   const combined = resolveCommon(`commemoration-octave-${commemoration.id}`);
   if (combined.status.la !== 'missing' || combined.status.en !== 'missing') {
-    return { kind: 'preces', text: combined, label };
+    return { kind: 'preces', text: combined, label, labelLa };
   }
   const commonCollect = resolveCommon(`collect-${commemoration.id}`);
   if (commonCollect.status.la !== 'missing' || commonCollect.status.en !== 'missing') {
-    return { kind: 'preces', text: commonCollect, label };
+    return { kind: 'preces', text: commonCollect, label, labelLa };
   }
   const temporalCollect = toResolvedText(getTemporalProper(`collect-${commemoration.id}`));
   if (temporalCollect.status.la !== 'missing' || temporalCollect.status.en !== 'missing') {
-    return { kind: 'preces', text: temporalCollect, label };
+    return { kind: 'preces', text: temporalCollect, label, labelLa };
   }
-  return { kind: 'preces', text: { text: {}, status: { la: 'missing', en: 'missing' } }, label };
+  return { kind: 'preces', text: { text: {}, status: { la: 'missing', en: 'missing' } }, label, labelLa };
 }
 
 /** A temporal commemoration's own rendering — same fuller Ant+V/R+collect
@@ -1120,7 +1135,8 @@ function temporalCommemorationPart(
   const emberName = emberDayLabel(commemoration.id);
   const namedFeast = emberName ? undefined : getTemporalFeastRecord(commemoration.id);
   const idLabel = emberName ?? (namedFeast ? biName(namedFeast.name, namedFeast.nameLa) : undefined) ?? temporalLabel(day);
-  const label = `Commemoration of ${commemoration.name ?? idLabel.en}`;
+  const label = commemorationLabel(commemoration.name ?? idLabel.en ?? '');
+  const labelLa = commemorationLabelLa(commemoration.nameLa ?? idLabel.la);
   const collect = toResolvedText(getTemporalProper(`collect-${commemoration.id}`));
   const antiphon = toResolvedText(
     getTemporalProper(`${hour === 'lauds' ? 'benedictus' : 'magnificat'}-antiphon-${commemoration.id}`),
@@ -1133,12 +1149,12 @@ function temporalCommemorationPart(
           ? 'vespers-versicle-saturday'
           : 'vespers-versicle-sunday-ferial';
     const versicle = resolveCommon(versicleId);
-    return { kind: 'preces', text: combineCommemorationBundle(antiphon, versicle, collect), label };
+    return { kind: 'preces', text: combineCommemorationBundle(antiphon, versicle, collect), label, labelLa };
   }
   if (collect.status.la !== 'missing' || collect.status.en !== 'missing') {
-    return { kind: 'preces', text: collect, label };
+    return { kind: 'preces', text: collect, label, labelLa };
   }
-  return { kind: 'preces', text: { text: {}, status: { la: 'missing', en: 'missing' } }, label };
+  return { kind: 'preces', text: { text: {}, status: { la: 'missing', en: 'missing' } }, label, labelLa };
 }
 
 /**

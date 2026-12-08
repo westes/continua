@@ -232,7 +232,10 @@ export interface HourDefinition {
 /** A part with its text actually filled in, ready for the UI to render. */
 export type ResolvedPart =
   | { kind: 'hymn' | 'chapter' | 'responsory' | 'versicle' | 'prayer'; text: ResolvedText }
-  | { kind: 'preces'; text: ResolvedText; label?: string }
+  // `labelLa` (here and on 'section-heading'/'lesson'/'gospel') is the Latin
+  // column's wording of a heading built at resolve time; fixed headings are
+  // translated by the UI (ui/headings.ts).
+  | { kind: 'preces'; text: ResolvedText; label?: string; labelLa?: string }
   // `gloriaPatri` is filled in centrally (hours/index.ts, after every hour
   // builder returns) rather than per-hour, so it's absent only during the
   // Sacred Triduum (calendar/temporal.ts's isInTriduum) — never omit it
@@ -281,6 +284,7 @@ export type ResolvedPart =
       kind: 'lesson';
       text: ResolvedText;
       label?: string | Partial<Record<string, string>>;
+      labelLa?: string;
       nocturn?: number;
       source?: string;
       responsory?: ResolvedText;
@@ -308,6 +312,7 @@ export type ResolvedPart =
       text: ResolvedText;
       nocturn?: number;
       source?: string;
+      sourceLa?: string;
       /** The traditional "Léctio sancti Evangélii secúndum..."/"A reading
        * from the Holy Gospel according to..." incipit, shown in place of the
        * generic "Gospel" heading — see hour-view.ts's renderLessonLabel and

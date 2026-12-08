@@ -14,8 +14,8 @@ describe('Jan 5, the Vigil of the Epiphany', () => {
     expect(day.commemorations.map((c) => c.id)).toEqual(['st-telesphorus']);
   });
 
-  it('is labelled "Vigil of the Epiphany (Semiduplex)"', () => {
-    expect(getDayLabel(resolveDay('2026-01-05')).en).toContain('Vigil of the Epiphany (Semiduplex)');
+  it('is labelled "Vigil of the Epiphany (Semidouble)"', () => {
+    expect(getDayLabel(resolveDay('2026-01-05')).en).toContain('Vigil of the Epiphany (Semidouble)');
   });
 
   it('Matins reads Augustine and the Gospel with Jerome\'s homily', () => {
