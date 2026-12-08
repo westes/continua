@@ -1026,7 +1026,7 @@ function commemorationLabel(name: string): string {
 
 function commemorationLabelLa(nameLa: string | undefined): string | undefined {
   if (!nameLa) return undefined;
-  return nameLa.startsWith('Commemoratio ') ? nameLa : `Commemoratio: ${nameLa}`;
+  return nameLa.startsWith('Commemorátio ') ? nameLa : `Commemorátio: ${nameLa}`;
 }
 
 function sanctoralCommemorationBase(
@@ -1083,7 +1083,7 @@ function sanctoralCommemorationBase(
  * fully empty commemoration when a real collect exists to show. */
 export function octaveCommemorationPart(commemoration: Extract<Commemoration, { kind: 'octave' }>): ResolvedPart {
   const label = `Commemoration of the Octave of ${withinSentence(commemoration.name)}`;
-  const labelLa = commemoration.nameLa ? `Commemoratio Octavæ: ${commemoration.nameLa}` : undefined;
+  const labelLa = commemoration.nameLa ? `Commemorátio Octávæ: ${commemoration.nameLa}` : undefined;
   const combined = resolveCommon(`commemoration-octave-${commemoration.id}`);
   if (combined.status.la !== 'missing' || combined.status.en !== 'missing') {
     return { kind: 'preces', text: combined, label, labelLa };

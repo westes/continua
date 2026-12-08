@@ -12,7 +12,7 @@ describe('April sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'st-mark',
       name: 'St. Mark, Evangelist',
-      nameLa: 'Sanctus Marcus, Evangelista',
+      nameLa: 'Sanctus Marcus, Evangelísta',
       rank: 'duplex-2-classis',
     });
     expect(getDayCollect(day).status.en).toBe('verified');
@@ -54,7 +54,7 @@ describe('April sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'st-mark',
       name: 'St. Mark, Evangelist',
-      nameLa: 'Sanctus Marcus, Evangelista',
+      nameLa: 'Sanctus Marcus, Evangelísta',
       rank: 'duplex-2-classis',
       transferredFrom: '2030-04-25',
     });
@@ -65,7 +65,7 @@ describe('April sanctoral pull (first pass)', () => {
 
   it('St. Catherine of Siena wins her own day outright, now that Robert and the Cluny abbots are off the calendar', () => {
     const day = resolveDay('2043-04-29');
-    expect(day.winner).toEqual({ kind: 'sanctoral', id: 'st-catherine-of-siena', name: 'St. Catherine of Siena, Virgin', nameLa: 'Sancta Catharina Senensis, Virgo', rank: 'simplex' });
+    expect(day.winner).toEqual({ kind: 'sanctoral', id: 'st-catherine-of-siena', name: 'St. Catherine of Siena, Virgin', nameLa: 'Sancta Catharína Senénsis, Virgo', rank: 'simplex' });
     expect(day.commemorations).toEqual([]);
   });
 
@@ -75,7 +75,7 @@ describe('April sanctoral pull (first pass)', () => {
     // categories.yml's `ordinary-sunday` rule for any other season, with
     // the Sunday itself only noted as a commemoration, not primary.
     const sunday = resolveDay('2027-05-02');
-    expect(sunday.winner).toEqual({ kind: 'sanctoral', id: 'st-athanasius', name: 'St. Athanasius, Bishop, Confessor and Doctor of the Church', nameLa: 'Sanctus Athanasius, Episcopus, Confessor et Ecclesiæ Doctor', rank: 'duplex' });
+    expect(sunday.winner).toEqual({ kind: 'sanctoral', id: 'st-athanasius', name: 'St. Athanasius, Bishop, Confessor and Doctor of the Church', nameLa: 'Sanctus Athanásius, Epíscopus, Conféssor et Ecclésiæ Doctor', rank: 'duplex' });
     expect(sunday.commemorations).toEqual([{ kind: 'temporal', id: 'easter-6' }]);
   });
 });

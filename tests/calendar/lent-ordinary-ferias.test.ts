@@ -137,7 +137,7 @@ describe('Lent ordinary ferias: per-hour collect resolution (real dates, 2027)',
       kind: 'sanctoral',
       id: 'st-frances-of-rome',
       name: 'St. Frances of Rome, Widow',
-      nameLa: 'Sancta Francisca Romana, Vidua',
+      nameLa: 'Sancta Francísca Romána, Vídua',
       rank: 'simplex',
     });
   });

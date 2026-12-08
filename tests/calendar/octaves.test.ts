@@ -13,8 +13,8 @@ describe('activeOctavesFor', () => {
       {
         id: 'st-lawrence',
         name: 'St. Lawrence, Deacon and Martyr',
-        nameLa: 'Sanctus Laurentius, Diaconus et Martyr',
-        nameLaGenitive: 'Sancti Laurentii, Diaconi et Martyris',
+        nameLa: 'Sanctus Lauréntius, Diáconus et Martyr',
+        nameLaGenitive: 'Sancti Lauréntii, Diáconi et Mártyris',
         wins: 'semiduplex',
         dayNumber: 1,
         isClosingDay: false,
@@ -30,8 +30,8 @@ describe('activeOctavesFor', () => {
       {
         id: 'st-lawrence',
         name: 'St. Lawrence, Deacon and Martyr',
-        nameLa: 'Sanctus Laurentius, Diaconus et Martyr',
-        nameLaGenitive: 'Sancti Laurentii, Diaconi et Martyris',
+        nameLa: 'Sanctus Lauréntius, Diáconus et Martyr',
+        nameLaGenitive: 'Sancti Lauréntii, Diáconi et Mártyris',
         wins: 'duplex',
         dayNumber: 8,
         isClosingDay: true,
@@ -39,8 +39,8 @@ describe('activeOctavesFor', () => {
       {
         id: 'assumption',
         name: 'The Assumption of the Blessed Virgin Mary',
-        nameLa: 'Assumptio Beatæ Mariæ Virginis',
-        nameLaGenitive: 'Assumptionis Beatæ Mariæ Virginis',
+        nameLa: 'Assúmptio Beátæ Maríæ Vírginis',
+        nameLaGenitive: 'Assumptiónis Beátæ Maríæ Vírginis',
         titleName: 'Assumption',
         wins: 'duplex',
         dayNumber: 3,
@@ -59,8 +59,8 @@ describe('activeOctavesFor', () => {
       {
         id: 'pentecost-sunday',
         name: 'Pentecost',
-        nameLa: 'Dominica Pentecostes',
-        nameLaGenitive: 'Pentecostes',
+        nameLa: 'Domínica Pentecóstes',
+        nameLaGenitive: 'Pentecóstes',
         wins: 'duplex',
         dayNumber: 6,
         isClosingDay: false,

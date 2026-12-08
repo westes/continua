@@ -13,7 +13,7 @@ name: "The Most Sacred Heart of Our Lord Jesus Christ"
 # Nominative form of the reference engine's own title ("Sacratissimi
 # Cordis Domini Nostri Jesu Christi", Tempora/Pent02-5.txt's [Officium]),
 # matching this app's own nominative-noun-phrase naming convention.
-nameLa: "Sacratissimum Cor Domini Nostri Jesu Christi"
+nameLa: "Sacratíssimum Cor Dómini Nostri Jesu Christi"
 # Browser-tab title only (see calendar/feasts.ts's SaintRecord.titleName
 # doc comment) -- "Sacred Heart" alone is unambiguous, so this drops the
 # "of Our Lord Jesus Christ" clause entirely rather than abbreviating it.
@@ -23,7 +23,7 @@ anchor:
   kind: easter
   offset: 68
 octave:
-  nameLaGenitive: "Sacratissimi Cordis Domini Nostri Jesu Christi"
+  nameLaGenitive: "Sacratíssimi Cordis Dómini Nostri Jesu Christi"
   enabled: true
   # See ascension.yml's own note (same `duplex` choice, same known
   # conflict with a live-verified counter-example, kept per direct

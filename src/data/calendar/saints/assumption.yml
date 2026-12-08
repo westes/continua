@@ -6,7 +6,7 @@
 # specific block) rather than plain text, so left unpulled this pass.
 id: assumption
 name: "The Assumption of the Blessed Virgin Mary"
-nameLa: "Assumptio Beatæ Mariæ Virginis"
+nameLa: "Assúmptio Beátæ Maríæ Vírginis"
 # Browser-tab title only (see calendar/feasts.ts's SaintRecord.titleName
 # doc comment) -- "Assumption" alone is unambiguous, so this drops the
 # "of the BVM" clause entirely rather than abbreviating it (same reasoning
@@ -27,7 +27,7 @@ propers: "assumption"
 # BVM's octave) are unrelated octaves not touched by this change, so
 # they're unaffected -- this only strengthens Assumption's own octave.
 octave:
-  nameLaGenitive: "Assumptionis Beatæ Mariæ Virginis"
+  nameLaGenitive: "Assumptiónis Beátæ Maríæ Vírginis"
   enabled: true
   closingDayAnnouncement: true
   wins: duplex

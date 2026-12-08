@@ -25,7 +25,7 @@ describe('Ember days', () => {
       kind: 'sanctoral',
       id: 'ss-cornelius-and-cyprian',
       name: 'Ss. Cornelius, Pope, and Cyprian, Bishop, Martyrs',
-      nameLa: 'Sanctus Cornelius, Papa, et Sanctus Cyprianus, Episcopus, Martyres',
+      nameLa: 'Sanctus Cornélius, Papa, et Sanctus Cypriánus, Epíscopus, Mártyres',
       rank: 'semiduplex',
     });
     expect(getDayCollect(day).status.en).toBe('verified');
@@ -58,7 +58,7 @@ describe('Ember days', () => {
       kind: 'sanctoral',
       id: 'st-agapitus-i',
       name: 'St. Agapitus I, Pope and Confessor',
-      nameLa: 'Sanctus Agapítus I, Papa et Confessor',
+      nameLa: 'Sanctus Agapítus I, Papa et Conféssor',
       rank: 'simplex',
     });
   });
@@ -211,7 +211,7 @@ describe('Ember days', () => {
       const day = resolveDay(date);
       expect(day.winner).toEqual({ kind: 'temporal', id });
       if (saintId) expect(day.commemorations.some((c) => c.kind === 'sanctoral' && c.id === saintId)).toBe(true);
-      expect(day.commemorations).toContainEqual({ kind: 'octave', id: 'pentecost-sunday', name: 'Pentecost', nameLa: 'Dominica Pentecostes' });
+      expect(day.commemorations).toContainEqual({ kind: 'octave', id: 'pentecost-sunday', name: 'Pentecost', nameLa: 'Domínica Pentecóstes' });
       expect(getDayCollect(day).status.en).toBe('verified');
     }
   });

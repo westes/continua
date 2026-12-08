@@ -15,7 +15,7 @@ describe('May sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'ss-philip-and-james',
       name: 'Ss. Philip and James, Apostles',
-      nameLa: 'Sancti Philippus et Jacobus, Apostoli',
+      nameLa: 'Sancti Philíppus et Jacóbus, Apóstoli',
       rank: 'duplex-2-classis',
     });
     expect(getDayCollect(day).status.en).toBe('verified');
@@ -38,7 +38,7 @@ describe('May sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'finding-of-the-holy-cross',
       name: 'The Finding of the Holy Cross',
-      nameLa: 'Inventio Sanctæ Crucis',
+      nameLa: 'Invéntio Sanctæ Crucis',
       rank: 'duplex-2-classis',
     });
     expect(may3.commemorations).toEqual([
@@ -46,7 +46,7 @@ describe('May sanctoral pull (first pass)', () => {
         kind: 'sanctoral',
         id: 'ss-alexander-eventius-theodulus-and-juvenal',
         name: 'Ss. Alexander I, Eventius, and Theodulus, Martyrs, and Juvenal, Bishop and Confessor',
-        nameLa: 'Sancti Alexander, Eventius et Theodulus, Martyres, et Sanctus Juvenalis, Episcopus et Confessor',
+        nameLa: 'Sancti Alexánder, Evéntius et Theodúlus, Mártyres, et Sanctus Juvenális, Epíscopus et Conféssor',
         rank: 'simplex',
       },
     ]);
@@ -66,11 +66,11 @@ describe('May sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'st-peter-celestine',
       name: 'St. Peter Celestine, Pope and Confessor',
-      nameLa: 'Sanctus Petrus Cœlestinus, Papa et Confessor',
+      nameLa: 'Sanctus Petrus Cœlestínus, Papa et Conféssor',
       rank: 'semiduplex',
     });
     expect(may19.commemorations).toEqual([
-      { kind: 'sanctoral', id: 'st-pudentiana', name: 'St. Pudentiana, Virgin', nameLa: 'Sancta Pudentiana, Virgo', rank: 'simplex' },
+      { kind: 'sanctoral', id: 'st-pudentiana', name: 'St. Pudentiana, Virgin', nameLa: 'Sancta Pudentiána, Virgo', rank: 'simplex' },
     ]);
   });
 
@@ -90,7 +90,7 @@ describe('May sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'st-rita-of-cascia',
       name: 'St. Rita of Cascia, Widow',
-      nameLa: 'Sancta Rita de Cascia, Vidua',
+      nameLa: 'Sancta Rita de Cáscia, Vídua',
       rank: 'semiduplex',
     });
     expect(getDayCollect(day).status.en).toBe('draft');

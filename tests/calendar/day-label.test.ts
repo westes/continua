@@ -18,7 +18,7 @@ describe('getDayLabel — ordinal temporal label', () => {
     // no longer produces this label.)
     // Latin: spelled-out ferial weekday name (not roman numerals) and the
     // "Feria" rank label, which is already the real Latin word.
-    expect(getDayLabel(resolveDay('2025-06-16')).la).toBe('Feria Secunda post Dominica Sanctissimae Trinitatis (Feria)');
+    expect(getDayLabel(resolveDay('2025-06-16')).la).toBe('Féria Secúnda post Domínica Sanctíssimæ Trinitátis (Féria)');
   });
 
   it('names the anchor day itself, not "day after itself"', () => {
@@ -55,13 +55,13 @@ describe('getDayLabel — ordinal temporal label', () => {
     // so this is real Latin throughout — the rank label ("Duplex II.
     // Classis") was already real Latin before this.
     expect(getDayLabel(resolveDay('2026-05-31')).la).toBe(
-      'Sanctissima Trinitas (Duplex II. Classis) — Beata Maria Virgo Regina',
+      'Sanctíssima Trínitas (Duplex II. Classis) — Beáta María Virgo Regína',
     );
     expect(getDayLabel(resolveDay('2026-04-05')).la).toBe(
-      'Pascha (Duplex I. Classis) — Sanctus Vincentius Ferrerius, Presbyter (omissa hoc anno)',
+      'Pascha (Duplex I. Classis) — Sanctus Vincéntius Ferrérius, Présbyter (omíssa hoc anno)',
     );
     expect(getDayLabel(resolveDay('2026-02-18')).la).toBe(
-      'Feria Quarta Cinerum',
+      'Féria Quarta Cínerum',
     );
   });
 
@@ -107,7 +107,7 @@ describe('getDayLabel — ordinal temporal label', () => {
     // Latin: weekday kept too, and the season-ordinal genitive
     // construction ("Hebdomada prima Adventus") needs no extra linking
     // word — 4th-declension "Adventus" has the same genitive form.
-    expect(getDayLabel(resolveDay('2025-12-05')).la).toBe('Feria Sexta in hebdomada prima Adventus (Feria)');
+    expect(getDayLabel(resolveDay('2025-12-05')).la).toBe('Féria Sexta in hebdómada prima Advéntus (Féria)');
   });
 
   it('falls back to weekday + season name for seasons with no ordinal convention modeled', () => {
@@ -223,8 +223,8 @@ describe('getDayLabel — commemorated Sunday/feria under a sanctoral winner', (
 
 describe('getDayLabel — Latin octave days', () => {
   it('puts the feast in the genitive', () => {
-    expect(getDayLabel(resolveDay('2028-11-03')).la).toContain('Dies tertia infra Octavam Omnium Sanctorum');
-    expect(getDayTitleName(resolveDay('2028-11-03'))?.la).toBe('Octava Omnium Sanctorum (Dies tertia)');
+    expect(getDayLabel(resolveDay('2028-11-03')).la).toContain('Dies tértia infra Octávam Ómnium Sanctórum');
+    expect(getDayTitleName(resolveDay('2028-11-03'))?.la).toBe('Octáva Ómnium Sanctórum (Dies tértia)');
   });
 });
 
@@ -554,7 +554,7 @@ describe('getDayTitleName — compact plain-ordinal form', () => {
   });
 
   it('abbreviates the weekday in Latin too', () => {
-    expect(getDayTitleName(resolveDay('2026-11-10'))?.la).toBe('Fer. III, hebdomada quinta post Epiphaniam, resumpta');
+    expect(getDayTitleName(resolveDay('2026-11-10'))?.la).toBe('Fer. III, hebdómada quinta post Epiphaníam, resúmpta');
   });
 
   it('leaves a Sunday untouched', () => {

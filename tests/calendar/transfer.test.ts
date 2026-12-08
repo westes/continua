@@ -23,7 +23,7 @@ describe('transfer mechanism (resolveDay integration)', () => {
       kind: 'sanctoral',
       id: 'vigil-of-st-lawrence',
       name: 'Vigil of St. Lawrence',
-      nameLa: 'Vigilia Sancti Laurentii',
+      nameLa: 'Vigília Sancti Lauréntii',
       rank: 'vigil',
       transferredFrom: '2026-08-09',
     });
@@ -37,7 +37,7 @@ describe('transfer mechanism (resolveDay integration)', () => {
     // reference engine, which shows the same commemoration on this date.
     expect(sunday.winner).toEqual({ kind: 'temporal', id: 'post-pentecost-11' });
     expect(sunday.commemorations).toEqual([
-      { kind: 'sanctoral', id: 'st-romanus', name: 'St. Romanus, Martyr', nameLa: 'Sanctus Romanus, Martyr', rank: 'simplex' },
+      { kind: 'sanctoral', id: 'st-romanus', name: 'St. Romanus, Martyr', nameLa: 'Sanctus Románus, Martyr', rank: 'simplex' },
     ]);
 
     // St. Lawrence's own day (Monday) is unaffected by the backward transfer.
@@ -45,7 +45,7 @@ describe('transfer mechanism (resolveDay integration)', () => {
       kind: 'sanctoral',
       id: 'st-lawrence',
       name: 'St. Lawrence, Deacon and Martyr',
-      nameLa: 'Sanctus Laurentius, Diaconus et Martyr',
+      nameLa: 'Sanctus Lauréntius, Diáconus et Martyr',
       rank: 'duplex-2-classis',
     });
   });
@@ -79,7 +79,7 @@ describe('transfer mechanism (resolveDay integration)', () => {
     expect(saturday.winner).toEqual({ kind: 'temporal', id: 'ember-pentecost-saturday' });
     expect(saturday.commemorations).toEqual([
       { kind: 'sanctoral', id: 'st-felix-i', name: 'St. Felix I, Pope and Martyr', nameLa: 'Sanctus Felix I, Papa et Martyr', rank: 'simplex' },
-      { kind: 'octave', id: 'pentecost-sunday', name: 'Pentecost', nameLa: 'Dominica Pentecostes' },
+      { kind: 'octave', id: 'pentecost-sunday', name: 'Pentecost', nameLa: 'Domínica Pentecóstes' },
     ]);
 
     // Felix doesn't reach Trinity Sunday at all now. Trinity Sunday 2026
@@ -96,8 +96,8 @@ describe('transfer mechanism (resolveDay integration)', () => {
     expect(sunday.winner).toEqual({ kind: 'temporal', id: 'trinity-sunday' });
     expect(sunday.commemorations).toEqual([
       { kind: 'temporal', id: 'post-pentecost-01' },
-      { kind: 'octave', id: 'pentecost-sunday', name: 'Pentecost', nameLa: 'Dominica Pentecostes' },
-      { kind: 'sanctoral', id: 'queenship-of-the-bvm', name: 'The Queenship of the Blessed Virgin Mary', nameLa: 'Beata Maria Virgo Regina', rank: 'duplex-2-classis' },
+      { kind: 'octave', id: 'pentecost-sunday', name: 'Pentecost', nameLa: 'Domínica Pentecóstes' },
+      { kind: 'sanctoral', id: 'queenship-of-the-bvm', name: 'The Queenship of the Blessed Virgin Mary', nameLa: 'Beáta María Virgo Regína', rank: 'duplex-2-classis' },
     ]);
   });
 });
@@ -171,7 +171,7 @@ describe('the Easter-octave backlog (Palm Sunday through Low Sunday)', () => {
       kind: 'sanctoral',
       id: 'st-joseph',
       name: 'St. Joseph, Spouse of the Blessed Virgin Mary, Confessor',
-      nameLa: 'Sanctus Josephus, Sponsus Beatæ Mariæ Virginis, Confessor',
+      nameLa: 'Sanctus Joséphus, Sponsus Beátæ Maríæ Vírginis, Conféssor',
       rank: 'duplex-majus',
       transferredFrom: '2035-03-19',
     });
@@ -181,7 +181,7 @@ describe('the Easter-octave backlog (Palm Sunday through Low Sunday)', () => {
       kind: 'sanctoral',
       id: 'st-benedict',
       name: 'St. Benedict, Abbot (Transitus)',
-      nameLa: 'Sanctus Benedictus, Abbas (Transitus)',
+      nameLa: 'Sanctus Benedíctus, Abbas (Tránsitus)',
       rank: 'duplex-1-classis',
       transferredFrom: '2035-03-21',
     });
@@ -191,7 +191,7 @@ describe('the Easter-octave backlog (Palm Sunday through Low Sunday)', () => {
       kind: 'sanctoral',
       id: 'st-gabriel-archangel',
       name: 'St. Gabriel the Archangel',
-      nameLa: 'Sanctus Gabriel Archangelus',
+      nameLa: 'Sanctus Gábriel Archángelus',
       rank: 'duplex-majus',
       transferredFrom: '2035-03-24',
     });
@@ -202,7 +202,7 @@ describe('the Easter-octave backlog (Palm Sunday through Low Sunday)', () => {
       kind: 'sanctoral',
       id: 'annunciation',
       name: 'The Annunciation of the Blessed Virgin Mary',
-      nameLa: 'Annuntiatio Beatæ Mariæ Virginis',
+      nameLa: 'Annuntiátio Beátæ Maríæ Vírginis',
       rank: 'duplex-1-classis',
       transferredFrom: '2035-03-25',
     });

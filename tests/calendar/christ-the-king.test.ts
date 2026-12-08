@@ -28,7 +28,7 @@ describe('Christ the King (applyChristTheKing)', () => {
       kind: 'sanctoral',
       id: 'st-boniface-i',
       name: 'St. Boniface I, Pope and Confessor',
-      nameLa: 'Sanctus Bonifátius I, Papa et Confessor',
+      nameLa: 'Sanctus Bonifátius I, Papa et Conféssor',
       rank: 'simplex',
     });
   });

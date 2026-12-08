@@ -13,7 +13,7 @@ describe('June sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'ss-peter-and-paul',
       name: 'Ss. Peter and Paul, Apostles',
-      nameLa: 'Sancti Petrus et Paulus, Apostoli',
+      nameLa: 'Sancti Petrus et Paulus, Apóstoli',
       rank: 'duplex-1-classis',
     });
     expect(getDayCollect(day).status.en).toBe('verified');
@@ -25,7 +25,7 @@ describe('June sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'st-leo-iii',
       name: 'St. Leo III, Pope and Confessor',
-      nameLa: 'Sanctus Leo III, Papa et Confessor',
+      nameLa: 'Sanctus Leo III, Papa et Conféssor',
       rank: 'simplex',
     });
     expect(getDayCollect(day).status.en).toBe('verified');
@@ -47,7 +47,7 @@ describe('June sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'st-irenaeus',
       name: 'St. Irenaeus, Bishop and Martyr',
-      nameLa: 'Sanctus Irenæus, Episcopus et Martyr',
+      nameLa: 'Sanctus Irenǽus, Epíscopus et Martyr',
       rank: 'duplex',
     });
     expect(day.commemorations.map((c) => (c.kind === 'octave' ? c.id : null))).toEqual([
@@ -63,14 +63,14 @@ describe('June sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'vigil-of-st-john-the-baptist',
       name: 'Vigil of St. John the Baptist',
-      nameLa: 'Vigilia Sancti Joannis Baptistæ',
+      nameLa: 'Vigília Sancti Joánnis Baptístæ',
       rank: 'vigil',
     });
     expect(nativity.winner).toEqual({
       kind: 'sanctoral',
       id: 'nativity-of-st-john-the-baptist',
       name: 'The Nativity of St. John the Baptist',
-      nameLa: 'Nativitas Sancti Joannis Baptistæ',
+      nameLa: 'Natívitas Sancti Joánnis Baptístæ',
       rank: 'duplex-1-classis',
     });
   });

@@ -11,11 +11,11 @@ describe('July sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'st-james-the-greater',
       name: 'St. James the Greater, Apostle',
-      nameLa: 'Sanctus Jacobus Major, Apostolus',
+      nameLa: 'Sanctus Jacóbus Major, Apóstolus',
       rank: 'duplex-2-classis',
     });
     expect(day.commemorations).toEqual([
-      { kind: 'sanctoral', id: 'st-christopher', name: 'St. Christopher, Martyr', nameLa: 'Sanctus Christophorus, Martyr', rank: 'simplex' },
+      { kind: 'sanctoral', id: 'st-christopher', name: 'St. Christopher, Martyr', nameLa: 'Sanctus Christóphorus, Martyr', rank: 'simplex' },
     ]);
     expect(getDayCollect(day).status.en).toBe('verified');
   });
@@ -33,7 +33,7 @@ describe('July sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'ss-symphorosa-and-seven-sons',
       name: 'Ss. Symphorosa and Her Seven Sons, Martyrs',
-      nameLa: 'Sancta Symphorosa et Septem Filii Ejus, Martyres',
+      nameLa: 'Sancta Symphorósa et Septem Fílii Ejus, Mártyres',
       rank: 'simplex',
     });
     expect(day.commemorations).toEqual([]);

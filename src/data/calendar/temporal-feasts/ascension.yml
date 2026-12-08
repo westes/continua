@@ -19,13 +19,13 @@ name: "The Ascension of Our Lord"
 # Domini", Pasc5-4.txt's [Officium]/[Rank] header), matching this app's
 # own nominative-noun-phrase naming convention rather than the source's
 # prepositional-phrase style.
-nameLa: "Ascensio Domini"
+nameLa: "Ascénsio Dómini"
 rank: duplex-1-classis
 anchor:
   kind: easter
   offset: 39
 octave:
-  nameLaGenitive: "Ascensionis Domini"
+  nameLaGenitive: "Ascensiónis Dómini"
   enabled: true
   # Deliberately `duplex`, matching pentecost-sunday.yml's own verified
   # threshold as the closest analogue — despite a real, pre-existing

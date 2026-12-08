@@ -4,7 +4,7 @@
 # collect and antiphon.
 id: immaculate-conception
 name: "The Immaculate Conception of the Blessed Virgin Mary"
-nameLa: "Immaculata Conceptio Beatæ Mariæ Virginis"
+nameLa: "Immaculáta Concéptio Beátæ Maríæ Vírginis"
 # Browser-tab title only (see calendar/feasts.ts's SaintRecord.titleName
 # doc comment) -- "Immaculate Conception" alone is unambiguous, unlike
 # nativity-bvm.yml's own "Nativity" case, so this drops the "of the BVM"
@@ -20,7 +20,7 @@ propers: "immaculate-conception"
 # longer ties and wins an ordinary octave day here -- he now loses
 # outright to the octave instead (see st-damasus.yml).
 octave:
-  nameLaGenitive: "Immaculatæ Conceptionis Beatæ Mariæ Virginis"
+  nameLaGenitive: "Immaculátæ Conceptiónis Beátæ Maríæ Vírginis"
   enabled: true
   closingDayAnnouncement: true
   wins: duplex

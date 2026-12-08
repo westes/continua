@@ -12,12 +12,12 @@ id: pentecost-sunday
 name: "Pentecost"
 # Reference engine's own [Officium] title, Tempora/Pent00-0.txt — already
 # a nominative noun phrase, no adaptation needed.
-nameLa: "Dominica Pentecostes"
+nameLa: "Domínica Pentecóstes"
 rank: duplex-1-classis
 octaveStart:
   kind: easter
   offset: 49
 octave:
-  nameLaGenitive: "Pentecostes"
+  nameLaGenitive: "Pentecóstes"
   enabled: true
   wins: duplex

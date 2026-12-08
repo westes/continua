@@ -17,7 +17,7 @@ describe('November sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'st-martin-of-tours',
       name: 'St. Martin of Tours, Bishop and Confessor',
-      nameLa: 'Sanctus Martinus Turonensis, Episcopus et Confessor',
+      nameLa: 'Sanctus Martínus Turonénsis, Epíscopus et Conféssor',
       rank: 'duplex-majus',
     });
     expect(day.commemorations).toEqual([]);
@@ -63,7 +63,7 @@ describe('November sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'st-andrew',
       name: 'St. Andrew, Apostle',
-      nameLa: 'Sanctus Andreas, Apostolus',
+      nameLa: 'Sanctus Andréas, Apóstolus',
       rank: 'duplex-2-classis',
     });
     expect(day.commemorations).toEqual([{ kind: 'temporal', id: 'advent-1' }]);

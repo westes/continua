@@ -11,11 +11,11 @@ describe('October sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'our-lady-of-the-rosary',
       name: 'Our Lady of the Rosary',
-      nameLa: 'Beata Maria Virgo a Rosario',
+      nameLa: 'Beáta María Virgo a Rosário',
       rank: 'duplex-2-classis',
     });
     expect(day.commemorations).toEqual([
-      { kind: 'sanctoral', id: 'st-marcus', name: 'St. Marcus, Pope and Confessor', nameLa: 'Sanctus Marcus, Papa et Confessor', rank: 'simplex' },
+      { kind: 'sanctoral', id: 'st-marcus', name: 'St. Marcus, Pope and Confessor', nameLa: 'Sanctus Marcus, Papa et Conféssor', rank: 'simplex' },
     ]);
   });
 
@@ -25,7 +25,7 @@ describe('October sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'st-luke',
       name: 'St. Luke, Evangelist',
-      nameLa: 'Sanctus Lucas, Evangelista',
+      nameLa: 'Sanctus Lucas, Evangelísta',
       rank: 'duplex-2-classis',
     });
     expect(getDayCollect(day).status.en).toBe('verified');
@@ -38,14 +38,14 @@ describe('October sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'vigil-of-ss-simon-and-jude',
       name: 'Vigil of Ss. Simon and Jude',
-      nameLa: 'Vigilia Sanctorum Simonis et Judæ',
+      nameLa: 'Vigília Sanctórum Simónis et Judæ',
       rank: 'vigil',
     });
     expect(day.winner).toEqual({
       kind: 'sanctoral',
       id: 'ss-simon-and-jude',
       name: 'Ss. Simon and Jude, Apostles',
-      nameLa: 'Sancti Simon et Judas, Apostoli',
+      nameLa: 'Sancti Simon et Judas, Apóstoli',
       rank: 'duplex-2-classis',
     });
     expect(getDayCollect(day).status.en).toBe('verified');
@@ -58,7 +58,7 @@ describe('October sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'vigil-of-all-saints',
       name: 'Vigil of All Saints',
-      nameLa: 'Vigilia Omnium Sanctorum',
+      nameLa: 'Vigília Ómnium Sanctórum',
       rank: 'vigil',
     });
     expect(getDayCollect(vigil).status.en).toBe('verified');

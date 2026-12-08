@@ -12,12 +12,12 @@ describe('February sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'st-titus',
       name: 'St. Titus, Bishop and Confessor',
-      nameLa: 'Sanctus Titus, Episcopus et Confessor',
+      nameLa: 'Sanctus Titus, Epíscopus et Conféssor',
       rank: 'duplex',
     });
     expect(getDayCollect(day).status.en).toBe('verified');
     expect(day.commemorations).toEqual([
-      { kind: 'sanctoral', id: 'st-dorothea', name: 'St. Dorothea, Virgin and Martyr', nameLa: 'Sancta Dorothea, Virgo et Martyr', rank: 'simplex' },
+      { kind: 'sanctoral', id: 'st-dorothea', name: 'St. Dorothea, Virgin and Martyr', nameLa: 'Sancta Doróthea, Virgo et Martyr', rank: 'simplex' },
     ]);
   });
 
@@ -36,7 +36,7 @@ describe('February sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'st-agatha',
       name: 'St. Agatha, Virgin and Martyr',
-      nameLa: 'Sancta Agatha, Virgo et Martyr',
+      nameLa: 'Sancta Ágatha, Virgo et Martyr',
       rank: 'semiduplex',
     });
     const collect = getDayCollect(day);

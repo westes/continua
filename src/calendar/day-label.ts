@@ -84,18 +84,18 @@ function joinBi(items: Bi[], sep = ' — '): Bi {
  * verified as a real, user-visible gap, 2026-09-03.
  */
 const EMBER_DAY_NAMES: Record<string, Bi> = {
-  'ember-september-wednesday': bi('Ember Wednesday in September', 'Feria Quarta Quattuor Temporum Septembris'),
-  'ember-september-friday': bi('Ember Friday in September', 'Feria Sexta Quattuor Temporum Septembris'),
-  'ember-september-saturday': bi('Ember Saturday in September', 'Sabbato Quattuor Temporum Septembris'),
-  'ember-advent-wednesday': bi('Ember Wednesday in Advent', 'Feria IV Quattuor Temporum in Adventu'),
-  'ember-advent-friday': bi('Ember Friday in Advent', 'Feria VI Quattuor Temporum in Adventu'),
-  'ember-advent-saturday': bi('Ember Saturday in Advent', 'Sabbato Quattuor Temporum in Adventu'),
-  'ember-lent-wednesday': bi('Ember Wednesday in Lent', 'Feria Quarta Quattuor Temporum Quadragesimæ'),
-  'ember-lent-friday': bi('Ember Friday in Lent', 'Feria Sexta Quattuor Temporum Quadragesimæ'),
-  'ember-lent-saturday': bi('Ember Saturday in Lent', 'Sabbato Quattuor Temporum Quadragesimæ'),
-  'ember-pentecost-wednesday': bi('Ember Wednesday in Pentecost', 'Feria Quarta Quattuor Temporum Pentecostes'),
-  'ember-pentecost-friday': bi('Ember Friday in Pentecost', 'Feria Sexta Quattuor Temporum Pentecostes'),
-  'ember-pentecost-saturday': bi('Ember Saturday in Pentecost', 'Sabbato Quattuor Temporum Pentecostes'),
+  'ember-september-wednesday': bi('Ember Wednesday in September', 'Féria Quarta Quáttuor Témporum Septémbris'),
+  'ember-september-friday': bi('Ember Friday in September', 'Féria Sexta Quáttuor Témporum Septémbris'),
+  'ember-september-saturday': bi('Ember Saturday in September', 'Sábbato Quáttuor Témporum Septémbris'),
+  'ember-advent-wednesday': bi('Ember Wednesday in Advent', 'Féria IV Quáttuor Témporum in Advéntu'),
+  'ember-advent-friday': bi('Ember Friday in Advent', 'Féria VI Quáttuor Témporum in Advéntu'),
+  'ember-advent-saturday': bi('Ember Saturday in Advent', 'Sábbato Quáttuor Témporum in Advéntu'),
+  'ember-lent-wednesday': bi('Ember Wednesday in Lent', 'Féria Quarta Quáttuor Témporum Quadragésimæ'),
+  'ember-lent-friday': bi('Ember Friday in Lent', 'Féria Sexta Quáttuor Témporum Quadragésimæ'),
+  'ember-lent-saturday': bi('Ember Saturday in Lent', 'Sábbato Quáttuor Témporum Quadragésimæ'),
+  'ember-pentecost-wednesday': bi('Ember Wednesday in Pentecost', 'Féria Quarta Quáttuor Témporum Pentecóstes'),
+  'ember-pentecost-friday': bi('Ember Friday in Pentecost', 'Féria Sexta Quáttuor Témporum Pentecóstes'),
+  'ember-pentecost-saturday': bi('Ember Saturday in Pentecost', 'Sábbato Quáttuor Témporum Pentecóstes'),
 };
 
 export function emberDayLabel(id: string): Bi | undefined {
@@ -103,12 +103,12 @@ export function emberDayLabel(id: string): Bi | undefined {
 }
 
 const LATIN_SEASON_PHRASE: Partial<Record<string, string>> = {
-  christmastide: 'in Tempore Nativitatis',
-  epiphanytide: 'post Epiphaniam',
-  ascensiontide: 'in Tempore Ascensionis',
-  pentecost: 'in Tempore Pentecostes',
-  'corpus-christi': 'in Festo Corporis Christi',
-  'sacred-heart': 'in Festo Sacratissimi Cordis',
+  christmastide: 'in Témpore Nativitátis',
+  epiphanytide: 'post Epiphaníam',
+  ascensiontide: 'in Témpore Ascensiónis',
+  pentecost: 'in Témpore Pentecóstes',
+  'corpus-christi': 'in Festo Córporis Christi',
+  'sacred-heart': 'in Festo Sacratíssimi Cordis',
 };
 
 function capitalize(text: string): string {
@@ -139,29 +139,29 @@ function ordinal(n: number): string {
 const ORDINAL_LA = [
   '',
   'prima',
-  'secunda',
-  'tertia',
+  'secúnda',
+  'tértia',
   'quarta',
   'quinta',
   'sexta',
-  'septima',
-  'octava',
+  'séptima',
+  'octáva',
   'nona',
-  'decima',
-  'undecima',
-  'duodecima',
-  'decima tertia',
-  'decima quarta',
-  'decima quinta',
-  'decima sexta',
-  'decima septima',
-  'decima octava',
-  'decima nona',
-  'vicesima',
-  'vicesima prima',
-  'vicesima secunda',
-  'vicesima tertia',
-  'vicesima quarta',
+  'décima',
+  'undécima',
+  'duodécima',
+  'décima tértia',
+  'décima quarta',
+  'décima quinta',
+  'décima sexta',
+  'décima séptima',
+  'décima octáva',
+  'décima nona',
+  'vicésima',
+  'vicésima prima',
+  'vicésima secúnda',
+  'vicésima tértia',
+  'vicésima quarta',
 ];
 
 function ordinalLa(n: number): string {
@@ -169,13 +169,13 @@ function ordinalLa(n: number): string {
 }
 
 const WEEKDAY_LABELS: Record<Weekday, Bi> = {
-  sunday: bi('Sunday', 'Dominica'),
-  monday: bi('Monday', 'Feria Secunda'),
-  tuesday: bi('Tuesday', 'Feria Tertia'),
-  wednesday: bi('Wednesday', 'Feria Quarta'),
-  thursday: bi('Thursday', 'Feria Quinta'),
-  friday: bi('Friday', 'Feria Sexta'),
-  saturday: bi('Saturday', 'Sabbato'),
+  sunday: bi('Sunday', 'Domínica'),
+  monday: bi('Monday', 'Féria Secúnda'),
+  tuesday: bi('Tuesday', 'Féria Tértia'),
+  wednesday: bi('Wednesday', 'Féria Quarta'),
+  thursday: bi('Thursday', 'Féria Quinta'),
+  friday: bi('Friday', 'Féria Sexta'),
+  saturday: bi('Saturday', 'Sábbato'),
 };
 
 function weekdayLabel(day: LiturgicalDay): Bi {
@@ -212,29 +212,29 @@ const ORDINAL_SEASONS: Partial<Record<string, OrdinalSeason>> = {
   advent: {
     anchorDate: adventStart,
     includeAnchorWeek: true,
-    anchorName: bi('Advent', 'Adventus'),
+    anchorName: bi('Advent', 'Advéntus'),
     // Genitive of 4th-declension "adventus" is also "Adventus" — no
     // linking word needed: "Hebdomada II Adventus".
-    ordinalName: bi('Advent', 'Adventus'),
+    ordinalName: bi('Advent', 'Advéntus'),
     preposition: 'of',
   },
   epiphanytide: {
     anchorDate: (year) => `${year}-01-06`,
     includeAnchorWeek: false,
-    anchorName: bi('Epiphany', 'Epiphania'),
+    anchorName: bi('Epiphany', 'Epiphanía'),
     // Accusative, for "post Epiphaniam".
-    ordinalName: bi('Epiphany', 'Epiphaniam'),
+    ordinalName: bi('Epiphany', 'Epiphaníam'),
     preposition: 'after',
     anchorRank: 'duplex-1-classis',
   },
   lent: {
     anchorDate: (year) => addDays(toIsoDate(easterSunday(year)), -46),
     includeAnchorWeek: false,
-    anchorName: bi('Ash Wednesday', 'Feria Quarta Cinerum'),
+    anchorName: bi('Ash Wednesday', 'Féria Quarta Cínerum'),
     // Genitive of 1st-declension "Quadragesima": "Hebdomada II
     // Quadragesimae". The pre-Lent-I days use the real traditional idiom
     // "post Cineres" instead (see temporalLabel below), not this field.
-    ordinalName: bi('Lent', 'Quadragesimae'),
+    ordinalName: bi('Lent', 'Quadragésimæ'),
     preposition: 'of',
   },
   eastertide: {
@@ -249,11 +249,11 @@ const ORDINAL_SEASONS: Partial<Record<string, OrdinalSeason>> = {
   trinitytide: {
     anchorDate: (year) => addDays(toIsoDate(easterSunday(year)), 56),
     includeAnchorWeek: false,
-    anchorName: bi('Trinity Sunday', 'Dominica Sanctissimae Trinitatis'),
+    anchorName: bi('Trinity Sunday', 'Domínica Sanctíssimæ Trinitátis'),
     // Accusative, for "post Sanctissimam Trinitatem" — this app's own
     // Trinity-counted convention (see file header), not the historical
     // Pentecost-counted "post Pentecosten".
-    ordinalName: bi('Trinity', 'Sanctissimam Trinitatem'),
+    ordinalName: bi('Trinity', 'Sanctíssimam Trinitátem'),
     preposition: 'after',
     anchorRank: 'duplex-1-classis',
   },
@@ -297,9 +297,9 @@ const FIXED_LAST_SUNDAY_ORDINAL = 23;
  * `resolveTemporalId`'s own governing-Sunday id — see `temporalLabel`'s
  * `!config` fallback for why this is needed at all. */
 const SEPTUAGESIMATIDE_NAMES: Record<string, Bi> = {
-  septuagesima: bi('Septuagesima', 'Septuagesima'),
-  sexagesima: bi('Sexagesima', 'Sexagesima'),
-  quinquagesima: bi('Quinquagesima', 'Quinquagesima'),
+  septuagesima: bi('Septuagesima', 'Septuagésima'),
+  sexagesima: bi('Sexagesima', 'Sexagésima'),
+  quinquagesima: bi('Quinquagesima', 'Quinquagésima'),
 };
 
 /**
@@ -333,10 +333,10 @@ function trinitytideOverrideLabel(day: LiturgicalDay): Bi | undefined {
   if (epiphanyMatch) {
     const n = Number(epiphanyMatch[1]);
     return day.weekday === 'sunday'
-      ? bi(`The ${ordinal(n)} Sunday after Epiphany, resumed`, `Dominica ${ordinalLa(n)} post Epiphaniam, resumpta`)
+      ? bi(`The ${ordinal(n)} Sunday after Epiphany, resumed`, `Domínica ${ordinalLa(n)} post Epiphaníam, resúmpta`)
       : bi(
           `${weekdayName.en} in the ${ordinal(n)} week after Epiphany, resumed`,
-          `${weekdayName.la} in hebdomada ${ordinalLa(n)} post Epiphaniam, resumpta`,
+          `${weekdayName.la} in hebdómada ${ordinalLa(n)} post Epiphaníam, resúmpta`,
         );
   }
 
@@ -344,11 +344,11 @@ function trinitytideOverrideLabel(day: LiturgicalDay): Bi | undefined {
     return day.weekday === 'sunday'
       ? bi(
           `The ${ordinal(FIXED_LAST_SUNDAY_ORDINAL)} Sunday after Trinity`,
-          `Dominica ${ordinalLa(FIXED_LAST_SUNDAY_ORDINAL)} post Sanctissimam Trinitatem`,
+          `Domínica ${ordinalLa(FIXED_LAST_SUNDAY_ORDINAL)} post Sanctíssimam Trinitátem`,
         )
       : bi(
           `${weekdayName.en} in the ${ordinal(FIXED_LAST_SUNDAY_ORDINAL)} week after Trinity`,
-          `${weekdayName.la} in hebdomada ${ordinalLa(FIXED_LAST_SUNDAY_ORDINAL)} post Sanctissimam Trinitatem`,
+          `${weekdayName.la} in hebdómada ${ordinalLa(FIXED_LAST_SUNDAY_ORDINAL)} post Sanctíssimam Trinitátem`,
         );
   }
 
@@ -407,7 +407,7 @@ export function temporalLabel(day: LiturgicalDay): Bi {
       const name = SEPTUAGESIMATIDE_NAMES[resolveTemporalId(day.date)];
       if (name) {
         return day.weekday === 'sunday'
-          ? bi(`${name.en} Sunday`, `Dominica in ${name.la}`)
+          ? bi(`${name.en} Sunday`, `Domínica in ${name.la}`)
           : bi(`${weekdayName.en} in ${name.en} week`, `${weekdayName.la} in ${name.la}`);
       }
     }
@@ -449,7 +449,7 @@ export function temporalLabel(day: LiturgicalDay): Bi {
     // Lent's own pre-Lent-I days use the real traditional idiom "post
     // Cineres" rather than the season's genitive `ordinalName` (which is
     // built for the "of Lent" construction, not "after Ash Wednesday").
-    const afterAnchorLa = day.season === 'lent' ? 'Cineres' : config.anchorName.la;
+    const afterAnchorLa = day.season === 'lent' ? 'Cíneres' : config.anchorName.la;
     return bi(`${weekdayName.en} after ${config.anchorName.en}`, `${weekdayName.la} post ${afterAnchorLa}`);
   }
 
@@ -458,11 +458,11 @@ export function temporalLabel(day: LiturgicalDay): Bi {
   const ordinalStrLa = ordinalLa(weeksSince + 1);
   if (day.weekday === 'sunday') {
     return config.preposition === 'of'
-      ? bi(`The ${ordinalStr} Sunday of ${config.ordinalName.en}`, `Dominica ${ordinalStrLa} ${config.ordinalName.la}`)
-      : bi(`The ${ordinalStr} Sunday after ${config.ordinalName.en}`, `Dominica ${ordinalStrLa} post ${config.ordinalName.la}`);
+      ? bi(`The ${ordinalStr} Sunday of ${config.ordinalName.en}`, `Domínica ${ordinalStrLa} ${config.ordinalName.la}`)
+      : bi(`The ${ordinalStr} Sunday after ${config.ordinalName.en}`, `Domínica ${ordinalStrLa} post ${config.ordinalName.la}`);
   }
   const weekPhraseLa =
-    config.preposition === 'of' ? `hebdomada ${ordinalStrLa} ${config.ordinalName.la}` : `hebdomada ${ordinalStrLa} post ${config.ordinalName.la}`;
+    config.preposition === 'of' ? `hebdómada ${ordinalStrLa} ${config.ordinalName.la}` : `hebdómada ${ordinalStrLa} post ${config.ordinalName.la}`;
   return bi(`${weekdayName.en} in the ${ordinalStr} week ${config.preposition} ${config.ordinalName.en}`, `${weekdayName.la} in ${weekPhraseLa}`);
 }
 
@@ -511,10 +511,10 @@ function octaveHeadline(octave: ActiveOctave): Bi {
   const en = lowercaseLeadingArticle(name.en);
   const la = octave.nameLaGenitive ?? name.la;
   return octave.isClosingDay
-    ? bi(`Octave of ${en}`, `In Octava ${la}`)
+    ? bi(`Octave of ${en}`, `In Octáva ${la}`)
     : bi(
         `The ${ORDINAL_WORD_EN[octave.dayNumber] ?? ordinal(octave.dayNumber)} day in the octave of ${en}`,
-        `Dies ${ordinalLa(octave.dayNumber)} infra Octavam ${la}`,
+        `Dies ${ordinalLa(octave.dayNumber)} infra Octávam ${la}`,
       );
 }
 
@@ -546,7 +546,7 @@ function octaveTitleName(octave: ActiveOctave): Bi {
   const name = biTitleName(octave.name, octave.nameLa, octave.titleName, octave.titleNameLa);
   const core = bi(
     `Octave of ${octave.titleName ? name.en : lowercaseLeadingArticle(name.en)}`,
-    `Octava ${octave.titleNameLa ?? octave.nameLaGenitive ?? name.la}`,
+    `Octáva ${octave.titleNameLa ?? octave.nameLaGenitive ?? name.la}`,
   );
   const withIn = octave.isClosingDay ? bi(core.en, `In ${core.la}`) : core;
   return appendParen(withIn, [octaveDayPhrase(octave)]);
@@ -561,8 +561,8 @@ function octaveTitleName(octave: ActiveOctave): Bi {
  * calendar/vespers.ts's two `commemorationOfDisplaced*` functions, the
  * only place that sets it. */
 const CROSS_DAY_VESPERS_LABELS: Record<'today' | 'tomorrow', Bi> = {
-  today: bi('of today', 'de præcedenti'),
-  tomorrow: bi('of tomorrow', 'de sequenti'),
+  today: bi('of today', 'de præcedénti'),
+  tomorrow: bi('of tomorrow', 'de sequénti'),
 };
 
 /** Every commemoration on `day`, resolved to display strings and grouped
@@ -700,8 +700,8 @@ function collectCommemorations(
 
 const RANK_LABELS: Record<FeastClass, Bi> = {
   simplex: bi('Simple', 'Simplex'),
-  vigil: bi('Vigil', 'Vigilia'),
-  semiduplex: bi('Semidouble', 'Semiduplex'),
+  vigil: bi('Vigil', 'Vigília'),
+  semiduplex: bi('Semidouble', 'Semidúplex'),
   duplex: bi('Double', 'Duplex'),
   'duplex-majus': bi('Greater Double', 'Duplex Majus'),
   'duplex-2-classis': bi('Double of the II Class', 'Duplex II. Classis'),
@@ -728,15 +728,15 @@ function formatRank(rank: FeastClass): Bi {
  * Sunday categories share one label here. "Feria" is the usual word in
  * English too, so `en`/`la` coincide for it. */
 const TEMPORAL_CATEGORY_RANK_LABELS: Record<TemporalCategory, Bi> = {
-  'ordinary-sunday': bi('Semidouble', 'Semiduplex'),
-  'privileged-sunday': bi('Semidouble', 'Semiduplex'),
-  'ordinary-feria': bi('Feria', 'Feria'),
-  'privileged-feria-minor': bi('Feria', 'Feria'),
-  'privileged-feria-ember': bi('Feria', 'Feria'),
-  'privileged-feria-advent': bi('Feria', 'Feria'),
-  'privileged-feria': bi('Feria', 'Feria'),
-  'privileged-feria-major': bi('Feria', 'Feria'),
-  'privileged-feria-major-commemorating': bi('Feria', 'Feria'),
+  'ordinary-sunday': bi('Semidouble', 'Semidúplex'),
+  'privileged-sunday': bi('Semidouble', 'Semidúplex'),
+  'ordinary-feria': bi('Feria', 'Féria'),
+  'privileged-feria-minor': bi('Feria', 'Féria'),
+  'privileged-feria-ember': bi('Feria', 'Féria'),
+  'privileged-feria-advent': bi('Feria', 'Féria'),
+  'privileged-feria': bi('Feria', 'Féria'),
+  'privileged-feria-major': bi('Feria', 'Féria'),
+  'privileged-feria-major-commemorating': bi('Feria', 'Féria'),
 };
 
 /**
@@ -756,9 +756,9 @@ const TEMPORAL_CATEGORY_RANK_LABELS: Record<TemporalCategory, Bi> = {
  */
 export function getVespersStatusLabel(day: LiturgicalDay, requestedDate: string): Bi {
   if (day.date !== requestedDate) {
-    return bi('First Vespers (of tomorrow)', 'Vesperæ de sequenti');
+    return bi('First Vespers (of tomorrow)', 'Vésperæ de sequénti');
   }
-  return bi('Second Vespers (of today)', 'Vesperæ de hodierno');
+  return bi('Second Vespers (of today)', 'Vésperæ de hodiérno');
 }
 
 /** Appended after a transferred-in winner's name/rank, before any
@@ -769,10 +769,10 @@ export function getVespersStatusLabel(day: LiturgicalDay, requestedDate: string)
  * but on the origin date there's no rank alongside it to anchor that
  * reading, so the away-note spells out the direction explicitly instead of
  * relying on that same subtlety a first-time reader wouldn't have. */
-const TRANSFERRED_LABEL = bi('transferred', 'translata');
+const TRANSFERRED_LABEL = bi('transferred', 'transláta');
 
 /** See `TRANSFERRED_LABEL`'s doc comment for why this is worded differently. */
-const TRANSFERRED_AWAY_LABEL = bi('transferred away', 'translata alio');
+const TRANSFERRED_AWAY_LABEL = bi('transferred away', 'transláta álio');
 
 /** For `day.transferredAway.landed === false` — a candidate impeded within
  * the Easter span too weak for the backlog floor, which never actually
@@ -780,7 +780,7 @@ const TRANSFERRED_AWAY_LABEL = bi('transferred away', 'translata alio');
  * wording from `TRANSFERRED_AWAY_LABEL`: that one promises the office
  * moved elsewhere; this one is honest that it simply didn't happen this
  * year. */
-const OMITTED_LABEL = bi('omitted this year', 'omissa hoc anno');
+const OMITTED_LABEL = bi('omitted this year', 'omíssa hoc anno');
 
 /** "St. X (transferred away)" / "St. X (omitted this year)" note for a
  * date whose own native sanctoral candidate (`day.transferredAway`)
@@ -1018,11 +1018,11 @@ const WEEKDAY_ABBREVIATIONS_EN: Record<string, string> = {
 };
 
 const WEEKDAY_ABBREVIATIONS_LA: Record<string, string> = {
-  'Feria Secunda': 'Fer. II',
-  'Feria Tertia': 'Fer. III',
-  'Feria Quarta': 'Fer. IV',
-  'Feria Quinta': 'Fer. V',
-  'Feria Sexta': 'Fer. VI',
+  'Féria Secúnda': 'Fer. II',
+  'Féria Tértia': 'Fer. III',
+  'Féria Quarta': 'Fer. IV',
+  'Féria Quinta': 'Fer. V',
+  'Féria Sexta': 'Fer. VI',
   Sabbato: 'Sabb.',
 };
 
@@ -1040,7 +1040,7 @@ function compactWeekdayPhrase(label: Bi): Bi {
     const abbreviation = WEEKDAY_ABBREVIATIONS_EN[weekday];
     return abbreviation ? `${abbreviation}, ` : whole;
   });
-  const la = label.la.replace(/^(Feria \w+|Sabbato) in /, (whole, weekday: string) => {
+  const la = label.la.replace(/^(Féria \S+|Sábbato) in /, (whole, weekday: string) => {
     const abbreviation = WEEKDAY_ABBREVIATIONS_LA[weekday];
     return abbreviation ? `${abbreviation}, ` : whole;
   });

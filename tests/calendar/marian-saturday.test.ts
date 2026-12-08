@@ -24,7 +24,7 @@ describe('Marian Saturday (applyMarianSaturday)', () => {
     const day = resolveDay('2026-02-14'); // St. Valentine, Priest and Martyr, Simplex
     expect(day.winner).toEqual({ kind: 'temporal', id: 'marian-saturday' });
     expect(day.commemorations).toEqual([
-      { kind: 'sanctoral', id: 'st-valentine', name: 'St. Valentine, Priest and Martyr', nameLa: 'Sanctus Valentinus, Presbyter et Martyr', rank: 'simplex' },
+      { kind: 'sanctoral', id: 'st-valentine', name: 'St. Valentine, Priest and Martyr', nameLa: 'Sanctus Valentínus, Présbyter et Martyr', rank: 'simplex' },
     ]);
   });
 
@@ -39,11 +39,11 @@ describe('Marian Saturday (applyMarianSaturday)', () => {
       kind: 'sanctoral',
       id: 'vigil-of-st-andrew',
       name: 'Vigil of St. Andrew',
-      nameLa: 'Vigilia Sancti Andreæ',
+      nameLa: 'Vigília Sancti Andréæ',
       rank: 'vigil',
     });
     expect(day.commemorations).toEqual([
-      { kind: 'sanctoral', id: 'st-gelasius-i', name: 'St. Gelasius I, Pope and Confessor', nameLa: 'Sanctus Gelásius I, Papa et Confessor', rank: 'simplex' },
+      { kind: 'sanctoral', id: 'st-gelasius-i', name: 'St. Gelasius I, Pope and Confessor', nameLa: 'Sanctus Gelásius I, Papa et Conféssor', rank: 'simplex' },
     ]);
   });
 
@@ -58,7 +58,7 @@ describe('Marian Saturday (applyMarianSaturday)', () => {
       kind: 'sanctoral',
       id: 'st-timothy',
       name: 'St. Timothy, Bishop and Martyr',
-      nameLa: 'Sanctus Timotheus, Episcopus et Martyr',
+      nameLa: 'Sanctus Timótheus, Epíscopus et Martyr',
       rank: 'semiduplex',
     });
   });

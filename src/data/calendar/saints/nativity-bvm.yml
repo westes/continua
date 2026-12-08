@@ -5,7 +5,7 @@
 # wins outright over the stub St. Hadrian (see st-hadrian.yml).
 id: nativity-bvm
 name: "The Nativity of the Blessed Virgin Mary"
-nameLa: "Nativitas Beatæ Mariæ Virginis"
+nameLa: "Natívitas Beátæ Maríæ Vírginis"
 # Browser-tab title only (see calendar/feasts.ts's SaintRecord.titleName
 # doc comment) -- "Nativity" alone is ambiguous with Christ's own Nativity
 # (Christmas) and St. John the Baptist's, unlike Assumption/Immaculate
@@ -23,7 +23,7 @@ propers: "nativity-bvm"
 # now loses outright to the octave instead (see
 # st-nicholas-of-tolentino.yml).
 octave:
-  nameLaGenitive: "Nativitatis Beatæ Mariæ Virginis"
+  nameLaGenitive: "Nativitátis Beátæ Maríæ Vírginis"
   enabled: true
   closingDayAnnouncement: true
   wins: duplex

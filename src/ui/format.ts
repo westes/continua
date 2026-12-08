@@ -2,21 +2,21 @@
 // (used the same way English "of August" would be, e.g. "18 Augusti 2026")
 // are authored directly here.
 const MONTH_LABELS_LA = [
-  'Ianuarii',
-  'Februarii',
-  'Martii',
-  'Aprilis',
+  'Ianuárii',
+  'Februárii',
+  'Mártii',
+  'Aprílis',
   'Maii',
-  'Iunii',
-  'Iulii',
-  'Augusti',
-  'Septembris',
-  'Octobris',
-  'Novembris',
-  'Decembris',
+  'Iúnii',
+  'Iúlii',
+  'Augústi',
+  'Septémbris',
+  'Octóbris',
+  'Novémbris',
+  'Decémbris',
 ];
 
-const WEEKDAY_LABELS_LA = ['Dominica', 'Feria Secunda', 'Feria Tertia', 'Feria Quarta', 'Feria Quinta', 'Feria Sexta', 'Sabbato'];
+const WEEKDAY_LABELS_LA = ['Domínica', 'Féria Secúnda', 'Féria Tértia', 'Féria Quarta', 'Féria Quinta', 'Féria Sexta', 'Sábbato'];
 
 /** Formats an ISO date as e.g. "Sunday, August 9, 2026" (`en`) / "Dominica,
  * die 9 Augusti 2026" (`la`) — always in UTC so it matches
@@ -96,6 +96,11 @@ const ROLE_TITLE_WORDS = new Set([
   'evangelist', 'evangelists', 'evangelista', 'evangelistæ',
 ]);
 
+/** The role list is spelled without Latin stress accents. */
+function unaccented(word: string): string {
+  return word.normalize('NFD').replace(/\u0301/g, '').normalize('NFC');
+}
+
 /** Strips trailing ", <role words>" clauses (see `ROLE_TITLE_WORDS`) off a
  * name — but only when every word in the last comma-separated clause is
  * one of them, so a real name segment after a comma (e.g. "Ss. Basilides,
@@ -111,7 +116,7 @@ function stripRoleDescriptor(name: string): string {
     if (lastComma === -1) return current;
     const clause = current.slice(lastComma + 1).trim();
     const words = clause.split(/\s+/).filter(Boolean);
-    if (words.length === 0 || !words.every((word) => ROLE_TITLE_WORDS.has(word.toLowerCase()))) {
+    if (words.length === 0 || !words.every((word) => ROLE_TITLE_WORDS.has(unaccented(word.toLowerCase())))) {
       return current;
     }
     current = current.slice(0, lastComma);

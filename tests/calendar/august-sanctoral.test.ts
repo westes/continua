@@ -11,11 +11,11 @@ describe('August sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'st-peter-ad-vincula',
       name: "St. Peter's Chains",
-      nameLa: 'Vincula Sancti Petri',
+      nameLa: 'Víncula Sancti Petri',
       rank: 'duplex-majus',
     });
     expect(day.commemorations).toEqual([
-      { kind: 'sanctoral', id: 'ss-machabees', name: 'Ss. Machabees, Martyrs', nameLa: 'Sancti Machabæi, Martyres', rank: 'simplex' },
+      { kind: 'sanctoral', id: 'ss-machabees', name: 'Ss. Machabees, Martyrs', nameLa: 'Sancti Machabǽi, Mártyres', rank: 'simplex' },
     ]);
     expect(getDayCollect(day).status.en).toBe('verified');
   });
@@ -26,11 +26,11 @@ describe('August sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'st-alphonsus-liguori',
       name: 'St. Alphonsus Liguori, Bishop, Confessor and Doctor of the Church',
-      nameLa: 'Sanctus Alfonsus Maria de Ligorio, Episcopus, Confessor et Ecclesiæ Doctor',
+      nameLa: 'Sanctus Alfónsus María de Ligório, Epíscopus, Conféssor et Ecclésiæ Doctor',
       rank: 'duplex',
     });
     expect(day.commemorations).toEqual([
-      { kind: 'sanctoral', id: 'st-stephen-i', name: 'St. Stephen I, Pope and Martyr', nameLa: 'Sanctus Stephanus I, Papa et Martyr', rank: 'simplex' },
+      { kind: 'sanctoral', id: 'st-stephen-i', name: 'St. Stephen I, Pope and Martyr', nameLa: 'Sanctus Stéphanus I, Papa et Martyr', rank: 'simplex' },
     ]);
   });
 
@@ -50,7 +50,7 @@ describe('August sanctoral pull (first pass)', () => {
         kind: 'sanctoral',
         id: 'st-cajetan',
         name: 'St. Cajetan, Confessor',
-        nameLa: 'Sanctus Cajetanus, Confessor',
+        nameLa: 'Sanctus Cajetánus, Conféssor',
         rank: 'semiduplex',
       });
       // Donatus is off the calendar (2026-10 thinning pass), so nothing
@@ -65,11 +65,11 @@ describe('August sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'vigil-of-st-lawrence',
       name: 'Vigil of St. Lawrence',
-      nameLa: 'Vigilia Sancti Laurentii',
+      nameLa: 'Vigília Sancti Lauréntii',
       rank: 'vigil',
     });
     expect(day.commemorations).toEqual([
-      { kind: 'sanctoral', id: 'st-romanus', name: 'St. Romanus, Martyr', nameLa: 'Sanctus Romanus, Martyr', rank: 'simplex' },
+      { kind: 'sanctoral', id: 'st-romanus', name: 'St. Romanus, Martyr', nameLa: 'Sanctus Románus, Martyr', rank: 'simplex' },
     ]);
   });
 
@@ -79,7 +79,7 @@ describe('August sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'st-lawrence',
       name: 'St. Lawrence, Deacon and Martyr',
-      nameLa: 'Sanctus Laurentius, Diaconus et Martyr',
+      nameLa: 'Sanctus Lauréntius, Diáconus et Martyr',
       rank: 'duplex-2-classis',
     });
     expect(getDayCollect(day).status.en).toBe('verified');
@@ -95,7 +95,7 @@ describe('August sanctoral pull (first pass)', () => {
     expect(clareDay.winner.kind).toBe('temporal');
     expect(clareDay.commemorations).toEqual([
       { kind: 'sanctoral', id: 'st-clare', name: 'St. Clare, Virgin', nameLa: 'Sancta Clara, Virgo', rank: 'simplex' },
-      { kind: 'octave', id: 'st-lawrence', name: 'St. Lawrence, Deacon and Martyr', nameLa: 'Sanctus Laurentius, Diaconus et Martyr' },
+      { kind: 'octave', id: 'st-lawrence', name: 'St. Lawrence, Deacon and Martyr', nameLa: 'Sanctus Lauréntius, Diáconus et Martyr' },
     ]);
     // Aug 22 is the Assumption's own octave day (In Octava Assumptionis),
     // Duplex, blocking Ss. Timothy/Hippolytus/Symphorian the same way --
@@ -114,8 +114,8 @@ describe('August sanctoral pull (first pass)', () => {
     // Ss. Timothy, Hippolytus and Symphorian (the reference's 08-22cc Simplex)
     // ride along as a commemoration, ahead of the octave.
     expect(assumptionOctaveDay.commemorations).toEqual([
-      { kind: 'sanctoral', id: 'ss-timothy-hippolytus-and-symphorian', name: 'Ss. Timothy, Hippolytus and Symphorian, Martyrs', nameLa: 'Sancti Timotheus, Hippolytus et Symphorianus, Martyres', rank: 'simplex' },
-      { kind: 'octave', id: 'assumption', name: 'The Assumption of the Blessed Virgin Mary', nameLa: 'Assumptio Beatæ Mariæ Virginis' },
+      { kind: 'sanctoral', id: 'ss-timothy-hippolytus-and-symphorian', name: 'Ss. Timothy, Hippolytus and Symphorian, Martyrs', nameLa: 'Sancti Timótheus, Hippólytus et Symphoriánus, Mártyres', rank: 'simplex' },
+      { kind: 'octave', id: 'assumption', name: 'The Assumption of the Blessed Virgin Mary', nameLa: 'Assúmptio Beátæ Maríæ Vírginis' },
     ]);
   });
 
@@ -125,11 +125,11 @@ describe('August sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'decollation-of-st-john-baptist',
       name: 'The Beheading of St. John the Baptist',
-      nameLa: 'Decollatio Sancti Joannis Baptistæ',
+      nameLa: 'Decollátio Sancti Joánnis Baptístæ',
       rank: 'duplex',
     });
     expect(day.commemorations).toEqual([
-      { kind: 'sanctoral', id: 'st-sabina', name: 'St. Sabina, Martyr', nameLa: 'Sancta Sabina, Martyr', rank: 'simplex' },
+      { kind: 'sanctoral', id: 'st-sabina', name: 'St. Sabina, Martyr', nameLa: 'Sancta Sabína, Martyr', rank: 'simplex' },
     ]);
     expect(getDayCollect(day).status.en).toBe('verified');
   });
@@ -144,7 +144,7 @@ describe('August sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'st-rose-of-lima',
       name: 'St. Rose of Lima, Virgin',
-      nameLa: 'Sancta Rosa Limana, Virgo',
+      nameLa: 'Sancta Rosa Limána, Virgo',
       rank: 'semiduplex',
     });
     // Felix and Adauctus are off the calendar (2026-10 thinning pass).

@@ -19,7 +19,7 @@ describe('September sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'st-raymond-nonnatus',
       name: 'St. Raymond Nonnatus, Confessor',
-      nameLa: 'Sanctus Raymundus Nonnatus, Confessor',
+      nameLa: 'Sanctus Raymúndus Nonnátus, Conféssor',
       rank: 'semiduplex',
       transferredFrom: '2025-08-31',
     });
@@ -32,7 +32,7 @@ describe('September sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'nativity-bvm',
       name: 'The Nativity of the Blessed Virgin Mary',
-      nameLa: 'Nativitas Beatæ Mariæ Virginis',
+      nameLa: 'Natívitas Beátæ Maríæ Vírginis',
       rank: 'duplex-2-classis',
     });
     // St. Hadrian (Simplex) left the calendar in the 2026-10 thinning pass.
@@ -44,8 +44,8 @@ describe('September sanctoral pull (first pass)', () => {
     const gorgoniusDay = resolveDay('2025-09-09');
     expect(gorgoniusDay.winner.kind).toBe('temporal');
     expect(gorgoniusDay.commemorations).toEqual([
-      { kind: 'sanctoral', id: 'st-sergius-i', name: 'St. Sergius I, Pope and Confessor', nameLa: 'Sanctus Sérgius I, Papa et Confessor', rank: 'simplex' },
-      { kind: 'octave', id: 'nativity-bvm', name: 'The Nativity of the Blessed Virgin Mary', nameLa: 'Nativitas Beatæ Mariæ Virginis' },
+      { kind: 'sanctoral', id: 'st-sergius-i', name: 'St. Sergius I, Pope and Confessor', nameLa: 'Sanctus Sérgius I, Papa et Conféssor', rank: 'simplex' },
+      { kind: 'octave', id: 'nativity-bvm', name: 'The Nativity of the Blessed Virgin Mary', nameLa: 'Natívitas Beátæ Maríæ Vírginis' },
     ]);
   });
 
@@ -55,11 +55,11 @@ describe('September sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'seven-sorrows-of-the-bvm',
       name: 'The Seven Sorrows of the Blessed Virgin Mary',
-      nameLa: 'Septem Dolores Beatæ Mariæ Virginis',
+      nameLa: 'Septem Dolóres Beátæ Maríæ Vírginis',
       rank: 'duplex-2-classis',
     });
     expect(nicomedesDay.commemorations).toEqual([
-      { kind: 'octave', id: 'nativity-bvm', name: 'The Nativity of the Blessed Virgin Mary', nameLa: 'Nativitas Beatæ Mariæ Virginis' },
+      { kind: 'octave', id: 'nativity-bvm', name: 'The Nativity of the Blessed Virgin Mary', nameLa: 'Natívitas Beátæ Maríæ Vírginis' },
     ]);
   });
 
@@ -67,8 +67,8 @@ describe('September sanctoral pull (first pass)', () => {
     const day = resolveDay('2025-09-10');
     expect(day.winner).toEqual({ kind: 'temporal', id: 'post-pentecost-13' });
     expect(day.commemorations).toEqual([
-      { kind: 'sanctoral', id: 'st-nicholas-of-tolentino', name: 'St. Nicholas of Tolentino, Priest', nameLa: 'Sanctus Nicolaus Tolentinas, Presbyter', rank: 'semiduplex' },
-      { kind: 'octave', id: 'nativity-bvm', name: 'The Nativity of the Blessed Virgin Mary', nameLa: 'Nativitas Beatæ Mariæ Virginis' },
+      { kind: 'sanctoral', id: 'st-nicholas-of-tolentino', name: 'St. Nicholas of Tolentino, Priest', nameLa: 'Sanctus Nicoláus Tolentínas, Présbyter', rank: 'semiduplex' },
+      { kind: 'octave', id: 'nativity-bvm', name: 'The Nativity of the Blessed Virgin Mary', nameLa: 'Natívitas Beátæ Maríæ Vírginis' },
     ]);
   });
 
@@ -79,14 +79,14 @@ describe('September sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'vigil-of-st-matthew',
       name: 'Vigil of St. Matthew',
-      nameLa: 'Vigilia Sancti Matthæi',
+      nameLa: 'Vigília Sancti Matthǽi',
       rank: 'vigil',
     });
     expect(day.winner).toEqual({
       kind: 'sanctoral',
       id: 'st-matthew',
       name: 'St. Matthew, Apostle and Evangelist',
-      nameLa: 'Sanctus Matthæus, Apostolus et Evangelista',
+      nameLa: 'Sanctus Matthǽus, Apóstolus et Evangelísta',
       rank: 'duplex-2-classis',
     });
     expect(getDayCollect(day).status.en).toBe('verified');
@@ -98,7 +98,7 @@ describe('September sanctoral pull (first pass)', () => {
       kind: 'sanctoral',
       id: 'st-jerome',
       name: 'St. Jerome, Priest and Doctor of the Church',
-      nameLa: 'Sanctus Hieronymus, Presbyter et Ecclesiæ Doctor',
+      nameLa: 'Sanctus Hierónymus, Présbyter et Ecclésiæ Doctor',
       rank: 'duplex',
     });
     expect(day.commemorations).toEqual([]);
