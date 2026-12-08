@@ -544,7 +544,10 @@ function octaveCommemorationLabel(octave: ActiveOctave): Bi {
  * (see `calendar/feasts.ts`'s `SaintRecord.titleName` doc comment). */
 function octaveTitleName(octave: ActiveOctave): Bi {
   const name = biTitleName(octave.name, octave.nameLa, octave.titleName, octave.titleNameLa);
-  const core = bi(`Octave of ${octave.titleName ? name.en : lowercaseLeadingArticle(name.en)}`, `Octava ${name.la}`);
+  const core = bi(
+    `Octave of ${octave.titleName ? name.en : lowercaseLeadingArticle(name.en)}`,
+    `Octava ${octave.titleNameLa ?? octave.nameLaGenitive ?? name.la}`,
+  );
   const withIn = octave.isClosingDay ? bi(core.en, `In ${core.la}`) : core;
   return appendParen(withIn, [octaveDayPhrase(octave)]);
 }

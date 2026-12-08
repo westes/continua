@@ -224,6 +224,7 @@ describe('getDayLabel — commemorated Sunday/feria under a sanctoral winner', (
 describe('getDayLabel — Latin octave days', () => {
   it('puts the feast in the genitive', () => {
     expect(getDayLabel(resolveDay('2028-11-03')).la).toContain('Dies tertia infra Octavam Omnium Sanctorum');
+    expect(getDayTitleName(resolveDay('2028-11-03'))?.la).toBe('Octava Omnium Sanctorum (Dies tertia)');
   });
 });
 
