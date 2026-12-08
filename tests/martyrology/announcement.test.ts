@@ -16,6 +16,7 @@ const CASES: [string, string][] = [
   ['2026-11-02', 'On the morrow we celebrate the feast of the Commemoration of All the Faithful Departed.'],
   ['2025-11-03', 'On the morrow we celebrate the feast of the Commemoration of All the Faithful Departed.'],
   ['2027-08-30', 'On the morrow we celebrate the feast of St. Rose of Lima, Virgin.'],
+  ['2026-11-04', 'On the morrow we celebrate the feast of St. Charles Borromeo, Bishop and Confessor.'],
   ['2026-05-27', 'On the morrow we celebrate the feast of St. Bede the Venerable, Priest, Confessor and Doctor of the Church.'],
 ];
 

@@ -77,10 +77,6 @@ content in the same shape, not a design change. The dated log below is that pipe
      (`apoc` key in `post-pentecost-23-*` and `post-pentecost-24-*`; check what displays). Leave
      scripture text itself alone ("The Revelation of Jesus Christ" in `data/scripture/apoc-*.yml`).
      Update any test that asserts the old labels.
-   - Charles Borromeo note at Prime on Nov 2: the Nov 3 martyrology entry ends "His feast, however, is
-     kept upon the next day", which is baked into the reference text. Produce that note from his own
-     record (`calendar/saints/st-charles-borromeo.yml`, `martyrologyAnnouncement`) so it comes from the
-     calendar, and remove the hardcoded sentence from `11-03.yml` in both languages.
    - All Souls entries at Prime on Nov 1 (the Nov 2 martyrology) look garbled or repeated. First
      reproduce the rendered Prime for 2026-11-01 and read it back; do not guess a cause. Places to
      check: `11-02.yml` (`leadEntries: 1`), the All Souls handling in `hours/prime.ts` (~line 157),
@@ -9181,3 +9177,9 @@ St. Francis of Paola.
 - Cut the sentence naming other feast days for him from the Nov 4 entry, in both languages. No calendar note is
   generated: he has been off the calendar since the sanctoral thinning (his record keeps
   `martyrologyAnnouncement`, so restoring him restores the note).
+
+
+### Charles Borromeo's feast note comes from the calendar (2026-12-08)
+
+- Removed "His feast, however, is kept upon the next day" (and its Latin) from the Nov 3 entry; his record now
+  sets `martyrologyAnnouncement`, so Prime on Nov 3 announces him from the calendar.
