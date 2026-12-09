@@ -357,7 +357,7 @@ nocturn-readings:
 # reflects that). Included anyway per explicit user direction (2026-08): this
 # project is deliberately more generous with octave content than the strict
 # target rubric alone would give. Matins reading for day 2 of the Immaculate
-# Conception's own octave -- collapsed into one continuous reading per
+# Conception's own octave -- originally one continuous reading per
 # project convention, joining excerpts from Pope Pius IX's dogmatic bull
 # "Ineffabilis Deus" (the actual proclamation of the dogma) with a homily of
 # St. Sophronius on the Annunciation. Two source typos corrected
@@ -369,20 +369,29 @@ nocturn-readings:
 # octave's combined-lesson readings the same way nativity-bvm's octave
 # does; 12-09bmv.txt's own "vide Sancti/12-08" rule confirms it has no
 # responsory of its own and inherits this one.
+# NOTE (2026-12-09): days 2/3/5/7/8 below are no longer one combined reading.
+# Each is two records so the listener can tell the authors apart: `-N` is the
+# Father's homily (read first), `-N-document` holds Pius IX's bull (read after,
+# carrying the responsory). The "originally one continuous reading" remarks in
+# the headers describe the source, not the current shape.
 octave-readings/~-octave-day-2:
-  source: Ex Bulla dogmática Pii Papæ IX; Homilía sancti Sophrónii Epíscopi
+  source: Homilía sancti Sophrónii Epíscopi
+  text: |
+    Quid missus beatus ille Angelus ad Virginem integerrimam dicit? Aut quomodo faustissimum hoc nuntium ipsi defert? Ave gratia plena, Dominus tecum. A gaudio incipit eam alloqui ille gaudii nuntius. Noverat enim et plane sciebat, nuntium illud suum universis hominibus atque omnibus pariter creaturis gaudium parare, et quoslibet a quibuscumque dolores expellere; noverat, ex divina hujus mysterii cognitione mundum lumine collustrari; noverat, erroris disjici caliginem; noverat, retundi mortis aculeum; noverat, vim corruptionis infringi; noverat, inferno victoriam auferri; noverat, salutem perdito affulgere homini, qui horum malorum jugo jamdiu premebatur, ex quo scilicet a paradisi deliciis expulsus, et a beato illo domicilio ejectus fuerat.
+
+    Et sane par omnino erat, ut divina gaudii denuntiatio a sermonibus verbisque gaudium elicientibus sumeret initium. Gaude, o supercælestis gaudii genitrix. Gaude, o sublimissimi gaudii nutrix. Gaude, o salutaris gaudii sedes princeps. Gaude o immortalis gaudii auctrix. Gaude, o ineffabilis gaudii mysticum diversorium. Gaude, o indeficientis gaudii fons beatissime. Gaude, o gaudii æterni deiferum cimelium. Gaude, o vivificantis gaudii arbor virentissima. Gaude o innupta Dei Mater. Gaude, o Virgo post partum integerrima.
+
+    Quisnam tuum eloqui splendorem poterit? Quisnam portentum, quod ipsa es, enarrare verbis audeat? Tu hominum exornasti naturam; tu Angelorum ordines superasti; tu fulgores Archangelorum obtenebrasti; tu sublimes Thronorum sedes infra te ostendisti; tu altitudinem Dominationum depressisti; tu Principatuum ducatibus præcucurristi; tu enervasti fortitudinem Potestatum; tu ipsis Virtutibus potentior virtus prodiisti; tu Cherubim oculatissimum visum terrestribus oculis vicisti; tu Seraphim sex alas habentium volatus animæ pennis divinitus agitatis transvolasti: tu denique omnem creaturam longe transgressa es; quippe quæ præ omni creatura enituisti puritate; et omnium creaturarum Conditorem in te excepisti; ipsumque et sinu tuo gestasti, et genuisti; et sola ex omnibus creaturis Dei Mater effecta es.
+  status: verified
+
+octave-readings/~-octave-day-2-document:
+  source: Ex Bulla dogmática «Ineffabilis Deus» Pii Papæ IX
   text: |
     Ineffabilis Deus, cujus viæ misericordia et veritas, cujus voluntas omnipotentia, et cujus sapientia attingit a fine usque ad finem fortiter, et disponit omnia suaviter, cum ab omni æternitate præviderit luctuosissimam totius humani generis ruinam ex Adami transgressione derivandam, atque in mysterio a sæculis abscondito primum suæ bonitatis opus decreverit per Verbi incarnationem sacramento occultiore complere, ut contra misericors suum propositum homo diabolicæ iniquitatis versutia actus in culpam non periret, et quod in primo Adamo casurum erat, in secundo felicius erigeretur, ab initio et ante sæcula unigenito Filio suo Matrem, ex qua caro factus in beata temporum plenitudine nasceretur, elegit atque ordinavit, tantoque præ creaturis universis est prosecutus amóre, ut in illa una sibi propensissima voluntate complacuerit.
 
     Quapropter illam longe ante omnes angelicos spiritus, cunctosque Sanctos cælestium omnium charismatum copia de thesauro divinitatis deprompta ita mirifice cumulavit, ut ipsa ab omni prorsus peccati labe semper libera, ac tota pulchra et perfecta eam innocentiæ et sanctitatis plenitudinem præ se ferret, qua major sub Deo nullatenus intelligitur et quam præter Deum nemo assequi cogitando potest. Et quidem decebat omnino, ut perfectissimæ sanctitatis splendoribus semper ornata fulgeret, ac vel ab ipsa originalis culpæ labe plane immunis amplissimum de antiquo serpente triumphum referret tam venerabilis mater, cui Deus Pater unicum Filium suum, quem de corde suo æqualem sibi genitum, tamquam seipsum diligit, ita dare disposuit, ut naturaliter esset unus idemque communis Dei Patris et Virginis Filius.
 
     Quam originalem augustæ Virginis innocentiam cum admirabili ejusdem sanctitate præcelsaque Dei Matris dignitate omnino cohærentem catholica Ecclesia, quæ sancto semper edocta Spiritu columna est ac firmamentum veritatis, tamquam doctrinam possidens divinitus acceptam, et cælestis revelationis deposito comprehensam multiplici continenter ratione, splendidisque factis magis in dies explicare, proponere ac fovere numquam destitit. Hanc enim doctrinam ab antiquissimis temporibus vigentem, ac fidelium animis penitus insitam, et sacrorum Antistitum curis studiisque per catholicum orbem mirifice propagatam, ipsa Ecclesia luculentissime significavit, cum ejusdem Virginis Conceptionem publico fidelium cultui ac venerationi proponere non dubitavit.
-
-    Quid missus beatus ille Angelus ad Virginem integerrimam dicit? Aut quomodo faustissimum hoc nuntium ipsi defert? Ave gratia plena, Dominus tecum. A gaudio incipit eam alloqui ille gaudii nuntius. Noverat enim et plane sciebat, nuntium illud suum universis hominibus atque omnibus pariter creaturis gaudium parare, et quoslibet a quibuscumque dolores expellere; noverat, ex divina hujus mysterii cognitione mundum lumine collustrari; noverat, erroris disjici caliginem; noverat, retundi mortis aculeum; noverat, vim corruptionis infringi; noverat, inferno victoriam auferri; noverat, salutem perdito affulgere homini, qui horum malorum jugo jamdiu premebatur, ex quo scilicet a paradisi deliciis expulsus, et a beato illo domicilio ejectus fuerat.
-
-    Et sane par omnino erat, ut divina gaudii denuntiatio a sermonibus verbisque gaudium elicientibus sumeret initium. Gaude, o supercælestis gaudii genitrix. Gaude, o sublimissimi gaudii nutrix. Gaude, o salutaris gaudii sedes princeps. Gaude o immortalis gaudii auctrix. Gaude, o ineffabilis gaudii mysticum diversorium. Gaude, o indeficientis gaudii fons beatissime. Gaude, o gaudii æterni deiferum cimelium. Gaude, o vivificantis gaudii arbor virentissima. Gaude o innupta Dei Mater. Gaude, o Virgo post partum integerrima.
-
-    Quisnam tuum eloqui splendorem poterit? Quisnam portentum, quod ipsa es, enarrare verbis audeat? Tu hominum exornasti naturam; tu Angelorum ordines superasti; tu fulgores Archangelorum obtenebrasti; tu sublimes Thronorum sedes infra te ostendisti; tu altitudinem Dominationum depressisti; tu Principatuum ducatibus præcucurristi; tu enervasti fortitudinem Potestatum; tu ipsis Virtutibus potentior virtus prodiisti; tu Cherubim oculatissimum visum terrestribus oculis vicisti; tu Seraphim sex alas habentium volatus animæ pennis divinitus agitatis transvolasti: tu denique omnem creaturam longe transgressa es; quippe quæ præ omni creatura enituisti puritate; et omnium creaturarum Conditorem in te excepisti; ipsumque et sinu tuo gestasti, et genuisti; et sola ex omnibus creaturis Dei Mater effecta es.
   responsory: |
     R. Per unum hóminem peccátum in hunc mundum intrávit, in quo omnes peccavérunt. * Ne tímeas, María, invenísti grátiam apud Deum. V. Erípuit Dóminus ánimam tuam de morte, et contra inimícum factus est protéctor tuus. R. Ne tímeas, María, invenísti grátiam apud Deum.
   status: verified
@@ -392,7 +401,7 @@ octave-readings/~-octave-day-2:
 # immaculate-conception-octave-day-2.yml) -- not selected by the live
 # prayMatutinum query under "Monastic Tridentinum 1617," included anyway per
 # explicit user direction (2026-08). Matins reading for day 3 of the
-# Immaculate Conception's own octave -- collapsed into one continuous
+# Immaculate Conception's own octave -- originally one continuous
 # reading per project convention, joining excerpts from Pope Pius IX's
 # dogmatic bull "Ineffabilis Deus" with a homily of St. Bernard of Clairvaux
 # on the Annunciation ("Missus est").
@@ -402,19 +411,23 @@ octave-readings/~-octave-day-2:
 # does; 12-09bmv.txt's own "vide Sancti/12-08" rule confirms it has no
 # responsory of its own and inherits this one.
 octave-readings/~-octave-day-3:
-  source: Ex Bulla dogmática Pii Papæ IX; Homilía sancti Bernárdi Abbátis
+  source: Homilía sancti Bernárdi Abbátis
+  text: |
+    Lætáre, pater Adam, sed magis tu, o Heva mater, exsúlta, qui sicut ómnium paréntes, ita ómnium fuístis peremptóres; et quod infelícius est, prius peremptóres quam paréntes. Ambo, inquam, consolámini super fília, et tali fília, sed illa ámplius de qua malum ortum est prius, cujus oppróbrium in omnes pertransívit mulíeres. Instat namque tempus, quo jam tollátur oppróbrium, nec hábeat vir quid causétur advérsus féminam: qui útique, dum se imprudénter excusáre conarétur, crudéliter illam accusáre non cunctátus est, dicens: Múlier quam dedísti mihi, dedit mihi de ligno, et comédi. Proptérea curre Heva ad Maríam; curre mater ad fíliam; fília pro matre respóndeat: ipsa matris oppróbrium áuferat; ipsa patri pro matre satisfáciat: quia ecce si vir cécidit per féminam, jam non erígitur nisi per féminam.
+
+    Quid dicébas, o Adam? Múlier quam dedísti mihi, dedit mihi de ligno, et comédi. Verba malítiæ sunt hæc quibus magis áugeas quam déleas culpam. Verúmtamen Sapiéntia vicit malítiam, cum occasiónem véniæ, quam a te Deus interrogándo elícere tentávit, sed non pótuit, in thesáuro indeficiéntis suæ pietátis invénit. Rédditur nempe fémina pro fémina, prudens pro fátua, húmilis pro supérba, quæ pro ligno mortis gustum tibi pórrigat vitæ, et pro venenóso cibo illo amaritúdinis, dulcédinem páriat fructus ætérni. Muta ergo iníquæ excusatiónis verbum in vocem gratiárum actiónis, et dic: Dómine, múlier, quam dedísti mihi, dedit mihi de ligno vitæ, et comédi; et dulce factum est super mel ori meo, quia in ipso vivificásti me. Ecce enim ad hoc missus est Angelus ad Vírginem. O admirándam et omni honóre digníssimam Vírginem; o féminam singuláriter venerándam, super omnes féminas admirábilem, paréntum reparatrícem, posterórum vivificatrícem.
+
+    Quam tibi áliam prædixísse Deus vidétur, quando ad serpéntem ait: Inimicítias ponam inter te et mulíerem? Et si adhuc dúbitas, quod de María díxerit, audi quod séquitur: Ipsa cónteret caput tuum. Cui hæc serváta victória est, nisi Maríæ? Ipsa procul dúbio caput contrívit venenátum, quæ omnimódam malígni suggestiónem tam de carnis illécebra, quam de mentis supérbia dedúxit ad níhilum.
+  status: verified
+
+octave-readings/~-octave-day-3-document:
+  source: Ex Bulla dogmática «Ineffabilis Deus» Pii Papæ IX
   text: |
     Ipsissima verba, quibus divinæ Scripturæ de increata Sapientia loquuntur, ejusque sempiternas origines repræsentant, consuevit (Ecclesia) tum in ecclesiasticis officiis, tum in sacrosancta liturgia adhibere et ad illius Virginis primordia transferre, quæ uno eodemque decreto cum divinæ Sapientiæ incarnatione fuerant præstituta. Quamvis autem hæc omnia penes fideles ubique prope recepta ostendant, quo studio ejusmodi de Immaculata Virginis Conceptione doctrinam ipsa quoque Romana Ecclesia omnium ecclesiarum mater et magistra fuerit prosecuta, tamen illustria hujus Ecclesiæ facta digna plane sunt, quæ nominatim recenseantur cum tanta sit ejusdem Ecclesiæ dignitas atque auctoritas, quanta illi omnino debetur, quæ est catholicæ veritatis et unitatis centrum, in qua solum inviolabiliter fuit custodita religio, et ex qua traducem fidei reliquæ omnes ecclesiæ mutuentur oportet.
 
     Itaque eadem Romana Ecclesia nihil potius habuit, quam eloquentissimis quibusque modis Immaculatam Virginis Conceptionem, ejusque cultum et doctrinam asserere, tueri, promovere et vindicare. Enim vero prædecessores nostri vehementer gloriati sunt apostolica sua auctoritate festum Conceptionis in Romana Ecclesia instituere, ac proprio Officio, propriaque Missa, quibus prærogativa immunitatis ab hereditaria labe manifestissime asserebatur, augere, honestare et cultum jam institutum omni ope promovere, amplificare.
 
     Insuper summopere lætati sunt decernere Conceptionis festum ab omni ecclesia esse habendum eodem censu ac numero quo festum Nativitatis, idemque Conceptionis festum cum octava ab universa Ecclesia celebrandum, et ab omnibus inter ea quæ præcepta sunt, sancte colendum. Atque exoptantes in fidelium animis quotidie magis fovere hanc de Immaculata Deiparæ Conceptione doctrinam, eorumque pietatem excitare ad ipsam Virginem sine labe originali conceptam colendam et venerandam, gavisi sunt quam libentissime facultatem tribuere, ut in Lauretanis Litaniis, et in ipsa Missæ Præfatione Immaculatus ejusdem Virginis proclamaretur Conceptus, atque adeo lex credendi ipsa supplicandi lege statueretur.
-
-    Lætáre, pater Adam, sed magis tu, o Heva mater, exsúlta, qui sicut ómnium paréntes, ita ómnium fuístis peremptóres; et quod infelícius est, prius peremptóres quam paréntes. Ambo, inquam, consolámini super fília, et tali fília, sed illa ámplius de qua malum ortum est prius, cujus oppróbrium in omnes pertransívit mulíeres. Instat namque tempus, quo jam tollátur oppróbrium, nec hábeat vir quid causétur advérsus féminam: qui útique, dum se imprudénter excusáre conarétur, crudéliter illam accusáre non cunctátus est, dicens: Múlier quam dedísti mihi, dedit mihi de ligno, et comédi. Proptérea curre Heva ad Maríam; curre mater ad fíliam; fília pro matre respóndeat: ipsa matris oppróbrium áuferat; ipsa patri pro matre satisfáciat: quia ecce si vir cécidit per féminam, jam non erígitur nisi per féminam.
-
-    Quid dicébas, o Adam? Múlier quam dedísti mihi, dedit mihi de ligno, et comédi. Verba malítiæ sunt hæc quibus magis áugeas quam déleas culpam. Verúmtamen Sapiéntia vicit malítiam, cum occasiónem véniæ, quam a te Deus interrogándo elícere tentávit, sed non pótuit, in thesáuro indeficiéntis suæ pietátis invénit. Rédditur nempe fémina pro fémina, prudens pro fátua, húmilis pro supérba, quæ pro ligno mortis gustum tibi pórrigat vitæ, et pro venenóso cibo illo amaritúdinis, dulcédinem páriat fructus ætérni. Muta ergo iníquæ excusatiónis verbum in vocem gratiárum actiónis, et dic: Dómine, múlier, quam dedísti mihi, dedit mihi de ligno vitæ, et comédi; et dulce factum est super mel ori meo, quia in ipso vivificásti me. Ecce enim ad hoc missus est Angelus ad Vírginem. O admirándam et omni honóre digníssimam Vírginem; o féminam singuláriter venerándam, super omnes féminas admirábilem, paréntum reparatrícem, posterórum vivificatrícem.
-
-    Quam tibi áliam prædixísse Deus vidétur, quando ad serpéntem ait: Inimicítias ponam inter te et mulíerem? Et si adhuc dúbitas, quod de María díxerit, audi quod séquitur: Ipsa cónteret caput tuum. Cui hæc serváta victória est, nisi Maríæ? Ipsa procul dúbio caput contrívit venenátum, quæ omnimódam malígni suggestiónem tam de carnis illécebra, quam de mentis supérbia dedúxit ad níhilum.
   responsory: |
     R. Per unum hóminem peccátum in hunc mundum intrávit, in quo omnes peccavérunt. * Ne tímeas, María, invenísti grátiam apud Deum. V. Erípuit Dóminus ánimam tuam de morte, et contra inimícum factus est protéctor tuus. R. Ne tímeas, María, invenísti grátiam apud Deum.
   status: verified
@@ -424,7 +437,7 @@ octave-readings/~-octave-day-3:
 # immaculate-conception-octave-day-2.yml) -- not selected by the live
 # prayMatutinum query under "Monastic Tridentinum 1617," included anyway per
 # explicit user direction (2026-08). Matins reading for day 5 of the
-# Immaculate Conception's own octave -- collapsed into one continuous
+# Immaculate Conception's own octave -- originally one continuous
 # reading per project convention, joining excerpts from Pope Pius IX's
 # dogmatic bull "Ineffabilis Deus" with a homily of St. Tarasius, Patriarch
 # of Constantinople, on the Presentation of the Mother of God. The source
@@ -437,19 +450,23 @@ octave-readings/~-octave-day-3:
 # does; 12-09bmv.txt's own "vide Sancti/12-08" rule confirms it has no
 # responsory of its own and inherits this one.
 octave-readings/~-octave-day-5:
-  source: Ex Bulla dogmática Pii Papæ IX; Homilía sancti Tharásii Epíscopi
+  source: Homilía sancti Tharásii Epíscopi
+  text: |
+    Quibus te laudibus cumulabimus, Maria? O puella immaculata; o virgo impolluta; mulierum ornamentum filiarum nitor! O mater Virgo sancta, tu benedicta inter mulieres; tu celebrata propter innocentiam; tu obsignata virginitate. Tu Adami maledicti expiatio; tu debiti Hevæ solutio. Tu Abelis purissima oblatio; primogenitorum delectus; immaculatum sacrificium. Tu Enos in Deum spes non pudore suffusa; tu Enoch inita gratia, et in securam vitam migratio. Tu Noë arca, et secundæ regenerationis apud Deum conciliatio. Tu regni et sacerdotii Melchisedech perillustris splendor; tu Abrahami firma fiducia et promissionis futuræ posteritatis obsequens fides.
+
+    Tu es prophetarum speculum, et rerum ab illis prænuntiatarum exitus. Te enixe Ezechiel vaticinans appellavit portam clausam, per quam nemo hominum umquam transibit nisi Dominus Deus solus, et portam clausam conservabit. Te Isaias ille in primis grandiloquus prænuntiat virgam Jesse, ex qua flos Christus orietur. Te Jeremias præmonstravit inquiens: Ecce dies venient, dicit Dominus, et feriam domui Israël et domui Judæ fœdus novum. Te étiam Daniel vir desideriorum proclamavit montem ingentem, e quo Christus lapis angularis abscindetur. Te honoro agnam immaculatam, te prædico gratia plenam, te cano Dei habitationem puram et immaculatam.
+
+    Nos autem populus Dei, gens sancta, congregatio acceptabilis, filii columbæ, soboles gratiæ in hac Virginis celebritate puris animis, impollutis labiis, multisonis linguis hymnos suavidicos extollamus. Ave delicium Patris, per quam ad ultimos terræ fines Dei cognitio manavit. Ave Filii domicilium, de qua ille carne indutus prodivit. Ave sancti Spiritus habitaculum ineffabile. Ave sanctior Cherubim; ave gloriosior Seraphim; ave cælo altior; ave sole splendidior; ave luna micantior. Ave causa salutis omnium mortalium; ave regina pacis conciliatrix; ave matrum splendor immaculatus. Ave gratia plena, Dominus tecum, qui ante te, et ex te, et nobiscum. Ipsi laus cum Patre et sanctissimo et vivifico Spiritu, nunc et semper, et in infinita sæcula sæculorum. Amen.
+  status: verified
+
+octave-readings/~-octave-day-5-document:
+  source: Ex Bulla dogmática «Ineffabilis Deus» Pii Papæ IX
   text: |
     Quoniam quæ ad cultum pertinent, intimo plane vinculo cum ejusdem objecto conserta sunt, neque rata et fixa manere possunt, si illud anceps sit et in ambiguo versetur, idcirco decessores nostri Romani Pontifices omni cura Conceptionis cultum amplificantes illius etiam objectum ac doctrinam declarare, et inculcare impensissime studuerunt. Etenim clare aperteque docuere, festum agi de Virginis Conceptione, atque uti falsam et ab Ecclesiæ mente alienissimam proscripserunt illorum opinionem qui non Conceptionem ipsam, sed sanctificationem ab Ecclesia coli arbitrarentur et affirmarent.
 
     Neque mitius cum iis agendum esse existimarunt, qui ad labefactandam de Immaculata Virginis Conceptione doctrinam excogitato inter primum atque alterum Conceptionis instans et momentum discrimine, asserebant, celebrari quidem Conceptionem sed non pro primo instanti atque momento. Ipsi namque prædecessores nostri suarum partium esse duxerunt, et beatissimæ Virginis Conceptionis festum, et Conceptionem pro primo instanti tamquam verum cultus objectum omni studio tueri ac propugnare.
 
     Atque illud in primis solemne quoque fuit iisdem decessoribus nostris, doctrinam de Immaculata Dei Matris Conceptione sartam tectamque omni cura, studio et contentione tueri. Neque his contenti, ut ipsa de Immaculato Virginis Conceptu doctrina inviolata persisteret, opinionem huic doctrinæ adversam, sive publice, sive privatim, defendi posse severissime prohibuere, eamque multiplici veluti vulnere confectam esse voluerunt.
-
-    Quibus te laudibus cumulabimus, Maria? O puella immaculata; o virgo impolluta; mulierum ornamentum filiarum nitor! O mater Virgo sancta, tu benedicta inter mulieres; tu celebrata propter innocentiam; tu obsignata virginitate. Tu Adami maledicti expiatio; tu debiti Hevæ solutio. Tu Abelis purissima oblatio; primogenitorum delectus; immaculatum sacrificium. Tu Enos in Deum spes non pudore suffusa; tu Enoch inita gratia, et in securam vitam migratio. Tu Noë arca, et secundæ regenerationis apud Deum conciliatio. Tu regni et sacerdotii Melchisedech perillustris splendor; tu Abrahami firma fiducia et promissionis futuræ posteritatis obsequens fides.
-
-    Tu es prophetarum speculum, et rerum ab illis prænuntiatarum exitus. Te enixe Ezechiel vaticinans appellavit portam clausam, per quam nemo hominum umquam transibit nisi Dominus Deus solus, et portam clausam conservabit. Te Isaias ille in primis grandiloquus prænuntiat virgam Jesse, ex qua flos Christus orietur. Te Jeremias præmonstravit inquiens: Ecce dies venient, dicit Dominus, et feriam domui Israël et domui Judæ fœdus novum. Te étiam Daniel vir desideriorum proclamavit montem ingentem, e quo Christus lapis angularis abscindetur. Te honoro agnam immaculatam, te prædico gratia plenam, te cano Dei habitationem puram et immaculatam.
-
-    Nos autem populus Dei, gens sancta, congregatio acceptabilis, filii columbæ, soboles gratiæ in hac Virginis celebritate puris animis, impollutis labiis, multisonis linguis hymnos suavidicos extollamus. Ave delicium Patris, per quam ad ultimos terræ fines Dei cognitio manavit. Ave Filii domicilium, de qua ille carne indutus prodivit. Ave sancti Spiritus habitaculum ineffabile. Ave sanctior Cherubim; ave gloriosior Seraphim; ave cælo altior; ave sole splendidior; ave luna micantior. Ave causa salutis omnium mortalium; ave regina pacis conciliatrix; ave matrum splendor immaculatus. Ave gratia plena, Dominus tecum, qui ante te, et ex te, et nobiscum. Ipsi laus cum Patre et sanctissimo et vivifico Spiritu, nunc et semper, et in infinita sæcula sæculorum. Amen.
   responsory: |
     R. Per unum hóminem peccátum in hunc mundum intrávit, in quo omnes peccavérunt. * Ne tímeas, María, invenísti grátiam apud Deum. V. Erípuit Dóminus ánimam tuam de morte, et contra inimícum factus est protéctor tuus. R. Ne tímeas, María, invenísti grátiam apud Deum.
   status: verified
@@ -459,7 +476,7 @@ octave-readings/~-octave-day-5:
 # immaculate-conception-octave-day-2.yml) -- not selected by the live
 # prayMatutinum query under "Monastic Tridentinum 1617," included anyway per
 # explicit user direction (2026-08). Matins reading for day 7 of the
-# Immaculate Conception's own octave -- collapsed into one continuous
+# Immaculate Conception's own octave -- originally one continuous
 # reading per project convention, joining excerpts from Pope Pius IX's
 # dogmatic bull "Ineffabilis Deus" with a second homily of St. Sophronius on
 # the Annunciation (distinct from day 2's own Sophronius excerpt -- a
@@ -472,19 +489,23 @@ octave-readings/~-octave-day-5:
 # does; 12-09bmv.txt's own "vide Sancti/12-08" rule confirms it has no
 # responsory of its own and inherits this one.
 octave-readings/~-octave-day-7:
-  source: Ex Bulla dogmática Pii Papæ IX; Homilía sancti Sophrónii Epíscopi
+  source: Homilía sancti Sophrónii Epíscopi
+  text: |
+    Vere benedicta tu in muliéribus, quóniam Hevæ maledictiónem in benedictiónem commutásti; quóniam Adam, qui prius jacebat exsecratióne perculsus, ut per te benedicerétur effecísti. Vere benedicta tu in muliéribus, quóniam benedíctio Patris per te affulsit homínibus, eosque a veteri maledicto liberávit. Vere benedicta tu in muliéribus, quia per te progenitores tui salútem invéniunt. Vere benedicta tu in muliéribus, quóniam sine semine eum protulísti fructum, qui benedictiónem terrárum orbi elargítur. Vere benedicta tu in muliéribus, quia mulier naturali conditióne cum sis, Dei tamen Génetrix reipsa fies.
+
+    Ne timeas Maria, invenísti enim apud Deum grátiam perire nesciam; invenísti apud Deum grátiam præ quálibet exímiam; invenísti apud Deum grátiam ómnibus votis expeténdam; invenísti apud Deum grátiam ómnium gratiárum splendidíssimam; invenísti apud Deum grátiam numquam elanguéntem. Et alii quidem iíque plures, ante te exímia sanctitáte floruérunt. Sed nemini, quemádmodum tibi, plena grátia impertita est: nemo sicut tu, ad tantum magnificéntiæ est evectus.
+
+    Et mérito quidem; nemo enim sicut tu, ad Deum tam prope accessit; nemo sicut tu, Dei donis ditátus est; nemo sicut tu, Dei gratiæ particeps fuit. Nemo sic in se Deum complecti pótuit; nemo pótuit sic frui Dei præséntia. Et proptérea tibi clamávi, atque íterum veheménter clamábo: Ave grátia plena; Dóminus tecum: benedicta tu in muliéribus.
+  status: verified
+
+octave-readings/~-octave-day-7-document:
+  source: Ex Bulla dogmática «Ineffabilis Deus» Pii Papæ IX
   text: |
     Omnes norunt quanto studio hæc de immaculáta Deiparæ Vírginis Conceptióne doctrina a spectatíssimis religiosis familiis et celebrióribus theologicis academíis, ac præstantíssimis divinárum rerum sciéntia doctóribus fúerit trádita, asserta ac propugnata. Omnes páriter norunt quantopere solliciti fúerint Sacrórum antistites vel in ipsis ecclesiásticis convéntibus palam publiceque profiteri, sanctíssimam Dei Genitricem Vírginem Mariam, ob prævisa Christi Dómini Redemptoris merita, numquam originali labe, et idcirco sublimiori modo redemptam. Quibus illud profecto gravíssimum et omnino maximum accedit, ipsam quoque Tridentinam synodum, cum dogmaticum de peccáto originali ederet decretum, státuit ac definívit: Omnes hómines nasci originali culpa infectos; tamen solemniter declarasse: Non esse suæ intentiónis, in decreto ipso tantáque definitiónis amplitúdine comprehéndere beátam et immaculátam Vírginem Dei Genitricem Mariam.
 
     Et re quidem vera hanc de immaculáta beatíssimæ Vírginis Conceptióne doctrinam quotídie magis gravíssimo Ecclésiæ sensu, magisterio, studio, sciéntia ac sapiéntia tam splendide explicatam, declaratam, confírmatam, et apud omnes catholici orbis pópulos ac natiónes mirándum in modum propagatam, in ipsa Ecclésia semper exstitisse véluti a majóribus acceptam, ac revelátæ doctrinæ charactére insígnitam, illustria venerandæ antiquitátis Ecclésiæ orientalis et occidentalis monuménta validíssime testántur.
 
     Quapropter enarrántes verba, quibus Deus præparáta renovandis mortálibus suæ pietátis remedia inter ipsa mundi primordia prænuntians; et deceptoris serpentis rétudit audaciam et nostri generis spem mirifice eréxit, inquiens, Inimicítias ponam inter te et mulierem, et semen tuum et semen illíus; docuére, divino hoc oraculo clare aperteque demonstrátum fuísse misericordem humani generis Redemptórem, scilicet unigénitum Dei Fílium Christum Jesum, ac designatam beatíssimam ejus Matrem Vírginem Mariam.
-
-    Vere benedicta tu in muliéribus, quóniam Hevæ maledictiónem in benedictiónem commutásti; quóniam Adam, qui prius jacebat exsecratióne perculsus, ut per te benedicerétur effecísti. Vere benedicta tu in muliéribus, quóniam benedíctio Patris per te affulsit homínibus, eosque a veteri maledicto liberávit. Vere benedicta tu in muliéribus, quia per te progenitores tui salútem invéniunt. Vere benedicta tu in muliéribus, quóniam sine semine eum protulísti fructum, qui benedictiónem terrárum orbi elargítur. Vere benedicta tu in muliéribus, quia mulier naturali conditióne cum sis, Dei tamen Génetrix reipsa fies.
-
-    Ne timeas Maria, invenísti enim apud Deum grátiam perire nesciam; invenísti apud Deum grátiam præ quálibet exímiam; invenísti apud Deum grátiam ómnibus votis expeténdam; invenísti apud Deum grátiam ómnium gratiárum splendidíssimam; invenísti apud Deum grátiam numquam elanguéntem. Et alii quidem iíque plures, ante te exímia sanctitáte floruérunt. Sed nemini, quemádmodum tibi, plena grátia impertita est: nemo sicut tu, ad tantum magnificéntiæ est evectus.
-
-    Et mérito quidem; nemo enim sicut tu, ad Deum tam prope accessit; nemo sicut tu, Dei donis ditátus est; nemo sicut tu, Dei gratiæ particeps fuit. Nemo sic in se Deum complecti pótuit; nemo pótuit sic frui Dei præséntia. Et proptérea tibi clamávi, atque íterum veheménter clamábo: Ave grátia plena; Dóminus tecum: benedicta tu in muliéribus.
   responsory: |
     R. Per unum hóminem peccátum in hunc mundum intrávit, in quo omnes peccavérunt. * Ne tímeas, María, invenísti grátiam apud Deum. V. Erípuit Dóminus ánimam tuam de morte, et contra inimícum factus est protéctor tuus. R. Ne tímeas, María, invenísti grátiam apud Deum.
   status: verified
@@ -507,19 +528,23 @@ octave-readings/~-octave-day-7:
 # does; 12-09bmv.txt's own "vide Sancti/12-08" rule confirms it has no
 # responsory of its own and inherits this one.
 octave-readings/~-octave-day-8:
-  source: Ex Bulla dogmática Pii Papæ IX; Homilía sancti Epiphánii Epíscopi
+  source: Homilía sancti Epiphánii Epíscopi
+  text: |
+    Quid dicam, aut quid próloquar de præclára et sancta Vírgine? Solo enim Deo excepto, cunctis superior éxstitit: natúra formosior est ipsis Chérubim et Séraphim, et omni exercitu Angelico: cui prædicandæ cæléstis ac terrena lingua minime sufficit, immo vero nec Angelórum. O beáta Virgo, columba pura et sponsa cæléstis, Maria, cælum, templum, et thronus divinitátis, quæ coruscántem in cælo et in terra solem habes Christum! Nubes lucida, quæ fulgur de cælo lucidíssimum ad illuminándum mundum deduxísti Christum. Ave, grátia plena, porta cælórum, de qua in Canticis prophéta in decursu oratiónis plane et aperte prolóquitur inclámans: Hortus conclusus soror mea sponsa, hortus conclusus, fons signátus.
+
+    Virgo est lílium immaculátum, quæ rosam immarcescíbilem génuit Christum. O sancta Deipara, ovis immaculáta quæ Verbum ex te incarnátum Agnum Christum peperisti! O Virgo sanctíssima, quæ exercitus Angelórum in stupórem dedúxisti! Stupéndum est miraculum in cælis, mulier amícta sole, gestans lucem in ulnis: stupéndum miraculum in cælis, thálamus Vírginis habens Fílium Dei: stupéndum miraculum in cælis, Dóminus Angelórum infans Vírginis effectus est. Angeli accusábant Hevam, nunc vero Mariam glória prosequúntur, quæ lapsam Hevam eréxit, et Adámum e paradiso dejectum in cælos misit. Ipsa enim est cæli et terræ mediatrix, quæ uniónem naturáliter peregit.
+
+    Gratia sanctæ Vírginis est immensa. Hinc Gabriel in primis salutat Vírginem, dicens: Ave, grátia plena, quæ es splendidum cælum. Ave, grátia plena, multis virtútibus exornáta Virgo. Ave, grátia plena, quæ es urna aurea cóntinens manna cæleste. Ave, grátia plena, quæ sitiéntes perennis fontis dulcédine satias. Ave, sanctíssima Mater immaculáta, quæ genuísti Christum, qui est ante te. Ave, púrpura regia, quæ cæli terræque Regem induísti. Ave, liber incomprehénsus, quæ Verbum et Fílium Patris mundo legéndum exhibuisti.
+  status: verified
+
+octave-readings/~-octave-day-8-document:
+  source: Ex Bulla dogmática «Ineffabilis Deus» Pii Papæ IX
   text: |
     Ab antíquis tempóribus Sacrórum antistites, ecclesiástici viri, regulares ordines ac vel ipsi imperatóres et reges ab hac apostolica Sede enixe efflagitarunt, ut immaculáta sanctíssimæ Dei Genitrícis Conceptio véluti catholicæ fidei dogma definirétur. Quæ postulatiónes hac nostra quoque ætate iterátæ fuérunt, ac potíssimum felicis recordatiónis Gregório décimo sexto prædecessori nostro, ac nobis ipsis oblátæ sunt tum ab epíscopis, tum a clero sæculari, tum a religiosis familiis, ac summis princípibus et fidelibus pópulis. Nos ítaque singulari animi nostri gáudio hæc ómnia probe noscéntes ac serio considerántes, vix dum, licet immeriti, arcano divinæ providéntiæ consílio ad hanc sublimem Petri Cáthedram evecti, totius Ecclésiæ gubernácula tractanda suscépimus, nihil certe antiquius habúimus, quam pro summa nostra vel a teneris annis erga sanctíssimam Dei Genitricem Vírginem Mariam veneratióne, pietáte et afféctu, ea ómnia perágere, quæ adhuc in Ecclésiæ votis esse poterant, ut beatíssimæ Vírginis honor augerétur, ejusque prærogativæ uberióri luce nitérent.
 
     Itaque plurimum in Dómino confisi advenisse témporum opportunitátem pro immaculáta sanctíssimæ Dei Genitrícis Vírginis Maríæ Conceptióne definienda, quam divina elóquia, veneranda traditio, perpetuus Ecclésiæ sensus, singuláris catholicórum antístitum ac fidelium conspirátio, et insígnia prædecessórum nostrórum acta et constitutiónes mirifice illustrant atque declarant; rebus ómnibus diligentíssime perpénsis et assiduis fervidisque ad Deum precibus effúsis, minime cunctándum nobis esse censúimus, supremo nostro judício immaculátam ipsíus Vírginis Conceptiónem sancire, definire, atque ita pientíssimis catholici orbis desidériis, nostræque in ipsam sanctíssimam Vírginem pietáti satisfácere, ac simul in ipsa unigénitum Fílium suum Dóminum nostrum Jesum Christum magis atque magis honorificare, cum in Fílium redundet quidquid honoris et laudis in Matrem impénditur.
 
     Quare postquam numquam intermísimus in humilitate et jejúnio privatas nostras et publicas Ecclésiæ preces Deo Patri per Fílium ejus offerre, ut Spíritus Sancti virtúte mentem nostram dirigere et confírmare dignarétur, implorato univérsæ cæléstis curiæ præsidio, et advocato cum gemítibus Paraclito Spiritu, eoque sic aspirante; ad honórem sanctæ et indivíduæ Trinitátis, ad decus et ornaméntum Vírginis Deiparæ, ad exaltatiónem fidei catholicæ et christianæ religiónis augméntum, auctoritate Dómini nostri Jesu Christi, beatórum Apostolórum Petri et Pauli, ac nostra, declaramus, pronuntiámus et definímus: Doctrinam quæ tenet beatíssimam Vírginem Mariam in primo instanti suæ Conceptiónis fuísse singulari omnipoténtis Dei grátia et privilegio, intuitu meritórum Christi Jesu Salvatoris humani generis, ab omni originalis culpæ labe præservatam immunem, esse a Deo revelátum, atque idcirco ab ómnibus fidelibus firmiter constanterque credéndam. Quapropter si qui secus ac a nobis definítum est, quod Deus avértat, præsumpserint corde sentire, ii nóverint ac porro sciant se proprio judício condemnatos, naufragium circa fidem passos esse, et ab unitate Ecclésiæ defecisse.
-
-    Quid dicam, aut quid próloquar de præclára et sancta Vírgine? Solo enim Deo excepto, cunctis superior éxstitit: natúra formosior est ipsis Chérubim et Séraphim, et omni exercitu Angelico: cui prædicandæ cæléstis ac terrena lingua minime sufficit, immo vero nec Angelórum. O beáta Virgo, columba pura et sponsa cæléstis, Maria, cælum, templum, et thronus divinitátis, quæ coruscántem in cælo et in terra solem habes Christum! Nubes lucida, quæ fulgur de cælo lucidíssimum ad illuminándum mundum deduxísti Christum. Ave, grátia plena, porta cælórum, de qua in Canticis prophéta in decursu oratiónis plane et aperte prolóquitur inclámans: Hortus conclusus soror mea sponsa, hortus conclusus, fons signátus.
-
-    Virgo est lílium immaculátum, quæ rosam immarcescíbilem génuit Christum. O sancta Deipara, ovis immaculáta quæ Verbum ex te incarnátum Agnum Christum peperisti! O Virgo sanctíssima, quæ exercitus Angelórum in stupórem dedúxisti! Stupéndum est miraculum in cælis, mulier amícta sole, gestans lucem in ulnis: stupéndum miraculum in cælis, thálamus Vírginis habens Fílium Dei: stupéndum miraculum in cælis, Dóminus Angelórum infans Vírginis effectus est. Angeli accusábant Hevam, nunc vero Mariam glória prosequúntur, quæ lapsam Hevam eréxit, et Adámum e paradiso dejectum in cælos misit. Ipsa enim est cæli et terræ mediatrix, quæ uniónem naturáliter peregit.
-
-    Gratia sanctæ Vírginis est immensa. Hinc Gabriel in primis salutat Vírginem, dicens: Ave, grátia plena, quæ es splendidum cælum. Ave, grátia plena, multis virtútibus exornáta Virgo. Ave, grátia plena, quæ es urna aurea cóntinens manna cæleste. Ave, grátia plena, quæ sitiéntes perennis fontis dulcédine satias. Ave, sanctíssima Mater immaculáta, quæ genuísti Christum, qui est ante te. Ave, púrpura regia, quæ cæli terræque Regem induísti. Ave, liber incomprehénsus, quæ Verbum et Fílium Patris mundo legéndum exhibuisti.
   responsory: |
     R. Per unum hóminem peccátum in hunc mundum intrávit, in quo omnes peccavérunt. * Ne tímeas, María, invenísti grátiam apud Deum. V. Erípuit Dóminus ánimam tuam de morte, et contra inimícum factus est protéctor tuus. R. Ne tímeas, María, invenísti grátiam apud Deum.
   status: verified

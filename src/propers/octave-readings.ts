@@ -126,10 +126,10 @@ export function getOctaveReading(octaveId: string, dayNumber: number): OctaveRea
 
 /** Every reading authored for an octave day: its main reading
  * (`~-octave-day-N`, usually Scripture) plus any further patristic ones
- * (`-homily`, then a Gospel `-gospel` pulled from the scripture store and its `-gospel-homily`) — DESIGN.md:
+ * (`-homily`, then `-document`, a non-patristic text such as a papal bull, then a Gospel `-gospel` pulled from the scripture store and its `-gospel-homily`) — DESIGN.md:
  * every active octave gets all its readings, generously. Empty when none. */
 export function getOctaveReadings(octaveId: string, dayNumber: number): OctaveReadingText[] {
-  return ['', '-homily', '-gospel', '-gospel-homily']
+  return ['', '-homily', '-document', '-gospel', '-gospel-homily']
     .map((suffix) => octaveReadingsById.get(`${octaveId}-octave-day-${dayNumber}${suffix}`))
     .filter((r): r is OctaveReadingText => !!r);
 }
