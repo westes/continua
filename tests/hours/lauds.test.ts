@@ -776,3 +776,20 @@ describe('resolveOrdo("lauds", ...) opening versicle Triduum omission', () => {
     }
   });
 });
+
+describe('octave governing a privileged Advent feria (Immaculate Conception octave, 2026-12-09)', () => {
+  const labels = (hour: 'lauds' | 'vespers') =>
+    resolveOrdo(hour, '2026-12-09')
+      .parts.map((p) => (p.kind === 'preces' ? p.label : undefined))
+      .filter((l): l is string => typeof l === 'string');
+
+  it('does not commemorate the octave that already supplies the office', () => {
+    expect(labels('lauds').filter((l) => l.includes('Octave of the Immaculate Conception'))).toEqual([]);
+  });
+
+  it('still commemorates the saints displaced by the octave', () => {
+    expect(labels('lauds')).toEqual(
+      expect.arrayContaining(['Commemoration of St. Juan Diego, Confessor', 'Commemoration of St. Eutychian, Pope and Martyr']),
+    );
+  });
+});

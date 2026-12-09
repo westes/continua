@@ -1198,9 +1198,14 @@ export function getDayCollects(day: LiturgicalDay, hour: 'lauds' | 'vespers'): R
   // otherwise the winner's own content stood on its own (e.g. St.
   // Bernard, Aug 20, outright beats the Assumption octave's threshold)
   // and the octave still needs its own commemoration block below.
+  // Uses resolveOfficeWinner's own octave selection, including the
+  // privileged-feria branch (octaveGoverningPrivilegedDay): Advent's
+  // privileged ferias inside the Immaculate Conception's octave (Dec 9,
+  // 10, 12, 14) hand the office to the octave too, so it must not also
+  // be commemorated.
   const substitutedOctaveId =
-    day.winner.kind !== 'sanctoral' && !ALWAYS_OVERRIDE_TEMPORAL_IDS.has(day.winner.id) && day.temporalCategory === 'ordinary-feria'
-      ? resolveActiveOctave(day.date)?.id
+    day.winner.kind !== 'sanctoral' && !ALWAYS_OVERRIDE_TEMPORAL_IDS.has(day.winner.id)
+      ? (day.temporalCategory === 'ordinary-feria' ? resolveActiveOctave(day.date) : octaveGoverningPrivilegedDay(day))?.id
       : undefined;
   for (const commemoration of sortCommemorations(day, day.commemorations)) {
     if (commemoration.kind === 'temporal') {
