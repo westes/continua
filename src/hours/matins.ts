@@ -1180,6 +1180,14 @@ function buildReadingPool(
   // real winner). Folded into `byGroup` at a priority after every id in
   // `ids`, preserving `activeOctavesFor`'s own relative order across
   // multiple simultaneous non-scripture octaves.
+  //
+  // One exception to "after every id": an octave that *governs* the day --
+  // the office winner (`resolveOfficeWinner`) is that octave's own feast, so
+  // the day label names it first -- is the winner, and a winner's content
+  // goes first, ahead of every commemorated saint's (user, 2026-12-09: the
+  // Immaculate Conception octave's homily sorted behind St. Eutychian's).
+  // `day.winner` itself stays the plain feria there, so `ids` can't carry it.
+  const officeWinnerId = resolveOfficeWinner(day).id;
   let nonScriptureOctaveIndex = 0;
   for (const octave of activeOctavesFor(date)) {
     for (const { part, isScripture } of octaveReadingParts(
@@ -1192,7 +1200,7 @@ function buildReadingPool(
       if (isScripture) {
         parts.push(part);
       } else {
-        const priority = ids.length + nonScriptureOctaveIndex++;
+        const priority = octave.id === officeWinnerId ? -1 : ids.length + nonScriptureOctaveIndex++;
         const groupKey = `${priority}:0`;
         const bucket = byGroup.get(groupKey) ?? [];
         bucket.push(part);

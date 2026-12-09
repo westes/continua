@@ -1504,3 +1504,27 @@ describe('ferial Matins: closing versicle', () => {
     expect(closing('2027-03-25')?.kind).not.toBe('versicle');
   });
 });
+
+describe('octave homily order in the Matins reading pool', () => {
+  const labelsOf = (date: string) =>
+    (resolveOrdo('matins', date).parts as { kind: string; label?: { en?: string }; text?: { text?: { en?: string } } }[])
+      .filter((p) => p.kind === 'lesson' || p.kind === 'gospel')
+      .map((p) => `${p.label?.en ?? ''} ${p.text?.text?.en ?? ''}`);
+
+  it('puts a governing octave\'s homily ahead of a commemorated saint\'s reading (2026-12-09)', () => {
+    const lessons = labelsOf('2026-12-09');
+    const octave = lessons.findIndex((l) => l.includes('Sophronius'));
+    const eutychian = lessons.findIndex((l) => l.includes('Eutychian, a Tuscan'));
+    expect(octave).toBeGreaterThan(-1);
+    expect(eutychian).toBeGreaterThan(-1);
+    expect(octave).toBeLessThan(eutychian);
+  });
+
+  it('keeps a merely commemorated octave\'s homily behind the winner\'s own readings (2026-09-12)', () => {
+    const lessons = labelsOf('2026-09-12');
+    const octave = lessons.findIndex((l) => l.includes('Chrysostom (for the Nativity'));
+    const winner = lessons.findIndex((l) => l.includes('Dearly beloved brethren, ye have this da'));
+    expect(octave).toBeGreaterThan(winner);
+    expect(winner).toBeGreaterThan(-1);
+  });
+});
