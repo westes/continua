@@ -30,7 +30,7 @@ describe('proper hymns from the reference saint files', () => {
     ['vespers', '2023-10-20', 'Gentis Polónæ', 'St. John Cantius'],
     ['matins', '2023-10-20', 'Corpus domas', 'St. John Cantius'],
     ['lauds', '2023-10-20', 'Te deprecánte', 'St. John Cantius'],
-    ['matins', '2023-03-20', 'Cǽlitum Joseph', 'St. Joseph'],
+    ['matins', '2025-03-19', 'Cǽlitum Joseph', 'St. Joseph'],
   ])('%s %s: %s (%s)', (hour, date, la) => {
     expect(hymn(hour as 'matins' | 'lauds' | 'vespers', date).la).toContain(la);
   });

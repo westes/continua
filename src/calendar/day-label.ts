@@ -841,15 +841,13 @@ function withTransferNote(day: LiturgicalDay, items: Bi[]): Bi[] {
  */
 export function getDayLabelItems(day: LiturgicalDay): Bi[] {
   if (day.winner.kind === 'sanctoral') {
-    // Octaves only ride along here on `ordinary-feria` — a day with real
-    // standing of its own (a Sunday, a privileged feria) doesn't mention
-    // an unrelated active octave even though it's technically active
-    // (live-verified: Aug 16, 2026, St. Joachim wins outright on a Sunday
-    // that's also within both St. Lawrence's and the Assumption's octave
-    // windows, and Divino Afflatu 1954's own commemoration line names
-    // only the Sunday, no octave).
+    // A commemorated octave is always listed (user, 2026-12-09, including
+    // on Sundays: Aug 16, 2026, St. Joachim names the Lawrence and Assumption
+    // octaves too). The earlier `ordinary-feria`-only gate hid the
+    // Immaculate Conception octave on Dec 10 and Dec 14, 2026 although its
+    // commemoration is said at Lauds and Vespers.
     const commemorations = collectCommemorations(day, {
-      showOctaves: day.temporalCategory === 'ordinary-feria',
+      showOctaves: true,
       includeTemporal: true,
     });
     const rank = formatRank(day.winner.rank);

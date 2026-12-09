@@ -325,7 +325,7 @@ describe('getDayLabel — active octave', () => {
     );
   });
 
-  it('a sanctoral winner on a Sunday still shows the Sunday commemorated, but neither octave it also happens to overlap', () => {
+  it('a sanctoral winner on a Sunday shows the Sunday commemorated and each octave it overlaps', () => {
     // 2026-08-16 is a Sunday genuinely within both St. Lawrence's and the
     // Assumption's overlapping octave windows -- St. Joachim (Duplex II
     // Class) wins outright per the ordinary-Sunday Duplex+ threshold, not
@@ -344,10 +344,13 @@ describe('getDayLabel — active octave', () => {
     // named, no octave.
     const day = resolveDay('2026-08-16');
     expect(day.weekday).toBe('sunday');
-    expect(getDayLabel(day).en).toBe(
-      'St. Joachim, Confessor, Father of the Blessed Virgin Mary (Double of the II Class) — The 11th Sunday after Trinity',
-    );
-    expect(getDayLabel(day).en).not.toContain('Octave');
+    // Revised 2026-12-09 (user: octaves should also show on Sundays): the
+    // 1954 engine's own line names no octave here, but the label now lists
+    // every octave the day commemorates.
+    const en = getDayLabel(day).en ?? '';
+    expect(en).toContain('St. Joachim, Confessor, Father of the Blessed Virgin Mary (Double of the II Class) — The 11th Sunday after Trinity');
+    expect(en).toContain('octave of the Assumption');
+    expect(en).toContain('octave of St. Lawrence');
   });
 
   it("a foreign octave superimposed on a privileged season still governs the label when its own effective rank clears that season's real threshold, with the season's own losing saint commemorated alongside it", () => {

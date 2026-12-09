@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { resolveDay } from '../../src/calendar';
+import { getDayLabel } from '../../src/calendar/day-label';
 import { resolveOrdo } from '../../src/hours';
 
 // A Double of the I class against a privileged Sunday, real dates. Reference
@@ -40,5 +41,21 @@ describe('Double of the I class on a privileged Sunday', () => {
     const day = resolveDay(date);
     expect(day.winner.id).toBe(sundayId);
     expect(day.commemorations.some((c) => c.id === 'annunciation')).toBe(false);
+  });
+});
+
+describe('St. Joseph (Duplex I classis) on a Lent Sunday', () => {
+  it('wins on 2023-03-19 (Lent IV) with the Sunday commemorated, as in the 1906 calendar', () => {
+    const day = resolveDay('2023-03-19');
+    expect(day.winner.id).toBe('st-joseph');
+    expect(day.commemorations.some((c) => c.kind === 'temporal' && c.id === 'lent-4')).toBe(true);
+  });
+});
+
+describe('Octave on the label of a transferred winner (2026-12-14)', () => {
+  it('lists the Immaculate Conception octave and the Advent feria', () => {
+    const en = getDayLabel(resolveDay('2026-12-14')).en ?? '';
+    expect(en).toMatch(/octave of the Immaculate Conception/);
+    expect(en).toMatch(/Advent/);
   });
 });

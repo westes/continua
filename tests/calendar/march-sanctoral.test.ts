@@ -13,7 +13,7 @@ describe('March sanctoral pull (first pass)', () => {
       id: 'st-joseph',
       name: 'St. Joseph, Spouse of the Blessed Virgin Mary, Confessor',
       nameLa: 'Sanctus Joséphus, Sponsus Beátæ Maríæ Vírginis, Conféssor',
-      rank: 'duplex-majus',
+      rank: 'duplex-1-classis',
     });
     expect(getDayCollect(day).status.en).toBe('verified');
   });

@@ -172,7 +172,7 @@ describe('the Easter-octave backlog (Palm Sunday through Low Sunday)', () => {
       id: 'st-joseph',
       name: 'St. Joseph, Spouse of the Blessed Virgin Mary, Confessor',
       nameLa: 'Sanctus Joséphus, Sponsus Beátæ Maríæ Vírginis, Conféssor',
-      rank: 'duplex-majus',
+      rank: 'duplex-1-classis',
       transferredFrom: '2035-03-19',
     });
 

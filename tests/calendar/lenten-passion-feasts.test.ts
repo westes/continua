@@ -89,10 +89,8 @@ describe('Lenten and pre-Lenten Passion feasts', () => {
     expect(hymn && 'text' in hymn ? hymn.text.text.la : '').toContain('Salvéte, Christi vúlnera');
   });
 
-  it('the feast claims First Vespers over a lesser saint but not over a higher one (St. Joseph, Duplex, 2026-03-19 evening)', () => {
-    // Joseph (Duplex) loses the evening to the Duplex majus feast of the next
-    // day, and is commemorated.
+  it('St. Joseph (Double of the I Class since 2026-12-09) keeps the 2026-03-19 evening against the next day\'s Greater Double feast', () => {
     const evening = resolveOrdo('vespers', '2026-03-19');
-    expect(JSON.stringify(evening.dayLabel)).toContain('Most Precious Blood');
+    expect(JSON.stringify(evening.dayLabel)).toContain('St. Joseph');
   });
 });
