@@ -19,9 +19,9 @@ collect:
 # Own proper antiphon (immaculate-conception-antiphon.yml), paired with the standard BVM commemoration versicle already verified elsewhere in this app (propers/common/lauds-suffrage-bvm.yml -- 'V. Ora pro nobis sancta Dei Genitrix'). Collect is the saint's own real proper (immaculate-conception-collect.yml), unchanged.
 commemoration:
   text: |
-    Ant. Conceptiónem hodiérnam perpétuæ Vírginis Genitrícis Dei Maríæ solémniter celebrémus, qua celsitúdo throni procéssit, allelúia.
-    V. Ora pro nobis sancta Dei Génitrix.
-    R. Ut digni efficiámur promissiónibus Christi.
+    Ant. Ait Dóminus Deus * ad serpéntem: Inimicítias ponam inter te et mulíerem, et semen tuum et semen illíus: ipsa cónteret caput tuum, allelúja.
+    V. Immaculáta Concéptio est hódie sanctæ Maríæ Vírginis.
+    R. Quæ serpéntis caput virgíneo pede contrívit.
     Orémus.
     Deus, qui per immaculátam Vírginis Conceptiónem dignum Fílio tuo habitáculum præparásti: quǽsumus; ut qui ex morte ejúsdem Fílii tui prævísa, eam ab omni labe præservásti, nos quoque mundos ejus intercessióne ad te perveníre concédas.
     Per Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.
@@ -65,11 +65,10 @@ matins-invitatory:
   text: 'Immaculátam Conceptiónem Vírginis Maríæ celebrémus: * Christum ejus Fílium adorémus Dóminum.'
   status: verified
 
-# Verified against Divinum Officium (Monastic Tridentinum 1617), Lauds
-# live query, 2026-12-08, clean year.
+# Tridentine 1906 / Divino Afflatu text (Latin/Sancti/12-08.txt + Commune/C11, confirmed in a live Tridentine - 1906 render of 2026-12-08, 2026-12-09).
 lauds-capitulum:
-  text: Ab inítio et ante sǽcula creáta sum, et usque ad futúrum sǽculum non désinam, et in habitatióne sancta coram ipso ministrávi.
-  citation: Eccli 24:14
+  text: Dóminus possédit me in inítio viárum suárum, ántequam quidquam fáceret a princípio. Ab ætérno ordináta sum, et ex antíquis ántequam terra fíeret. Nondum erant abýssi, et ego jam concépta eram.
+  citation: Prov 8:22-24
   status: verified
 
 # Verified against Divinum Officium (Monastic Tridentinum 1617), Lauds
@@ -109,24 +108,17 @@ lauds-responsory:
     R. Ave María, grátia plena, * Dóminus tecum.
   status: verified
 
-# Verified against Divinum Officium (Monastic Tridentinum 1617), Lauds
-# live query, 2026-12-08, clean year.
+# Tridentine 1906 / Divino Afflatu text (Latin/Sancti/12-08.txt + Commune/C11, confirmed in a live Tridentine - 1906 render of 2026-12-08, 2026-12-09).
 lauds-versicle:
   text: |-
-    V. Conceptio est hodie sanctæ Mariæ Virginis.
-    R. Cujus vita inclyta cunctas illustrat ecclesias.
+    V. Immaculáta Concéptio est hódie sanctæ Maríæ Vírginis.
+    R. Quæ serpéntis caput virgíneo pede contrívit.
   status: verified
 
-# Verified against Divinum Officium (Monastic Tridentinum 1617), Prime
-# live query, the Immaculate Conception's own day (2026-12-08, clean year).
-# The live-rendered Latin lacks diacritics throughout ("Conceptio gloriosæ
-# Virginis Mariæ..." with no accents), unlike the word-for-word parallel
-# Nativity BVM antiphon ("Natívitas gloriósæ Vírginis Maríæ...", verified
-# against source data file web/www/horas/Latin/Sancti/09-08.txt). Restored
-# accentuation and asterisk position to match that parallel; status: draft.
+# Tridentine 1906 / Divino Afflatu text (Latin/Sancti/12-08.txt + Commune/C11, confirmed in a live Tridentine - 1906 render of 2026-12-08, 2026-12-09).
 prime-antiphon:
-  text: Concéptio gloriósæ * Vírginis Maríæ ex sémine Abrahæ, ortæ de tribu Juda, clara ex stirpe David.
-  status: draft
+  text: Tota pulchra * es, María, et mácula originális non est in te.
+  status: verified
 
 # Sourced from web/www/horas/Latin/Sancti/12-08.txt's own [Lectio Prima] and its
 # English counterpart.
@@ -135,35 +127,47 @@ prime-lectio:
   citation: Apoc 12:1
   status: verified
 
-# Verified against Divinum Officium (Monastic Tridentinum 1617), Terce
-# live query, the Immaculate Conception's own day (2026-12-08, clean year).
-# The live-rendered Latin lacks diacritics throughout, unlike the
-# word-for-word parallel Nativity BVM antiphon (verified against source
-# data file web/www/horas/Latin/Sancti/09-08.txt). Restored accentuation
-# and asterisk position to match that parallel; status: draft.
+# Tridentine 1906 / Divino Afflatu text (Latin/Sancti/12-08.txt + Commune/C11, confirmed in a live Tridentine - 1906 render of 2026-12-08, 2026-12-09).
 terce-antiphon:
-  text: Concéptio est hódie * sanctæ Maríæ Vírginis, cujus vita ínclita cunctas illústrat ecclésias.
-  status: draft
+  text: Vestiméntum tuum * cándidum quasi nix, et fácies tua sicut sol.
+  status: verified
 
-# Verified against Divinum Officium (Monastic Tridentinum 1617), Sext
-# live query, the Immaculate Conception's own day (2026-12-08, clean year).
-# The live-rendered Latin lacks diacritics throughout, unlike the
-# word-for-word parallel Nativity BVM antiphon (verified against source
-# data file web/www/horas/Latin/Sancti/09-08.txt). Restored accentuation
-# and asterisk position to match that parallel; status: draft.
+# Tridentine 1906 / Divino Afflatu text (Latin/Sancti/12-08.txt + Commune/C11, confirmed in a live Tridentine - 1906 render of 2026-12-08, 2026-12-09).
 sext-antiphon:
-  text: 'Regáli ex progénie * María exórta refúlget: cujus précibus nos adjuvári mente et spíritu devotíssime póscimus.'
-  status: draft
+  text: Tu glória Jerúsalem, * tu lætítia Israël, tu honorificéntia pópuli nostri.
+  status: verified
 
-# Verified against Divinum Officium (Monastic Tridentinum 1617), None
-# live query, the Immaculate Conception's own day (2026-12-08, clean year).
-# The live-rendered Latin lacks diacritics throughout, unlike the
-# word-for-word parallel Nativity BVM antiphon (verified against source
-# data file web/www/horas/Latin/Sancti/09-08.txt). Restored accentuation
-# and asterisk position to match that parallel; status: draft.
+# Tridentine 1906 / Divino Afflatu text (Latin/Sancti/12-08.txt + Commune/C11, confirmed in a live Tridentine - 1906 render of 2026-12-08, 2026-12-09).
 none-antiphon:
-  text: Cum jucunditáte * Conceptiónem beátæ Maríæ celebrémus, ut ipsa pro nobis intercédat ad Dóminum Jesum Christum.
-  status: draft
+  text: Trahe nos, * Virgo immaculáta, post te currémus in odórem unguentórum tuórum.
+  status: verified
+
+terce-capitulum:
+  text: |
+    Dóminus possédit me in inítio viárum suárum, ántequam quidquam fáceret a princípio. Ab ætérno ordináta sum, et ex antíquis ántequam terra fíeret. Nondum erant abýssi, et ego jam concépta eram.
+    R. Deo grátias.
+    V. In hoc cognóvi quóniam voluísti me.
+    R. Quóniam non gaudébit inimícus meus super me.
+  citation: Prov 8:22-24
+  status: verified
+
+sext-capitulum:
+  text: |
+    Porta hæc clausa erit, non aperiétur, et vir non intrábit per eam, quóniam Dóminus Deus Israël ingréssus est per eam: erítque clausa príncipi. Princeps ipse sedébit in ea.
+    R. Deo grátias.
+    V. Exaltábo te, Dómine, quóniam suscepísti me.
+    R. Nec delectásti inimícos meos super me.
+  citation: Ezech 44:2-3
+  status: verified
+
+none-capitulum:
+  text: |
+    Signum magnum appáruit in cælo: Múlier amícta sole, et luna sub pédibus ejus, et in cápite ejus coróna stellárum duódecim.
+    R. Deo grátias.
+    V. Immaculáta Concéptio tua, Dei Génitrix Virgo.
+    R. Gáudium annuntiávit univérso mundo.
+  citation: Apoc 12:1
+  status: verified
 
 # Verified against Divinum Officium (Monastic Tridentinum 1617), Vespers
 # live query, 2026-12-08, the same clean date already used for lauds-capitulum-immaculate-conception.yml.
@@ -219,81 +223,65 @@ vespers-responsory:
     R. Ave María, grátia plena, * Dóminus tecum.
   status: verified
 
-# Verified against Divinum Officium (Monastic Tridentinum 1617), Vespers
-# live query, 2026-12-08, the same clean date already used for lauds-capitulum-immaculate-conception.yml.
+# Tridentine 1906 / Divino Afflatu text (Latin/Sancti/12-08.txt + Commune/C11, confirmed in a live Tridentine - 1906 render of 2026-12-08, 2026-12-09).
 vespers-versicle:
   text: |-
-    V. Conceptio est hodie sanctæ Mariæ Virginis.
-    R. Cujus vita inclyta cunctas illustrat ecclesias.
+    V. Immaculáta Concéptio est hódie sanctæ Maríæ Vírginis.
+    R. Quæ serpéntis caput virgíneo pede contrívit.
   status: verified
 
-# Verified against Divinum Officium (Monastic Tridentinum 1617), Lauds
-# live query, the Immaculate Conception's own day (2026-12-08) -- the
-# Benedictus antiphon. Same formula as the Nativity of the BVM's own
-# (Sept 8), adapted for the Conception instead of the Birth, confirmed
-# independently rather than assumed. Her Lauds psalmody override (see
-# hours/lauds-psalmody-overrides.ts, TODO.md) is still unauthored --
-# this is only the Benedictus antiphon, a separate lookup.
+# Tridentine 1906 / Divino Afflatu text (Latin/Sancti/12-08.txt + Commune/C11, confirmed in a live Tridentine - 1906 render of 2026-12-08, 2026-12-09).
 benedictus-antiphon:
-  text: Conceptiónem hodiérnam perpétuæ Vírginis Genitrícis Dei Maríæ solémniter celebrémus, qua celsitúdo throni procéssit, allelúia.
+  text: 'Ait Dóminus Deus * ad serpéntem: Inimicítias ponam inter te et mulíerem, et semen tuum et semen illíus: ipsa cónteret caput tuum, allelúja.'
   status: verified
 
-# Content read from the reference engine's live render (Monastic Tridentinum 1617, command=prayVespera): 12-08
-# immaculate-conception (OVERWRITE: stored file "hodieegressaest" matches neither engine evening). See
-# hours/resolve-common.ts's withVespersVariant.
+# Tridentine 1906 / Divino Afflatu text (Latin/Sancti/12-08.txt + Commune/C11, confirmed in a live Tridentine - 1906 render of 2026-12-08, 2026-12-09).
 magnificat-antiphon:
-  text: 'Conceptio tua, * Dei Genitrix Virgo, gaudium annuntiavit universo mundo: ex te enim ortus est sol justitiæ, Christus Deus noster: qui solvens maledictionem, dedit benedictionem, et confundens mortem, donavit nobis vitam sempiternam.'
+  text: 'Hódie egréssa est * virga de radíce Jesse: hódie sine ulla peccáti labe concépta est María: hódie contrítum est ab ea caput serpéntis antíqui, allelúja.'
   status: verified
 
-# Content read from the reference engine's live render (Monastic Tridentinum 1617, command=prayVespera): 12-08
-# immaculate-conception (first). First Vespers variant; the default (second Vespers) file is the same id without
-# "-first". See hours/resolve-common.ts's withVespersVariant.
+# First Vespers variant; the default (second Vespers) file is the same id without "-first". See
+# hours/resolve-common.ts's withVespersVariant. Sourced from the Tridentine 1906 / Divino Afflatu track
+# (Latin/Sancti/12-08.txt [Ant 1], confirmed in a live Tridentine - 1906 First Vespers render, 2026-12-07).
+# The Monastic 1617 render gave the Nativity of the BVM's "Gloriósæ Vírginis Maríæ ortum" here, because
+# 1617 predates the 1854 definition and its Conception office borrows Nativity texts -- wrong for this feast.
 magnificat-antiphon/~-first:
-  text: Gloriósæ * Vírginis Maríæ ortum digníssimum recolámus, quæ et Genitrícis dignitátem obtínuit, et virginálem pudicítiam non amísit.
+  text: Beátam me dicent * omnes generatiónes, quia fecit mihi magna, qui potens est, allelúja.
   status: verified
 
-# Verified against Divinum Officium (Monastic Tridentinum 1617), Lauds
-# live query, 2026-12-08, clean year.
+# Tridentine 1906 / Divino Afflatu text (Latin/Sancti/12-08.txt + Commune/C11, confirmed in a live Tridentine - 1906 render of 2026-12-08, 2026-12-09).
 lauds-psalmody:
   groups:
     - psalms:
         - 92
-      antiphon: Conceptio gloriosæ Virginis Mariæ * ex semine Abrahæ, ortæ de tribu Juda, clara ex stirpe David.
+      antiphon: Tota pulchra * es, María, et mácula originális non est in te.
     - psalms:
         - 99
-      antiphon: Conceptio est hodie * sanctæ Mariæ Virginis cujus vita inclyta cunctas illustrat ecclesias.
+      antiphon: Vestiméntum tuum * cándidum quasi nix, et fácies tua sicut sol.
     - psalms:
         - 62
-      antiphon: 'Regali ex progenie * Maria exorta refulget: cujus precibus nos adjuvari mente et spiritu devotissime poscimus.'
+      antiphon: Tu glória Jerúsalem, * tu lætítia Israël, tu honorificéntia pópuli nostri.
   canticle:
     id: canticum-trium-puerorum
-    antiphon: Corde et animo * Christo canamus gloriam in hac sacra solemnitate præcelsæ Genitricis Dei Mariæ.
+    antiphon: Benedícta es tu, * Virgo María, a Dómino Deo excélso præ ómnibus muliéribus super terram.
   laudate:
-    antiphon: Cum jucunditate * Conceptionem beatæ Mariæ celebremus, ut ipsa pro nobis intercedat ad Dominum Jesum Christum.
+    antiphon: Trahe nos, * Virgo immaculáta, post te currémus in odórem unguentórum tuórum.
 
-# Live-verified against Divinum Officium (Monastic Tridentinum 1617,
-# command=prayVespera, 2026-12-08, own day). Same four psalm numbers as
-# her Common (common-of-the-bvm.yml: 109/112/121/126), her own proper
-# antiphons throughout -- byte-identical to her already-authored Prime/
-# Terce/Sext/None antiphons (Prime=Ps109 slot, Terce=Ps112, Sext=Ps121,
-# None=Ps126), so their already-restored accentuation is reused directly
-# (the live render itself drops diacritics throughout; see prime-antiphon-
-# immaculate-conception.yml's own note on restoring it against the
-# word-for-word-parallel Nativity BVM antiphon).
+# Tridentine 1906 / Divino Afflatu text (Latin/Sancti/12-08.txt + Commune/C11, confirmed in a live Tridentine - 1906 render of 2026-12-08, 2026-12-09).
 vespers-psalmody:
   groups:
     - psalms:
         - 109
-      antiphon: Concéptio gloriósæ * Vírginis Maríæ ex sémine Abrahæ, ortæ de tribu Juda, clara ex stirpe David.
+      antiphon: Tota pulchra * es, María, et mácula originális non est in te.
     - psalms:
         - 112
-      antiphon: Concéptio est hódie * sanctæ Maríæ Vírginis, cujus vita ínclita cunctas illústrat ecclésias.
+      antiphon: Vestiméntum tuum * cándidum quasi nix, et fácies tua sicut sol.
     - psalms:
         - 121
-      antiphon: 'Regáli ex progénie * María exórta refúlget: cujus précibus nos adjuvári mente et spíritu devotíssime póscimus.'
+      antiphon: Tu glória Jerúsalem, * tu lætítia Israël, tu honorificéntia pópuli nostri.
     - psalms:
         - 126
-      antiphon: Cum jucunditáte * Conceptiónem beátæ Maríæ celebrémus, ut ipsa pro nobis intercédat ad Dóminum Jesum Christum.
+      antiphon: Benedícta es tu, * Virgo María, a Dómino Deo excélso præ ómnibus muliéribus super terram.
 
 # Matins Nocturn 2-3 readings for the Immaculate Conception (Dec 8) —
 # SanctiM/12-08.txt inherits the whole day (`@Sancti/12-08`) with no
@@ -548,3 +536,51 @@ octave-readings/~-octave-day-8-document:
   responsory: |
     R. Per unum hóminem peccátum in hunc mundum intrávit, in quo omnes peccavérunt. * Ne tímeas, María, invenísti grátiam apud Deum. V. Erípuit Dóminus ánimam tuam de morte, et contra inimícum factus est protéctor tuus. R. Ne tímeas, María, invenísti grátiam apud Deum.
   status: verified
+
+# Matins antiphons and nocturn versicles: Tridentine 1906 Sancti/12-08
+# ([Ant Matutinum], [Nocturn n Versum]), psalms 8/18/23, 44/45/86,
+# 95/96/97 as that source assigns them. Added 2026-12-09.
+
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 8
+        antiphon: 'Admirábile est * nomen tuum, Dómine, in univérsa terra, quia in Vírgine María dignum tibi habitáculum præparásti.'
+      - psalms:
+          - 18
+        antiphon: 'In sole pósuit * Deus tabernáculum suum.'
+      - psalms:
+          - 23
+        antiphon: 'In Conceptióne sua * accépit María benedictiónem a Dómino, et misericórdiam a Deo salutári suo.'
+    versicle:
+      v: 'Deus omnípotens præcínxit me virtúte.'
+      r: 'Et pósuit immaculátam viam meam.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 44
+        antiphon: 'Diffúsa est * grátia in Conceptióne ejus, et speciósa appáruit inter fílias hóminum.'
+      - psalms:
+          - 45
+        antiphon: 'Adjúvit eam * Deus mane dilúculo; sanctificávit tabernáculum suum Altíssimus.'
+      - psalms:
+          - 86
+        antiphon: 'Gloriósa * dicta sunt de te, cívitas Dei: fundávit te Dóminus in móntibus sanctis.'
+    versicle:
+      v: 'In hoc cognóvi quóniam voluísti me.'
+      r: 'Quóniam non gaudébit inimícus meus super me.'
+  nocturn3:
+    groups:
+      - psalms:
+          - 95
+        antiphon: 'Sanctimónia et magnificéntia * in Conceptióne ejus: annuntiáte in ómnibus pópulis glóriam ejus.'
+      - psalms:
+          - 96
+        antiphon: 'Lætámini, omnes, * in Dómino: et confitémini memóriæ sanctitátis ejus.'
+      - psalms:
+          - 97
+        antiphon: 'Notum fecit * Dóminus opus suum: in conspéctu géntium revelávit glóriam Genetrícis suæ.'
+    versicle:
+      v: 'Exaltábo te, Dómine, quóniam suscepísti me.'
+      r: 'Nec delectásti inimícos meos super me.'

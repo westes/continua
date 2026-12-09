@@ -30,6 +30,19 @@ const FEAST_CLASS_ORDER: FeastClass[] = [
   'duplex-1-classis',
 ];
 
+/** Privileged Sundays that still give way to a Double of the I class (the
+ * Sunday is then commemorated): the four Sundays of Advent and Lent II-IV.
+ * Every other privileged Sunday takes everything and transfers it. */
+const SUNDAYS_YIELDING_TO_FIRST_CLASS: ReadonlySet<string> = new Set([
+  'advent-1',
+  'advent-2',
+  'advent-3',
+  'advent-4',
+  'lent-2',
+  'lent-3',
+  'lent-4',
+]);
+
 export function compareFeastClass(a: FeastClass, b: FeastClass): number {
   return FEAST_CLASS_ORDER.indexOf(a) - FEAST_CLASS_ORDER.indexOf(b);
 }
@@ -246,6 +259,16 @@ export function decideOccurrence(
       };
 
     case 'privileged-sunday':
+      // The one exception, decided with the user 2026-12-09: a Double of the
+      // I class (the Immaculate Conception, St. Joseph, the Annunciation)
+      // keeps its day on the Sundays of Advent and of Lent II-IV, and the
+      // Sunday is commemorated -- Tridentine 1906 and every post-1617 track
+      // for the Immaculate Conception (live-checked on 2024-12-08 in six
+      // tracks; only Monastic 1617, where it is merely Duplex majus,
+      // transfers it). Palm, Passion and Easter Sundays stay absolute.
+      if (sanctoral.rank === 'duplex-1-classis' && SUNDAYS_YIELDING_TO_FIRST_CLASS.has(temporalId)) {
+        return { winner: sanctoralWinner(sanctoral), commemorations: [{ kind: 'temporal', id: temporalId }] };
+      }
       // A privileged Sunday wants nothing at all, no matter how high the
       // candidate ranks — not even the bare commemoration an ordinary
       // Sunday would allow a Simplex, and no exception for duplex-majus+ —

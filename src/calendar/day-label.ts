@@ -682,6 +682,15 @@ function collectCommemorations(
         }
       } else if (day.weekday === 'sunday') {
         items.push({ c, bi: temporalLabel(day) });
+      } else if (day.season === 'advent') {
+        // An Advent feria shares its Sunday's temporal id (there is no
+        // separate id per weekday), so `c.id === temporalId` here does not
+        // mean "just the plain weekday": the feria's own Lauds/Vespers
+        // antiphons, psalms and collect are genuinely said as the
+        // commemoration (user, 2026-12-09: Immaculate Conception Lauds
+        // commemorated the Advent feria while the label omitted it). Lent
+        // and the ferias of Epiphanytide, Septuagesimatide and Trinitytide keep the old suppression (unchanged, not re-examined).
+        items.push({ c, bi: temporalLabel(day) });
       } else if (c.name) {
         // Cross-day Vespers/Compline case (commemorationOfDisplacedPredecessor):
         // `day` here is tomorrow, not the actual displaced Sunday, so

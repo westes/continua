@@ -94,10 +94,12 @@ describe('getDayLabel — ordinal temporal label', () => {
     // there outright, "Tempora: Feria II infra Hebdomadam I Adventus"
     // underneath, matching this. The plain "In the 1st week of Advent"
     // feria commemoration this day also carries internally (day.commemorations
-    // still has it) is no longer shown in the label (2026-09-05: a plain
-    // temporal commemoration is dropped from the label whenever anything
-    // else is already being celebrated — general, not Ember-specific).
-    expect(getDayLabel(resolveDay('2025-12-01')).en).toBe('St. Andrew, Apostle (Double of the II Class, transferred)');
+    // still has it) is shown in the label for Advent ferias only
+    // (2026-12-09: their own Lauds/Vespers are said; Lent, Epiphanytide, Septuagesimatide and Trinitytide
+    // ferias are still dropped when something else is being celebrated).
+    expect(getDayLabel(resolveDay('2025-12-01')).en).toBe(
+      'St. Andrew, Apostle (Double of the II Class, transferred) — Monday in the 1st week of Advent',
+    );
     // Dec 5 (no saint of its own) is a clean example of the season-ordinal
     // label itself. (Dec 4 used to be, with St. Barbara commemorated; it now
     // belongs to St. Peter Chrysologus.)
@@ -206,7 +208,7 @@ describe('getDayLabel — resumed post-Epiphany Sunday (overflow years)', () => 
 });
 
 describe('getDayLabel — commemorated Sunday/feria under a sanctoral winner', () => {
-  it('a saint winning outright on a privileged-feria-advent day still leaves that feria commemorated internally, but the label no longer restates it', () => {
+  it('a saint winning outright on a privileged-feria-advent day lists the commemorated Advent feria in the label', () => {
     // 2027-12-07, a Tuesday of Advent: St. Ambrose (Duplex) clears
     // privileged-feria-advent's own Duplex threshold and wins
     // outright, and Advent's own feria is still commemorated in return
@@ -217,7 +219,12 @@ describe('getDayLabel — commemorated Sunday/feria under a sanctoral winner', (
     // of Advent") is dropped from the label once something else already
     // has the primary slot -- it isn't Ember-specific, and it applies here
     // too even though this is a feria, not an Ember day.
-    expect(getDayLabel(resolveDay('2027-12-07')).en).toBe('St. Ambrose, Bishop, Confessor and Doctor of the Church (Double)');
+    // Revised 2026-12-09: Advent ferias are the exception to that rule --
+    // their own Lauds/Vespers antiphons and collect are really said, so the
+    // label names them (other seasons' ferias are unchanged).
+    expect(getDayLabel(resolveDay('2027-12-07')).en).toBe(
+      'St. Ambrose, Bishop, Confessor and Doctor of the Church (Double) — Tuesday in the 2nd week of Advent',
+    );
   });
 });
 
@@ -559,5 +566,14 @@ describe('getDayTitleName — compact plain-ordinal form', () => {
 
   it('leaves a Sunday untouched', () => {
     expect(getDayTitleName(resolveDay('2024-11-10'))?.en).toBe('The 5th Sunday after Epiphany, resumed');
+  });
+});
+
+describe('getDayLabel — Advent feria commemorated under a winning feast', () => {
+  it('lists the Advent feria when the Immaculate Conception falls on a weekday', () => {
+    // Lauds/Vespers say the Advent feria's collect there, so the label must name it.
+    const label = getDayLabel(resolveDay('2026-12-08'));
+    expect(label.en).toMatch(/Tuesday.*Advent/);
+    expect(label.la).toMatch(/Advéntus/);
   });
 });

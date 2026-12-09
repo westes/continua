@@ -174,18 +174,39 @@ describe('decideOccurrence — ordinary-sunday', () => {
 });
 
 describe('decideOccurrence — privileged-sunday', () => {
-  it('is never displaced, and never gives even a bare commemoration to any rank — everything transfers forward', () => {
+  it('never gives even a bare commemoration to any rank below Duplex I classis — everything transfers forward', () => {
     // Live-verified 2026-09-01 (see data/calendar/temporal-categories.yml
     // and commemorations.ts's own `privileged-sunday` case comment):
-    // even a Duplex I. classis feast (the Immaculate Conception on Advent
-    // II, the Annunciation on Palm/Easter Sunday) transfers with no
-    // commemoration at all — corrects an earlier, never-actually-verified
-    // "duplex-majus+ still gets a nod" guess.
-    for (const rank of ['duplex-majus', 'duplex-2-classis', 'duplex-1-classis', 'duplex', 'semiduplex', 'simplex'] as const) {
+    // a Duplex II. classis feast or lower transfers with no commemoration
+    // at all — corrects an earlier, never-actually-verified "duplex-majus+
+    // still gets a nod" guess. A Duplex I. classis feast is the one
+    // exception, and only on some Sundays: see the next two tests.
+    for (const rank of ['duplex-majus', 'duplex-2-classis', 'duplex', 'semiduplex', 'simplex'] as const) {
       const result = decideOccurrence('privileged-sunday', 'advent-1', saint(rank));
       expect(result.winner).toEqual({ kind: 'temporal', id: 'advent-1' });
       expect(result.commemorations).toEqual([]);
       expect(result.transfer).toEqual({ candidate: saint(rank), direction: 'forward' });
+    }
+  });
+
+  it('a Duplex I. classis feast wins on an Advent or Lent II-IV Sunday, and the Sunday is commemorated', () => {
+    // Decided 2026-12-09 (Immaculate Conception on Advent II; the
+    // Annunciation on Lent IV): Tridentine 1906 and every post-1617 track
+    // for the Immaculate Conception.
+    for (const id of ['advent-1', 'advent-2', 'advent-3', 'advent-4', 'lent-2', 'lent-3', 'lent-4']) {
+      const result = decideOccurrence('privileged-sunday', id, saint('duplex-1-classis'));
+      expect(result.winner).toEqual(expect.objectContaining({ kind: 'sanctoral' }));
+      expect(result.commemorations).toEqual([{ kind: 'temporal', id }]);
+      expect(result.transfer).toBeUndefined();
+    }
+  });
+
+  it('a Duplex I. classis feast still transfers off every other privileged Sunday', () => {
+    for (const id of ['lent-1', 'passion-sunday', 'palm-sunday', 'easter-sunday', 'easter-octave', 'pentecost-sunday']) {
+      const result = decideOccurrence('privileged-sunday', id, saint('duplex-1-classis'));
+      expect(result.winner).toEqual({ kind: 'temporal', id });
+      expect(result.commemorations).toEqual([]);
+      expect(result.transfer).toEqual({ candidate: saint('duplex-1-classis'), direction: 'forward' });
     }
   });
 
