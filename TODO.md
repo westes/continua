@@ -9179,3 +9179,9 @@ St. Francis of Paola.
 - Prime on the eve read it three times. Will chose to keep only the "Hac die / On this day" paragraph, under the
   date, in place of the generated announcement; the lead entry in `11-02.yml` and the saint's
   `martyrologyAnnouncement` flag are gone.
+
+
+### Saints before the feria among commemorations (2026-12-10)
+
+- Same-date commemorations now sort Sunday, saints, other temporal days, octaves (was temporal, saint, octave).
+  Date order is still primary; First Vespers keeps its assembled order. Header and collects both follow it.

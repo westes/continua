@@ -14,11 +14,16 @@ import type { Commemoration, LiturgicalDay } from './types';
 import { addDays } from './date-math';
 import { activeOctavesFor } from './octaves';
 
-const KIND_ORDER: Record<Commemoration['kind'], number> = {
-  temporal: 0,
-  sanctoral: 1,
-  octave: 2,
-};
+/**
+ * Order among commemorations that share a date (user, 2026-12-10): a
+ * Sunday, then saints, then any other temporal day (a feria, an Ember day),
+ * then octaves. Dec 10, 2026: St. Melchiades before the Advent feria.
+ */
+function tieRank(day: LiturgicalDay, c: Commemoration): number {
+  if (c.kind === 'sanctoral') return 1;
+  if (c.kind === 'octave') return 3;
+  return day.weekday === 'sunday' ? 0 : 2;
+}
 
 /**
  * The real calendar date the office behind a commemoration actually
@@ -46,11 +51,8 @@ export function commemorationSortDate(day: LiturgicalDay, c: Commemoration): str
 }
 
 /**
- * Comparator for `Array.prototype.sort`: most-recent-date-first, falling
- * back to the old kind order (temporal -> sanctoral -> octave) as a stable
- * tiebreak when two land on the same date — per user decision, 2026-09-13
- * (ties aren't meaningfully orderable by "recency" alone, so the previous
- * convention is kept rather than inventing a new one). Exported (alongside
+ * Comparator for `Array.prototype.sort`: most-recent-date-first, with
+ * `tieRank` deciding between two that land on the same date. Exported (alongside
  * `sortCommemorations` below) so a caller sorting some other array keyed by
  * `Commemoration` (e.g. day-label.ts's `{ c: Commemoration; bi: Bi }[]`)
  * can reuse the same ordering without going through plain `Commemoration[]`.
@@ -64,7 +66,7 @@ export function compareCommemorations(day: LiturgicalDay, a: Commemoration, b: C
   if (dateA !== dateB) {
     return dateA < dateB ? 1 : -1;
   }
-  return KIND_ORDER[a.kind] - KIND_ORDER[b.kind];
+  return tieRank(day, a) - tieRank(day, b);
 }
 
 /**
