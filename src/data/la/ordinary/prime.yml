@@ -1,7 +1,6 @@
 # Verified against Divinum Officium (Monastic Tridentinum 1617), 2026-08-25 run.
-# On Sundays/feasts the Roman office substitutes the day's own collect here —
-# not modeled yet (milestone 4); this fixed ferial collect is used for now
-# regardless of day.
+# Prime says this one fixed collect on every day; it never substitutes the
+# day's own collect.
 collect-prime:
   text: |
     Orémus.

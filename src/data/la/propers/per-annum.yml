@@ -31,10 +31,10 @@ prime-chapter/responsory-per-annum:
 # capitulum, `prime-capitulum-dominica.yml`, already correctly sourced --
 # not to be confused with this one.
 #
-# The real office still picks this reading by season (Advent/Lent/
-# Eastertide all have their own `[Adv]`/`[Quad]`/`[Pasch]` tags in the same
-# file) -- that's still milestone-4 work (see calendar season resolution).
-# This "per annum" (ordinary-time) text is used unconditionally until then.
+# The office picks this reading by season (Advent/Lent/Eastertide have their
+# own `[Adv]`/`[Quad]`/`[Pasch]` tags in the same file; see
+# getPrimeLectioBrevis in hours/resolve-common.ts). This "per annum" text is
+# the fallback for a day whose season has no reading of its own.
 prime-lectio:
   text: Dóminus autem dírigat corda et córpora nostra in caritáte Dei et patiéntia Christi.
   citation: 2 Thess 3:5

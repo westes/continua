@@ -50,9 +50,8 @@ magnificat:
 # Sundays that don't have a Double-or-higher feast (see calendar's
 # isDoubleOrHigher) — real Divinum Officium's actual inclusion rule is far
 # more version/rank-tangled than that (see hours/prime.ts's 'creed' case for
-# the honest simplification and why), and Octaves aren't modeled at all yet
-# (milestone 4), so this can't be exercised by real data beyond "is it
-# Sunday" today.
+# the honest simplification and why); hours/prime.ts also skips it inside any
+# active octave.
 athanasian-creed:
   text: |
     Quicúmque vult salvus esse, * ante ómnia opus est, ut téneat cathólicam fidem:

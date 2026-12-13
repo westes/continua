@@ -12,7 +12,7 @@
 #     Septuagesima cuts in varies with how early Easter falls that year —
 #     i.e. this file's fixed end and easter-offsets.yml's Septuagesima
 #     start have to arbitrate a boundary at resolution time.
-# Both are milestone 4 occurrence-resolution logic, not data-file entries.
+# Both are resolved in code (calendar/temporal.ts), not listed as data entries.
 dates:
   "12-25": christmas-day
   "01-06": epiphany

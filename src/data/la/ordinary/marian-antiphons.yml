@@ -20,10 +20,9 @@ marian-antiphon-alma-redemptoris-nativity:
 # Verified against Divinum Officium (Latin/English Mariaant.txt,
 # [Quadragesimae]). Real boundary is Purification (Feb 2) through Wednesday
 # of Holy Week — *not* the same start as the Alleluia-suppression boundary
-# (Septuagesima) used elsewhere (see prime-opening-by-season.yml). Filed
-# under the same "lent" season key for now since neither is exercisable
-# until milestone 4 anyway, but don't assume they're the same cutover once
-# real season resolution exists.
+# (Septuagesima) used elsewhere (see prime-opening-by-season.yml). Selection
+# uses the Purification-to-Holy-Week window directly (hours/marian-antiphon.ts),
+# not the "lent" season key.
 marian-antiphon-ave-regina-caelorum:
   text: |
     Ave, Regína cælórum,

@@ -1383,9 +1383,7 @@ export function getBenedictusAntiphon(day: LiturgicalDay): ResolvedText {
  *    other Common-tier lookup in this file.
  * 3. The day's own season (`prime-lectio-${adv,nat,epi,quad,
  *    quad5,pasch,asc,pent}`) — real, live season data
- *    (`calendar/temporal.ts`'s `resolveSeason`), NOT gated on any
- *    "milestone 4" (a stale claim corrected 2026-09-15 across every file
- *    that had it — see the dated TODO.md entry). Septuagesima/
+ *    (`calendar/temporal.ts`'s `resolveSeason`). Septuagesima/
  *    Trinitytide/Corpus-Christi/Sacred-Heart have no entry here on
  *    purpose: `Psalterium/Special/Prima Special.txt` genuinely has no
  *    Lectio-Brevis tag for those seasons, same "absence is the real
