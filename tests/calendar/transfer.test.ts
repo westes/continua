@@ -125,16 +125,11 @@ describe('the Easter-octave backlog (Palm Sunday through Low Sunday)', () => {
     // below duplex-majus. (Hermenegild, Tiburtius and companions, Anselm
     // and Fidelis have since left the calendar, 2026-10 thinning pass.)
     const holyMonday = resolveDay('2033-04-11');
-    // Monday of Holy Week now has its own real winner id (see
-    // calendar/movable-feasts.ts's Passiontide-day override, 2026-09-06)
-    // rather than inheriting Palm Sunday's own coarse id — the override
-    // mechanism pushes a `{kind:'temporal', id:'palm-sunday'}`
-    // commemoration for the coarse id it replaces, same shape every other
-    // movable feast (Ascension, Corpus Christi) already does; harmless,
-    // since day-label.ts's collectCommemorations deliberately drops any
-    // commemoration whose id equals the plain governing weekday.
+    // Monday of Holy Week has its own real winner id (calendar/movable-feasts.ts's
+    // Passiontide-day override); Palm Sunday's coarse week id it replaces is not
+    // commemorated, the season celebrating itself.
     expect(holyMonday.winner).toEqual({ kind: 'temporal', id: 'monday-holy-week' });
-    expect(holyMonday.commemorations).toEqual([{ kind: 'temporal', id: 'palm-sunday' }]);
+    expect(holyMonday.commemorations).toEqual([]);
     expect(holyMonday.transferredAway?.candidate.id).toBe('st-leo-i');
     // Below the backlog floor, so he never actually lands anywhere --
     // `landed` should say so rather than implying an unnamed elsewhere.

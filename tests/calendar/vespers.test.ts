@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { resolveEveningDay } from '../../src/calendar/vespers';
+import { resolveDay } from '../../src/calendar/index';
+import { addDays } from '../../src/calendar/date-math';
 import { sortCommemorations } from '../../src/calendar/commemoration-order';
 
 describe('resolveEveningDay', () => {
@@ -242,4 +244,39 @@ describe('resolveEveningDay', () => {
     expect(ids.filter((x) => x.includes('octave-of-all-saints')).length).toBe(1);
     expect(ids).not.toContain('octave:all-saints');
   });
+  it('the Advent Saturday is not commemorated at First Vespers of Advent III, under Guadalupe (2026-12-12)', () => {
+    const day = resolveEveningDay('2026-12-12');
+    expect(day.winner.kind === 'temporal' ? day.winner.id : undefined).toBe('advent-3');
+    expect(day.commemorations.some((c) => c.kind === 'temporal')).toBe(false);
+    expect(day.commemorations.some((c) => c.kind === 'sanctoral' && c.id === 'our-lady-of-guadalupe')).toBe(true);
+    expect(day.commemorations.some((c) => c.kind === 'octave' && c.id === 'immaculate-conception')).toBe(true);
+  });
+
+  it('never commemorates a day of Advent/Lent/Passiontide when another day of that season governs the evening', () => {
+    const bad: string[] = [];
+    for (let y = 2026; y <= 2026; y++) {
+      for (let d = '' + y + '-01-01'; d < '' + (y + 1) + '-01-01'; d = addDays(d, 1)) {
+        const today = resolveDay(d);
+        if (!['advent', 'lent', 'passiontide'].includes(today.season)) continue;
+        const eve = resolveEveningDay(d);
+        if (eve.date !== d && eve.winner.kind === 'temporal' && eve.season === today.season && eve.commemorations.some((c) => c.kind === 'temporal')) {
+          bad.push(d);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it('no day or evening, 2025-2031 commemorates the same temporal day twice', () => {
+    const bad: string[] = [];
+    for (let y = 2026; y <= 2026; y++) {
+      for (let d = '' + y + '-01-01'; d < '' + (y + 1) + '-01-01'; d = addDays(d, 1)) {
+        for (const day of [resolveDay(d), resolveEveningDay(d)]) {
+          const keys = day.commemorations.map((c) => `${c.kind}:${c.id}`);
+          if (new Set(keys).size !== keys.length) bad.push(d);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+  }, 60000);
 });

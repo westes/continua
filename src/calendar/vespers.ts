@@ -9,10 +9,10 @@
 // best-effort, not sourced from a primary text for this era, expect
 // corrections.
 import type { Commemoration, DayWinner, LiturgicalDay } from './types';
-import { resolveDay } from './index';
+import { resolveDay, withoutRepeats } from './index';
 import { resolveActiveOctave, octaveGoverningPrivilegedDay, type ActiveOctave } from './octaves';
 import { addDays } from './date-math';
-import { easterOffsetOf } from './temporal';
+import { easterOffsetOf, isSeasonWithOneTemporalCycle } from './temporal';
 import { compareFeastClass, isAtLeast, minimumOutrightWinningRank } from './commemorations';
 import { temporalLabel } from './day-label';
 import { getSaintRecord } from './feasts';
@@ -263,6 +263,19 @@ function isVigilOfTomorrow(today: LiturgicalDay, tomorrow: LiturgicalDay): boole
   );
 }
 
+/** The one place the same-season rule lives: a day of Advent or Lent
+ * (Passiontide included) is never commemorated while another day of that same
+ * season is the one celebrated. It is a property of the final commemoration
+ * list, not of whichever producer (the displaced winner, carried-over
+ * commemorations) put an entry there — a saint's displaced Advent feria
+ * slipped past when the rule was only a check on the winner pair. */
+function withoutSameSeasonTemporal(list: Commemoration[], today: LiturgicalDay, governing: LiturgicalDay): Commemoration[] {
+  if (!isSeasonWithOneTemporalCycle(today.season) || governing.winner.kind !== 'temporal' || governing.season !== today.season) {
+    return list;
+  }
+  return list.filter((c) => c.kind !== 'temporal');
+}
+
 /** The ordinary anticipation path: tag tomorrow's identity, then layer in
  * today's commemoration if it's eligible (see
  * commemorationOfDisplacedPredecessor). Not used by the
@@ -290,12 +303,12 @@ function anticipated(today: LiturgicalDay, tomorrow: LiturgicalDay): LiturgicalD
   const temporalToTemporal = today.winner.kind === 'temporal' && tomorrow.winner.kind === 'temporal';
   const commemoration = isVigilOfTomorrow(today, tomorrow) || temporalToTemporal ? undefined : commemorationOfDisplacedPredecessor(today);
   if (!commemoration) {
-    return tagged;
+    return { ...tagged, commemorations: withoutSameSeasonTemporal(tagged.commemorations, today, tagged) };
   }
   const carried = temporalToTemporal ? [] : carriedOverCommemorations(today, tagged, commemoration);
   // Assembled in final order: tomorrow's commemorations, today's winner,
   // today's carried commemorations, then every octave last.
-  const all = [...tagged.commemorations, commemoration, ...carried];
+  const all = withoutRepeats(withoutSameSeasonTemporal([...tagged.commemorations, commemoration, ...carried], today, tagged));
   const ordered = [...all.filter((c) => c.kind !== 'octave'), ...all.filter((c) => c.kind === 'octave')];
   return { ...tagged, commemorations: ordered, commemorationsOrdered: true };
 }
@@ -481,14 +494,14 @@ export function resolveEveningDay(isoDate: string): LiturgicalDay {
     // direction doesn't exclude Simplex the way the reverse one does.
     const commemoration = commemorationOfDisplacedSuccessor(today.winner, tomorrow.winner);
     if (commemoration) {
-      return { ...today, commemorations: [...today.commemorations, commemoration] };
+      return { ...today, commemorations: withoutRepeats([...today.commemorations, commemoration]) };
     }
     const sundayHeldOffBySaint = today.winner.kind === 'sanctoral' && !tomorrowFeastRank;
     if ((octaveDecision || sundayHeldOffBySaint) && tomorrow.weekday === 'sunday' && tomorrow.winner.kind === 'temporal' && !tomorrowOctave) {
       const label = temporalLabel(tomorrow);
       return {
         ...today,
-        commemorations: [...today.commemorations, { kind: 'temporal', id: tomorrow.winner.id, name: label.en, nameLa: label.la }],
+        commemorations: withoutRepeats([...today.commemorations, { kind: 'temporal', id: tomorrow.winner.id, name: label.en, nameLa: label.la }]),
       };
     }
     return today;

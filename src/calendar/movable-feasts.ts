@@ -22,6 +22,8 @@ import type { Commemoration, DayWinner } from './types';
 import { compareFeastClass } from './commemorations';
 import { movableTemporalFeasts } from './temporal-feasts';
 import { dateForAnchor } from './anchors';
+import { resolveTemporalId } from './temporal-id';
+import { resolveSeason, isSeasonWithOneTemporalCycle } from './temporal';
 
 /**
  * Run last in resolveDay's override chain (see calendar/index.ts) so a
@@ -53,6 +55,17 @@ export function applyMovableFeasts(isoDate: string, winner: DayWinner, commemora
       continue;
     }
     const FEAST_WINNER: DayWinner = { kind: 'temporal', id: feast.id };
+    // A per-day record in Advent/Lent/Passiontide is the very office the
+    // week's catch-all id stood in for, so a catch-all commemoration already
+    // on the list (the feria under a saint, from decideOccurrence) would
+    // commemorate that day twice once the record is added below.
+    if (isSeasonWithOneTemporalCycle(resolveSeason(isoDate))) {
+      const base = resolveTemporalId(isoDate);
+      const at = commemorations.findIndex((c) => c.kind === 'temporal' && c.id === base);
+      if (at >= 0 && base !== feast.id) {
+        commemorations.splice(at, 1);
+      }
+    }
     if (feast.unconditional) {
       if (resolvedWinner.kind === 'temporal') {
         commemorations.push({ kind: 'temporal', id: resolvedWinner.id });
@@ -68,7 +81,13 @@ export function applyMovableFeasts(isoDate: string, winner: DayWinner, commemora
       // governing-week catch-all this feast replaces on its own day
       // (Christmas Day over "Friday in Christmastide", the Epiphany over
       // `post-epiphany-1`, Low Sunday over `easter-octave`).
-      if (!feast.suppressDisplacedCommemoration) {
+      // Nor is a feast ever commemorated under itself (Passion Sunday's record
+      // displacing the `passion-sunday` catch-all), nor, in Advent, Lent or
+      // Passiontide, the date's own week-Sunday id under a per-day record
+      // (`lent-2` under `lent-2-monday`): that id only names the week the day
+      // sits in, and the season is celebrating itself, not a second office.
+      const weekCatchAll = isSeasonWithOneTemporalCycle(resolveSeason(isoDate)) && resolvedWinner.id === resolveTemporalId(isoDate);
+      if (!feast.suppressDisplacedCommemoration && resolvedWinner.id !== feast.id && !weekCatchAll) {
         commemorations.push({ kind: 'temporal', id: resolvedWinner.id });
       }
       resolvedWinner = FEAST_WINNER;

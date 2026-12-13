@@ -207,6 +207,16 @@ function applyEasterOctaveBacklog(isoDate: string, winner: DayWinner, commemorat
  * whatever's commemorated alongside it (calendar/commemorations.ts,
  * calendar/collision.ts, calendar/transfer signaling all feed into this).
  */
+/** A day is never commemorated twice: the same kind and id keeps its first
+ * place. Enforced on the finished list so no producer can bypass it. */
+export function withoutRepeats(list: Commemoration[]): Commemoration[] {
+  const seen = new Set<string>();
+  return list.filter((c) => {
+    const key = `${c.kind}:${c.id}`;
+    return seen.has(key) ? false : (seen.add(key), true);
+  });
+}
+
 export function resolveDay(isoDate: string): LiturgicalDay {
   const weekday = weekdayOf(isoDate);
   const season = resolveSeason(isoDate);
@@ -267,7 +277,7 @@ export function resolveDay(isoDate: string): LiturgicalDay {
   const landsSomewhere = !(isoOffset >= -7 && isoOffset <= 7 && result.transfer && !isAtLeast(result.transfer.candidate.rank, EASTER_OCTAVE_BACKLOG_FLOOR));
   const transferredAway = result.transfer ? { candidate: result.transfer.candidate, landed: landsSomewhere } : undefined;
 
-  return { date: isoDate, weekday, season, temporalCategory, winner, commemorations, transferredAway };
+  return { date: isoDate, weekday, season, temporalCategory, winner, commemorations: withoutRepeats(commemorations), transferredAway };
 }
 
 /**

@@ -105,6 +105,13 @@ function seasonFromEasterOffset(offset: number): Season {
   return season;
 }
 
+/** Advent, Lent and Passiontide: seasons whose days are one continuous
+ * office, so a day of the season is never commemorated beside another day of
+ * it (calendar/movable-feasts.ts and calendar/vespers.ts both apply this). */
+export function isSeasonWithOneTemporalCycle(season: Season): boolean {
+  return season === 'advent' || season === 'lent' || season === 'passiontide';
+}
+
 export function resolveSeason(isoDate: string): Season {
   const [, monthStr, dayStr] = isoDate.split('-');
   const month = Number(monthStr);
