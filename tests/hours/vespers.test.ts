@@ -417,21 +417,13 @@ describe('resolveOrdo("vespers", ...)', () => {
     expect(psalmNumbers).toEqual([129, 130, 131, 132]);
   });
 
-  it("uses Common-of-Several-Martyrs' real office bundle on a Simplex saint's own day (Ss. Ursula and Companions)", () => {
-    // Bundle eligibility is rank-agnostic (lookupPart). Live-verified
-    // against Divinum Officium (Monastic Tridentinum 1617) votive=C3 -- see
-    // vespers-hymn-common-of-several-martyrs.yml's header.
+  it("a Simplex saint's own day ends at Vespers: Ss. Ursula and Companions' evening is the feria's", () => {
+    // A Simplex has no Second Vespers (Will's rule, 2026-12-21). Her
+    // Common-of-Several-Martyrs bundle is exercised at Lauds on her own day
+    // (tests/hours/lauds*.test.ts); the evening carries none of her office.
     const ordo = resolveOrdo('vespers', '2026-10-21');
-    const chapter = ordo.parts.find((p) => p.kind === 'chapter');
-    expect(chapter?.kind === 'chapter' ? chapter.text.citation?.en : undefined).toBe('Wis 3:1-3');
     const hymn = ordo.parts.find((p) => p.kind === 'hymn');
-    expect(hymn?.kind === 'hymn' ? hymn.text.text.la : undefined).toContain('Sanctórum méritis ínclyta gáudia');
-    for (const part of ordo.parts) {
-      if (part.kind === 'chapter' || part.kind === 'responsory' || part.kind === 'hymn' || part.kind === 'versicle') {
-        expect(part.text.status.la).toBe('verified');
-        expect(part.text.status.en).toBe('verified');
-      }
-    }
+    expect(hymn?.kind === 'hymn' ? hymn.text.text.la : undefined).not.toContain('Sanctórum méritis ínclyta gáudia');
   });
 
   it("uses St. Joseph's own real proper office bundle on his First Vespers, not common-of-a-confessor's generic one", () => {

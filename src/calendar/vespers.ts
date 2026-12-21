@@ -10,6 +10,7 @@
 // corrections.
 import type { Commemoration, DayWinner, LiturgicalDay } from './types';
 import { resolveDay, withoutRepeats } from './index';
+import { resolveTemporalId } from './temporal-id';
 import { resolveActiveOctave, octaveGoverningPrivilegedDay, type ActiveOctave } from './octaves';
 import { addDays } from './date-math';
 import { easterOffsetOf, isSeasonWithOneTemporalCycle } from './temporal';
@@ -147,7 +148,7 @@ function keepsOwnSecondVespers(today: LiturgicalDay, tomorrow: LiturgicalDay): b
 
 /**
  * Today lost the evening to tomorrow's First Vespers — is today still
- * commemorated there? Not if it's Simplex (or a bare temporal winner,
+ * commemorated there? Not if it's Simplex or a Vigil (or a bare temporal winner,
  * with no standing of its own — same "no standing to defend" idea
  * commemorations.ts's `ordinary-feria` case already uses during the
  * day). Live-verified:
@@ -171,7 +172,7 @@ function keepsOwnSecondVespers(today: LiturgicalDay, tomorrow: LiturgicalDay): b
 function commemorationOfDisplacedPredecessor(today: LiturgicalDay): Commemoration | undefined {
   const loser = today.winner;
   if (loser.kind === 'sanctoral') {
-    if (loser.rank === 'simplex') {
+    if (loser.rank === 'simplex' || loser.rank === 'vigil') {
       return undefined;
     }
     return { kind: 'sanctoral', id: loser.id, name: loser.name, nameLa: loser.nameLa, rank: loser.rank, vespersNote: 'today' };
@@ -231,38 +232,6 @@ function tagVespersFrom(tomorrow: LiturgicalDay): LiturgicalDay {
   return { ...tomorrow, winner: { ...tomorrow.winner, vespersFrom: 'firstVespersOfTomorrow' } };
 }
 
-/** Today's own Vigil isn't commemorated alongside the very feast it's the
- * eve of — e.g. Nov 29's Vigil of St. Andrew shouldn't also show up next
- * to St. Andrew himself once this evening has already adopted his First
- * Vespers, whether St. Andrew governs it outright or is merely
- * commemorated there himself (2025-11-30: he's only commemorated under
- * Advent I, a `privileged-sunday`, per commemorations.ts's own threshold
- * — the Vigil would otherwise show up redundantly alongside him even
- * though neither one is tomorrow's actual winner). Matched via each
- * Vigil's own explicit `vigilOf` field (calendar/feasts.ts's
- * `SaintRecord`) against tomorrow's winner *and* its commemorations, not
- * date adjacency or name-guessing — several vigils' own ids don't map
- * cleanly to their feast's id (`vigil-of-the-assumption` vs `assumption`,
- * `vigil-of-st-james` vs `st-james-the-greater`), so this needs the
- * explicit link. Scoped to this evening-anticipation merge specifically,
- * not `commemorationOfDisplacedPredecessor` itself — the reverse direction
- * (`keepsOwnSecondVespers`, commemorating *tomorrow's* Vigil while today
- * keeps its own Vespers) can't hit this collision: a Vigil dated tomorrow
- * belongs to a feast the day after tomorrow, never today. */
-function isVigilOfTomorrow(today: LiturgicalDay, tomorrow: LiturgicalDay): boolean {
-  if (today.winner.kind !== 'sanctoral' || today.winner.rank !== 'vigil') {
-    return false;
-  }
-  const feastId = getSaintRecord(today.winner.id)?.vigilOf;
-  if (!feastId) {
-    return false;
-  }
-  return (
-    (tomorrow.winner.kind === 'sanctoral' && tomorrow.winner.id === feastId) ||
-    tomorrow.commemorations.some((c) => c.kind === 'sanctoral' && c.id === feastId)
-  );
-}
-
 /** The one place the same-season rule lives: a day of Advent or Lent
  * (Passiontide included) is never commemorated while another day of that same
  * season is the one celebrated. It is a property of the final commemoration
@@ -301,7 +270,7 @@ function anticipated(today: LiturgicalDay, tomorrow: LiturgicalDay): LiturgicalD
   // feast) is not commemorated there (engine: Saturday Dec 5 -> "Dominica II
   // Adventus", no commemoration line).
   const temporalToTemporal = today.winner.kind === 'temporal' && tomorrow.winner.kind === 'temporal';
-  const commemoration = isVigilOfTomorrow(today, tomorrow) || temporalToTemporal ? undefined : commemorationOfDisplacedPredecessor(today);
+  const commemoration = temporalToTemporal ? undefined : commemorationOfDisplacedPredecessor(today);
   if (!commemoration) {
     return { ...tagged, commemorations: withoutSameSeasonTemporal(tagged.commemorations, today, tagged) };
   }
@@ -404,7 +373,46 @@ function carriedOverCommemorations(today: LiturgicalDay, tomorrowTagged: Liturgi
  * the Sunday is commemorated. For any other non-sanctoral tomorrow the older
  * `duplex-2-classis` fallback below still applies.
  */
+/** A Simplex or Vigil ends at Vespers: it has no Second Vespers and is not
+ * commemorated in the evening office of its own day (a bare feria likewise
+ * has no standing there). Applies to today's side only; tomorrow's Simplex
+ * commemoration (live-verified Aug 24 to 25) is untouched. */
+function endsAtVespers(day: LiturgicalDay): boolean {
+  return (
+    day.winner.kind === 'sanctoral' &&
+    (day.winner.rank === 'simplex' || day.winner.rank === 'vigil') &&
+    getSaintRecord(day.winner.id)?.office !== 'dead'
+  );
+}
+
+function withoutLowRankSanctoral(list: Commemoration[]): Commemoration[] {
+  return list.filter((c) => !(c.kind === 'sanctoral' && (c.rank === 'simplex' || c.rank === 'vigil')));
+}
+
+/** Today's evening when a Simplex/Vigil winner has ended and tomorrow claims
+ * nothing: the plain feria's own Vespers, with the saint gone. */
+function ferialEvening(today: LiturgicalDay): LiturgicalDay {
+  return {
+    ...today,
+    winner: { kind: 'temporal', id: resolveTemporalId(today.date) },
+    commemorations: withoutLowRankSanctoral(today.commemorations),
+  };
+}
+
 export function resolveEveningDay(isoDate: string): LiturgicalDay {
+  const day = resolveEveningDayUnfiltered(isoDate);
+  // At Vespers a Simplex or Vigil on today's side is not listed, and that
+  // covers a transferred-away one too (a feria is never a sanctoral
+  // candidate, so it cannot appear here). The note is a footnote of the
+  // daytime record; non-evening hours keep it.
+  const away = day.transferredAway;
+  if (away && (away.candidate.rank === 'simplex' || away.candidate.rank === 'vigil')) {
+    return { ...day, transferredAway: undefined };
+  }
+  return day;
+}
+
+function resolveEveningDayUnfiltered(isoDate: string): LiturgicalDay {
   const today = resolveDay(isoDate);
   const tomorrow = resolveDay(addDays(isoDate, 1));
 
@@ -460,10 +468,13 @@ export function resolveEveningDay(isoDate: string): LiturgicalDay {
     tomorrow.temporalCategory === 'privileged-sunday' &&
     !isMajorFixedFeastOfTheLord(today.date) &&
     getSaintRecord(today.winner.id)?.office !== 'dead';
+  if (endsAtVespers(today) && !hasFirstVespers(tomorrow) && !governingOctave(tomorrow)?.isClosingDay) {
+    return ferialEvening(today);
+  }
   let todayWins: boolean;
   if (octaveDecision !== undefined) {
     todayWins = octaveDecision;
-  } else if (privilegedSundayTakesEvening) {
+  } else if (privilegedSundayTakesEvening || endsAtVespers(today)) {
     todayWins = false;
   } else if (keepsOwnSecondVespers(today, tomorrow)) {
     todayWins = true;
@@ -488,23 +499,24 @@ export function resolveEveningDay(isoDate: string): LiturgicalDay {
   }
 
   if (todayWins) {
+    const kept = { ...today, commemorations: withoutLowRankSanctoral(today.commemorations) };
     // Today wins outright, but tomorrow is still commemorated here as
     // long as it's a real sanctoral winner — see
     // commemorationOfDisplacedSuccessor's own doc comment for why this
     // direction doesn't exclude Simplex the way the reverse one does.
     const commemoration = commemorationOfDisplacedSuccessor(today.winner, tomorrow.winner);
     if (commemoration) {
-      return { ...today, commemorations: withoutRepeats([...today.commemorations, commemoration]) };
+      return { ...kept, commemorations: withoutRepeats([...kept.commemorations, commemoration]) };
     }
     const sundayHeldOffBySaint = today.winner.kind === 'sanctoral' && !tomorrowFeastRank;
     if ((octaveDecision || sundayHeldOffBySaint) && tomorrow.weekday === 'sunday' && tomorrow.winner.kind === 'temporal' && !tomorrowOctave) {
       const label = temporalLabel(tomorrow);
       return {
-        ...today,
-        commemorations: withoutRepeats([...today.commemorations, { kind: 'temporal', id: tomorrow.winner.id, name: label.en, nameLa: label.la }]),
+        ...kept,
+        commemorations: withoutRepeats([...kept.commemorations, { kind: 'temporal', id: tomorrow.winner.id, name: label.en, nameLa: label.la }]),
       };
     }
-    return today;
+    return kept;
   }
   return anticipated(today, tomorrow);
 }

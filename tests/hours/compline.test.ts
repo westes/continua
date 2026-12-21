@@ -112,17 +112,14 @@ describe('resolveOrdo("compline", ...)', () => {
     // (Duplex II. classis), but a privileged Sunday transfers him
     // entirely rather than commemorating him in place (live-verified
     // 2026-09-01, see tests/calendar/day-label.test.ts). This evening
-    // also anticipates Advent I from Nov 29, itself the Vigil of St.
-    // Andrew -- calendar/vespers.ts's own isVigilOfTomorrow check only
-    // suppresses the Vigil's own commemoration when tomorrow's page
-    // *also* shows St. Andrew (which would be redundant); since he no
-    // longer does (he's transferred away, not commemorated), both pieces
-    // of information are genuinely distinct and both show.
+    // anticipates Advent I from Nov 29, itself the Vigil of St. Andrew. A
+    // Vigil on the day-before side is not listed at Vespers or Compline, so
+    // only the Sunday and St. Andrew's transferred-away note show.
     const eve = resolveOrdo('compline', '2025-11-29');
     const last = eve.parts[eve.parts.length - 1];
     expect(last?.kind === 'preces' ? last.label : undefined).toBe('Alma Redemptoris Mater');
     expect(eve.dayLabel?.en).toBe(
-      'The 1st Sunday of Advent (Semidouble) — Vigil of St. Andrew (of today) — St. Andrew, Apostle (transferred away)',
+      'The 1st Sunday of Advent (Semidouble) — St. Andrew, Apostle (transferred away)',
     );
 
     const dayBefore = resolveOrdo('compline', '2025-11-28');
