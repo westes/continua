@@ -580,3 +580,29 @@ describe('getDayLabel — Advent feria commemorated under a winning feast', () =
     expect(label.la).toMatch(/Advéntus/);
   });
 });
+
+describe('getVespersStatusLabel — a feria has no Second Vespers', () => {
+  const status = (date: string) => getVespersStatusLabel(resolveEveningDay(date), date);
+
+  it.each([
+    ['2026-12-22', 'Advent feria'],
+    ['2026-12-23', 'Advent feria'],
+    ['2026-12-16', 'Advent Ember Wednesday'],
+    ['2027-03-23', 'Tuesday of Holy Week'],
+    ['2027-07-20', 'Trinitytide feria'],
+  ])('%s (%s) reads as the feria\'s Vespers', (date) => {
+    expect(resolveEveningDay(date).date).toBe(date);
+    expect(status(date)).toEqual({ en: 'Vespers (of the feria)', la: 'Vésperæ de féria' });
+  });
+
+  it.each([
+    ['2027-06-06', 'Sunday'],
+    ['2026-08-17', 'saint keeping its evening'],
+    ['2027-06-09', 'interior octave day of the Sacred Heart'],
+    ['2027-03-30', 'Easter Tuesday'],
+    ['2027-05-18', 'Pentecost Tuesday'],
+  ])('%s (%s) still reads Second Vespers', (date) => {
+    expect(resolveEveningDay(date).date).toBe(date);
+    expect(status(date).en).toBe('Second Vespers (of today)');
+  });
+});

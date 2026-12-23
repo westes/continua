@@ -48,6 +48,21 @@ function governingOctave(day: LiturgicalDay): ActiveOctave | undefined {
   return day.temporalCategory === 'ordinary-feria' ? resolveActiveOctave(day.date) : octaveGoverningPrivilegedDay(day);
 }
 
+/** Is an evening that stays on its own day a Second Vespers? A feria has
+ * none: its evening is simply Vespers. Sundays, saints, ranked temporal feasts
+ * and octave days do. */
+export function hasSecondVespers(day: LiturgicalDay): boolean {
+  const feast = day.winner.kind === 'temporal' ? getTemporalFeastRecord(day.winner.id) : undefined;
+  return (
+    day.winner.kind !== 'temporal' ||
+    day.weekday === 'sunday' ||
+    !!feast?.rank ||
+    // Easter week's days share Easter's own office rather than ranking.
+    !!feast?.officeFrom ||
+    !!governingOctave(day)
+  );
+}
+
 /** Does this day's evening claim First Vespers at all (for the day *after* it)? */
 function hasFirstVespers(day: LiturgicalDay): boolean {
   if (day.weekday === 'sunday' || isMajorFixedFeastOfTheLord(day.date)) {

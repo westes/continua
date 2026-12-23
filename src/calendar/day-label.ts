@@ -21,6 +21,7 @@
 // than leaving Latin mode showing blanks. The closed, mechanism-level
 // vocabulary here (weekdays, ranks, season/ordinal phrasing) has always
 // had real Latin authored, independent of this.
+import { hasSecondVespers } from './vespers';
 import type { Commemoration, FeastClass, LiturgicalDay, TemporalCategory, Weekday } from './types';
 import { easterSunday } from './easter';
 import { adventStart, firstSundayStrictlyAfter, sundayOnOrBefore } from './temporal';
@@ -766,6 +767,9 @@ const TEMPORAL_CATEGORY_RANK_LABELS: Record<TemporalCategory, Bi> = {
 export function getVespersStatusLabel(day: LiturgicalDay, requestedDate: string): Bi {
   if (day.date !== requestedDate) {
     return bi('First Vespers (of tomorrow)', 'Vésperæ de sequénti');
+  }
+  if (!hasSecondVespers(day)) {
+    return bi('Vespers (of the feria)', 'Vésperæ de féria');
   }
   return bi('Second Vespers (of today)', 'Vésperæ de hodiérno');
 }
