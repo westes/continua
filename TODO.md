@@ -9185,3 +9185,9 @@ St. Francis of Paola.
 
 - Same-date commemorations now sort Sunday, saints, other temporal days, octaves (was temporal, saint, octave).
   Date order is still primary; First Vespers keeps its assembled order. Header and collects both follow it.
+
+### Vigils begin at Matins (2026-12-23)
+
+A vigil no longer takes First Vespers or is commemorated the evening before; a saint sharing its
+day keeps First Vespers, and before a Sunday Dec 24 or Jan 5 the evening is the Sunday's
+(`asSeenTheEveningBefore` in `src/calendar/vespers.ts`).

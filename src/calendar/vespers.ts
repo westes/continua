@@ -414,6 +414,46 @@ function ferialEvening(today: LiturgicalDay): LiturgicalDay {
   };
 }
 
+/** The Sunday underneath a temporal vigil that takes a Sunday's office by
+ * day: Advent IV under the Vigil of Christmas, and under the Vigil of the
+ * Epiphany the Sunday whose texts it already borrows. */
+const SUNDAY_UNDER_VIGIL: Record<string, Pick<LiturgicalDay, 'temporalCategory'> & { id: string }> = {
+  'vigil-of-christmas': { id: 'advent-4', temporalCategory: 'privileged-sunday' },
+  'vigil-of-epiphany': { id: 'christmas-octave-sunday', temporalCategory: 'ordinary-sunday' },
+};
+
+/**
+ * Tomorrow as the evening before sees it. A vigil begins at Matins, so it has
+ * no First Vespers and is not commemorated the evening before (decided
+ * 2026-12-23; all of 1617, Tridentine 1906 and Divino Afflatu agree). Every
+ * evening rule reads tomorrow through this, so none needs its own vigil case.
+ * A saint sharing the day with a vigil takes the day's place for this
+ * purpose; a weekday temporal vigil claims nothing anyway.
+ */
+function asSeenTheEveningBefore(day: LiturgicalDay): LiturgicalDay {
+  const commemorations = day.commemorations.filter((c) => !(c.kind === 'sanctoral' && c.rank === 'vigil'));
+  const { winner } = day;
+  if (winner.kind === 'sanctoral' && winner.rank === 'vigil') {
+    const saint = commemorations.find((c) => c.kind === 'sanctoral');
+    if (saint?.kind === 'sanctoral') {
+      const { id, name, nameLa, rank } = saint;
+      return { ...day, winner: { kind: 'sanctoral', id, name, nameLa, rank }, commemorations: commemorations.filter((c) => c !== saint) };
+    }
+    const id = resolveTemporalId(day.date);
+    return { ...day, winner: { kind: 'temporal', id }, commemorations: commemorations.filter((c) => !(c.kind === 'temporal' && c.id === id)) };
+  }
+  const sunday = winner.kind === 'temporal' && day.weekday === 'sunday' ? SUNDAY_UNDER_VIGIL[winner.id] : undefined;
+  if (sunday) {
+    return {
+      ...day,
+      temporalCategory: sunday.temporalCategory,
+      winner: { kind: 'temporal', id: sunday.id },
+      commemorations: commemorations.filter((c) => !(c.kind === 'temporal' && c.id === sunday.id)),
+    };
+  }
+  return { ...day, commemorations };
+}
+
 export function resolveEveningDay(isoDate: string): LiturgicalDay {
   const day = resolveEveningDayUnfiltered(isoDate);
   // At Vespers a Simplex or Vigil on today's side is not listed, and that
@@ -429,7 +469,7 @@ export function resolveEveningDay(isoDate: string): LiturgicalDay {
 
 function resolveEveningDayUnfiltered(isoDate: string): LiturgicalDay {
   const today = resolveDay(isoDate);
-  const tomorrow = resolveDay(addDays(isoDate, 1));
+  const tomorrow = asSeenTheEveningBefore(resolveDay(addDays(isoDate, 1)));
 
   if (isMajorFixedFeastOfTheLord(tomorrow.date)) {
     return tagVespersFrom(tomorrow);
