@@ -6,9 +6,7 @@ import { devGitInfoPlugin } from './vite-plugins/dev-git-info.ts';
 
 // Served from the root of its own host, continua.reground.org (Caddy
 // reverse_proxy to the continua container). It used to be path-mounted at
-// reground.org/continua with base '/continua/'; the hub's Caddy now redirects
-// that path here and replaces the old service worker with one that
-// unregisters itself.
+// reground.org/continua with base '/continua/'; that path is gone.
 const base = '/';
 
 export default defineConfig({
