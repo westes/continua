@@ -18,14 +18,12 @@ commemoratio/defunctorum-close:
     V. May they rest in peace.
     R. Amen.
   status: verified
-
 commemoratio/defunctorum-intro:
   text: |
     R.br. Commemoration of all brothers, friends of our Order, and our benefactors.
     V. May they rest in peace.
     R. Amen.
   status: verified
-
 commemoration:
   text: |
     Ant. All that the Father giveth me shall come to me; * and him that cometh to me I will in no wise cast out.
@@ -35,54 +33,6 @@ commemoration:
     O God, who art thyself at once the Maker and the Redeemer of all thy faithful ones, grant unto the souls of thy servants and handmaids remission of all their sins; making of our entreaties unto our great Father a mean whereby they may have that forgiveness which they have ever hoped for. Who livest and reignest with God the Father, in the unity of the Holy Ghost, God, world without end.
     R. Amen.
   status: verified
-
-# The Office of the Dead at Matins (Commune C9, with All Souls' own Lessons 4-9).
-matins-invitatory:
-  text: Unto the Eternal King all live. * O come, let us worship Him.
-  status: verified
-matins-psalmody:
-  nocturn1:
-    groups:
-      - psalms:
-          - 5
-        antiphon: Make my way straight before thy face, * O Lord my God.
-      - psalms:
-          - 6
-        antiphon: 'Return, O Lord, deliver my soul: * O save me for thy mercy''s sake.'
-      - psalms:
-          - 7
-        antiphon: Lest he tear my soul like a lion, * while there is none to deliver, or to save.
-    versicle:
-      v: From the gates of hell.
-      r: Deliver their souls, O Lord.
-  nocturn2:
-    groups:
-      - psalms:
-          - 22
-        antiphon: He maketh me to lie down * in green pastures.
-      - psalms:
-          - 24
-        antiphon: Lord, remember not the sins of my youth, * nor my transgressions.
-      - psalms:
-          - 26
-        antiphon: I believe that I shall yet see the goodness of the Lord * in the land of the living.
-    versicle:
-      v: May the Lord set them with princes.
-      r: Even with the princes of his people.
-  nocturn3:
-    groups:
-      - psalms:
-          - 39
-        antiphon: 'Be pleased, O Lord, to deliver me: * O Lord, look upon me to help me.'
-      - psalms:
-          - 40
-        antiphon: Lord, heal my soul; * for I have sinned against thee.
-      - psalms:
-          - 41
-        antiphon: My soul thirsteth for the living God; * when shall I come and appear before God?
-    versicle:
-      v: O deliver not unto beasts the souls of them that praise thee!
-      r: And forget not the souls of thy poor for ever.
 nocturn-readings:
   readings:
     - nocturn: 1
@@ -186,58 +136,9 @@ nocturn-readings:
 collect/~-matins:
   text: O God, who art thyself at once the Maker and the Redeemer of all thy faithful ones, grant unto the souls of thy servants and handmaids remission of all their sins; making of our entreaties unto our great Father a mean whereby they may have that forgiveness which they have ever hoped for. Who livest and reignest with God the Father, in the unity of the Holy Ghost, God, world without end.
   status: verified
-
-# Lauds, Vespers: the Office of the Dead (Commune C9). The psalms, canticle and antiphons
-# are its own, whatever the rank; see resolve-common.ts's getPsalmodyNumbersOverrideId.
-lauds-psalmody:
-  groups:
-    - psalms:
-        - 50
-      antiphon: 'The bones which thou hast broken * may rejoice.'
-    - psalms:
-        - 64
-      antiphon: 'Lord, hear * my prayer; unto thee shall all flesh come.'
-    - psalms:
-        - 62
-        - 66
-      antiphon: 'Thy right hand * upholdeth me.'
-  canticle:
-    id: canticum-ezechiae
-    antiphon: 'From the gates of hell * deliver my soul, O Lord.'
-  laudate:
-    antiphon: 'Let everything that hath breath * praise the Lord.'
-vespers-psalmody:
-  groups:
-    - psalms:
-        - 114
-      antiphon: 'I will walk before the Lord * in the land of the living.'
-    - psalms:
-        - 119
-      antiphon: 'Woe is me, O Lord! * that my sojourn is long.'
-    - psalms:
-        - 120
-      antiphon: 'The Lord shall keep thee from all evil: * the Lord shall keep thy soul.'
-    - psalms:
-        - 129
-      antiphon: 'If Thou, Lord, shouldest mark iniquities: * O Lord, who shall stand?'
-    - psalms:
-        - 137
-      antiphon: 'O Lord, forsake not * the works of thine own hands.'
-benedictus-antiphon:
-  text: 'I am the resurrection and the life: he that believeth in me, though he were dead, yet shall he live; and whosoever liveth and believeth in me shall never die.'
-  status: verified
-magnificat-antiphon:
-  text: 'All that the Father giveth me shall come to me; * and him that cometh to me I will in no wise cast out.'
-  status: verified
-vespers-versicle:
-  text: |
-    V. I heard a voice from heaven, saying unto me:
-    R. Blessed are the dead which die in the Lord.
-  status: verified
 collect:
   text: 'O God the giver of pardon, and the lover of human salvation, we beseech thy clemency: that thou grant unto the souls of all the faithful who are departed out of this world, blessed Mary ever Virgin making intercession with all thy Saints, to come to the fellowship of eternal blessedness. Through Christ our Lord. Amen.'
   status: verified
-
 # Prime: the day's own collect (Sancti/11-02 [Oratio mortuorum2]) and the introduction to the Martyrology.
 collect/~-prime:
   text: 'We suppliants, O Lord, pour forth our prayers for the souls of all thy servants and handmaids, that thou wouldst mercifully pardon whatsoever they have committed through human frailty, and graciously vouchsafe to deliver them from the pains of purgatory. Through Jesus Christ, thy Son our Lord, Who liveth and reigneth with thee, in the unity of the Holy Ghost, God, world without end. Amen.'
@@ -245,7 +146,6 @@ collect/~-prime:
 martyrology-intro:
   text: 'On this day, the Commemoration of all the Faithful Departed, on which day Holy Church, their common Mother, after due diligence to celebrate with fitting praise all her children who now rejoice in heaven, doth strive also to assist by her prayers all them that suffer still in Purgatory, which are of avail before Christ her Lord and Spouse, in order that as speedily as possible they may join the society of the citizens on high.'
   status: verified
-
 collect/~-compline:
   text: 'We beseech you, O Lord, to be merciful to the souls of all your servants and handmaids for whom we humbly entreat your majesty, that by these offices of pious supplication they may be found worthy to enter into everlasting rest. Through Jesus Christ, thy Son our Lord, Who liveth and reignest with thee, in the unity of the Holy Ghost, God, world without end. Amen.'
   status: verified

@@ -2,6 +2,7 @@ import type { HourDefinition, HourPart, ResolvedOrdo, ResolvedPart } from './typ
 import type { LiturgicalDay, Weekday } from '../calendar/types';
 import { resolveDay } from '../calendar';
 import { getDayLabel } from '../calendar/day-label';
+import { votiveDay } from './office';
 import { getSaintRecord } from '../calendar/feasts';
 import { getPsalmsFor } from '../psalter/distribution';
 import { getPsalmVerses } from '../psalter';
@@ -190,9 +191,12 @@ function resolvePart(part: HourPart, date: string, day: LiturgicalDay): Resolved
   }
 }
 
-export function resolveOrdo(date: string): ResolvedOrdo {
-  const day = resolveDay(date);
+export function resolveOrdo(date: string, votive = false): ResolvedOrdo {
+  const day = votive ? votiveDay() : resolveDay(date);
   const definition = resolveDayRubrics(day).ordoVariant === 'dead' ? primeDeadDefinition : primeDefinition;
-  const parts = definition.parts.flatMap((part) => resolvePart(part, date, day));
+  const parts = definition.parts
+    // The Martyrology and Rule belong to the date, not to a votive office.
+    .filter((part) => !(day.votive && part.dated))
+    .flatMap((part) => resolvePart(part, day.date, day));
   return { hourId: 'prime', date, parts, dayLabel: getDayLabel(day) };
 }

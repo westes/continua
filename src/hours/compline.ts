@@ -2,6 +2,7 @@ import type { HourDefinition, HourPart, ResolvedOrdo, ResolvedPart } from './typ
 import type { LiturgicalDay } from '../calendar/types';
 import { resolveEveningDay } from '../calendar/vespers';
 import { getDayLabel } from '../calendar/day-label';
+import { votiveDay } from './office';
 import { getPsalmVerses } from '../psalter';
 import { getHymnDoxologyOverrideId } from './hymn-doxology';
 import { getOpeningVersicleId } from './opening-versicle';
@@ -124,14 +125,14 @@ function resolvePart(part: HourPart, day: LiturgicalDay): ResolvedPart[] {
   }
 }
 
-export function resolveOrdo(date: string): ResolvedOrdo {
+export function resolveOrdo(date: string, votive = false): ResolvedOrdo {
   // Every season/occurring-dependent part below (hymn, doxology, Preces
   // omitOnDouble, opening versicle, Nunc Dimittis rank, Marian antiphon) is
   // an evening-hour concern, so the whole ordo resolves off whichever day's
   // identity actually governs tonight — see calendar/vespers.ts. Nothing
   // here is date-literal the way Prime's Martyrology is, so there's no
   // need to keep a separate "real" day around.
-  const day = resolveEveningDay(date);
+  const day = votive ? votiveDay() : resolveEveningDay(date);
   const definition = resolveDayRubrics(day).ordoVariant === 'dead' ? complineDeadDefinition : complineDefinition;
   const parts = definition.parts.flatMap((part) => resolvePart(part, day));
   return { hourId: 'compline', date, parts, dayLabel: getDayLabel(day) };

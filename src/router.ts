@@ -1,4 +1,6 @@
-import { getState, setDate, setSelectedHour, setLanguages, subscribe, type AppState } from './app-state';
+import { getState, setDate, setSelectedHour, setLanguages, setOffice, setIntention, subscribe, type AppState, type Office } from './app-state';
+import { getSetting } from './settings';
+import { LANGUAGES, OCCASION } from './preferences';
 import { HOUR_IDS, type HourId } from './hours/types';
 
 // Real paths (continua.reground.org/2026-08-09/prime), not hash routing — the
@@ -18,12 +20,15 @@ function parseLanguages(value: string | null): AppState['languages'] | undefined
   return undefined;
 }
 
-function parseLocation(): { date?: string; hour?: HourId; languages?: AppState['languages'] } {
+function parseLocation(): { date?: string; hour?: HourId; languages?: AppState['languages']; office: Office; occasion?: string } {
   const path = window.location.pathname;
-  if (!path.startsWith(BASE)) return {};
+  if (!path.startsWith(BASE)) return { office: 'day' };
   const [date, hour] = path.slice(BASE.length).split('/').filter(Boolean);
-  const languages = parseLanguages(new URLSearchParams(window.location.search).get('lang'));
+  const query = new URLSearchParams(window.location.search);
+  const languages = parseLanguages(query.get('lang'));
   return {
+    office: query.get('office') === 'dead' ? 'dead' : 'day',
+    occasion: query.get('for') ?? undefined,
     date: date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : undefined,
     hour: hour && isHourId(hour) ? hour : undefined,
     languages,
@@ -32,34 +37,57 @@ function parseLocation(): { date?: string; hour?: HourId; languages?: AppState['
 
 /** Exported for reuse by day-nav/bilingual-toggle so they can render real
  * `<a href>` links (right-click / open-in-new-tab / copy-link) instead of
- * reimplementing this path-building logic. */
-export function urlFor(date: string, hour: HourId, languages: AppState['languages']): string {
+ * reimplementing this path-building logic. The occasion travels in the
+ * address; the name never does. */
+export function urlFor(date: string, hour: HourId, languages: AppState['languages'], office: Office = getState().office): string {
   const base = `${BASE}${date}/${hour}`;
-  // Omit the query string for the default single-English case to keep the
+  const query: string[] = [];
+  // Omit the language for the default single-English case to keep the
   // common-case URL clean.
-  if (languages.length === 1 && languages[0] === 'en') return base;
-  return `${base}?lang=${languages.join(',')}`;
+  if (!(languages.length === 1 && languages[0] === 'en' && getSetting(LANGUAGES) === 'en')) query.push(`lang=${languages.join(',')}`);
+  if (office === 'dead') {
+    query.push('office=dead');
+    const { occasion } = getState().intention;
+    if (occasion !== 'all') query.push(`for=${occasion}`);
+  }
+  return query.length ? `${base}?${query.join('&')}` : base;
+}
+
+/** Takes the office, and for the Office of the Dead its occasion, from the
+ * address. */
+function applyOffice(office: Office, occasion: string | undefined): void {
+  if (office === 'dead') {
+    const intention = getState().intention;
+    const parsed = OCCASION.parse(occasion) ?? 'all';
+    if (parsed !== intention.occasion) setIntention({ ...intention, occasion: parsed }, false);
+  }
+  if (office !== getState().office) setOffice(office);
 }
 
 let lastUrl = '';
 
-function pushUrl(): void {
+function currentUrl(): string {
   const { date, selectedHour, languages } = getState();
-  const url = urlFor(date, selectedHour, languages);
+  return urlFor(date, selectedHour, languages);
+}
+
+function pushUrl(): void {
+  const url = currentUrl();
   if (url === lastUrl) return;
   lastUrl = url;
   window.history.pushState(null, '', url);
 }
 
 export function initRouter(): void {
-  const { date, hour, languages } = parseLocation();
+  const { date, hour, languages, office, occasion } = parseLocation();
   if (date) setDate(date);
   if (hour) setSelectedHour(hour);
   if (languages) setLanguages(languages);
+  applyOffice(office, occasion);
 
-  const { date: currentDate, selectedHour, languages: currentLanguages } = getState();
-  lastUrl = urlFor(currentDate, selectedHour, currentLanguages);
-  window.history.replaceState(null, '', lastUrl);
+  lastUrl = currentUrl();
+  // A transfer link's fragment survives for the settings panel to read.
+  window.history.replaceState(null, '', lastUrl + window.location.hash);
 
   subscribe(() => pushUrl());
 
@@ -71,5 +99,6 @@ export function initRouter(): void {
     if (parsed.date) setDate(parsed.date);
     if (parsed.hour) setSelectedHour(parsed.hour);
     if (parsed.languages) setLanguages(parsed.languages);
+    applyOffice(parsed.office, parsed.occasion);
   });
 }

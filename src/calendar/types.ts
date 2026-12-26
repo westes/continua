@@ -279,6 +279,9 @@ export type Commemoration =
   | { kind: 'octave'; id: string; name: string; nameLa?: string };
 
 export interface LiturgicalDay {
+  /** A votive office, said by choice rather than by the calendar
+   * (hours/office.ts). */
+  votive?: boolean;
   /** ISO date, e.g. "2026-08-09" */
   date: string;
   weekday: Weekday;

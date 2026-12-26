@@ -3,6 +3,7 @@ import type { LiturgicalDay, Weekday } from '../calendar/types';
 import { resolveDay } from '../calendar';
 import { isAbsentByDesign, lookupPart } from './resolve-part';
 import { getDayLabel } from '../calendar/day-label';
+import { votiveDay } from './office';
 import { getPsalmVerses } from '../psalter';
 import { getCanticle, type CanticleVerse } from './lauds-canticles';
 import { getLaudsSaintOverride, getLaudsCommonOverride, type LaudsPsalmodyOverride } from './lauds-psalmody-overrides';
@@ -399,8 +400,8 @@ function resolvePart(part: HourPart, day: LiturgicalDay): ResolvedPart[] {
   }
 }
 
-export function resolveOrdo(date: string): ResolvedOrdo {
-  const day = resolveDay(date);
+export function resolveOrdo(date: string, votive = false): ResolvedOrdo {
+  const day = votive ? votiveDay() : resolveDay(date);
   const parts = laudsDefinition.parts.flatMap((part) => resolvePart(part, day));
   return { hourId: 'lauds', date, parts, dayLabel: getDayLabel(day) };
 }

@@ -13,10 +13,14 @@ parts:
     psalmNumber: 31
   - kind: day-collect
   - kind: martyrology
+    dated: true
   - kind: versicle
     textRef: { source: common, id: requiem-martyrology-versicle }
+    dated: true
   - kind: prayer
     textRef: { source: common, id: requiem-collect-deus-veniae }
+    dated: true
   - kind: rule-reading
+    dated: true
   - kind: preces
     textRef: { source: common, id: requiem-conclusio }

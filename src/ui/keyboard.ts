@@ -1,5 +1,6 @@
 import { getState, goToNow, shiftDate, shiftHour } from '../app-state';
 import { formatDateLong, hourLabel } from './format';
+import { OFFICE_OF_THE_DEAD } from '../hours/office';
 
 type Action = () => void;
 
@@ -52,8 +53,9 @@ export function mountKeyboardShortcuts(announcer: HTMLElement): void {
 
     event.preventDefault();
     action();
-    const { date, selectedHour } = getState();
-    announcer.textContent = `${hourLabel(selectedHour)}, ${formatDateLong(date).en ?? date}`;
+    const { date, selectedHour, office } = getState();
+    const where = office === 'dead' ? `, ${OFFICE_OF_THE_DEAD.en}` : '';
+    announcer.textContent = `${hourLabel(selectedHour)}, ${formatDateLong(date).en ?? date}${where}`;
     // Clear afterward so the text doesn't linger as a stray line to arrow
     // onto in browse mode; the live region has already spoken it.
     clearTimeout(clearTimer);

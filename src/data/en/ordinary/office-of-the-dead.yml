@@ -38,3 +38,102 @@ requiem-compline-versicles:
     V. O Lord, hear my prayer.
     R. And let my cry come unto thee.
   status: verified
+
+# The collect for each occasion (hours/office.ts). Latin from the Roman
+# Missal's prayers for the dead; English from The Holy Cross Missal (1920).
+# `N.` takes the name. Draft entries are adapted from the printed form.
+requiem-occasion-burial:
+  text: 'O God, whose nature and property is ever to have mercy and to forgive, receive our humble petitions for the soul of thy servant N., which thou hast commanded to pass out of this world: deliver it not into the hands of the enemy, neither forget it at the last, but command it to be received by thy Holy Angels, and to be carried into the land of the living; and, forasmuch as it hoped and believed in thee, let it be counted worthy to rejoice in the fellowship of thy Saints. Through Christ our Lord. Amen.'
+  status: verified
+
+requiem-occasion-burial-woman:
+  text: 'O God, whose nature and property is ever to have mercy and to forgive, receive our humble petitions for the soul of thy handmaid N., which thou hast commanded to pass out of this world: deliver it not into the hands of the enemy, neither forget it at the last, but command it to be received by thy Holy Angels, and to be carried into the land of the living; and, forasmuch as it hoped and believed in thee, let it be counted worthy to rejoice in the fellowship of thy Saints. Through Christ our Lord. Amen.'
+  status: draft
+
+requiem-occasion-burial-several:
+  text: 'O God, whose nature and property is ever to have mercy and to forgive, receive our humble petitions for the souls of thy servants N., which thou hast commanded to pass out of this world: deliver them not into the hands of the enemy, neither forget them at the last, but command them to be received by thy Holy Angels, and to be carried into the land of the living; and, forasmuch as they hoped and believed in thee, let them be counted worthy to rejoice in the fellowship of thy Saints. Through Christ our Lord. Amen.'
+  status: draft
+
+requiem-occasion-day3:
+  text: 'We beseech thee, O Lord, that thou wouldest vouchsafe to grant to the soul of thy servant N. the third day after whose burial we commemorate, the society of thy saints and elect, and wouldest pour down upon it the everlasting dew of thy mercy. Through Christ our Lord. Amen.'
+  status: verified
+
+requiem-occasion-day3-woman:
+  text: 'We beseech thee, O Lord, that thou wouldest vouchsafe to grant to the soul of thy handmaid N. the third day after whose burial we commemorate, the society of thy saints and elect, and wouldest pour down upon it the everlasting dew of thy mercy. Through Christ our Lord. Amen.'
+  status: draft
+
+requiem-occasion-day3-several:
+  text: 'We beseech thee, O Lord, that thou wouldest vouchsafe to grant to the souls of thy servants N. the third day after whose burial we commemorate, the society of thy saints and elect, and wouldest pour down upon them the everlasting dew of thy mercy. Through Christ our Lord. Amen.'
+  status: draft
+
+requiem-occasion-day7:
+  text: 'We beseech thee, O Lord, that thou wouldest vouchsafe to grant to the soul of thy servant N. the seventh day after whose burial we commemorate, the society of thy saints and elect, and wouldest pour down upon it the everlasting dew of thy mercy. Through Christ our Lord. Amen.'
+  status: verified
+
+requiem-occasion-day7-woman:
+  text: 'We beseech thee, O Lord, that thou wouldest vouchsafe to grant to the soul of thy handmaid N. the seventh day after whose burial we commemorate, the society of thy saints and elect, and wouldest pour down upon it the everlasting dew of thy mercy. Through Christ our Lord. Amen.'
+  status: draft
+
+requiem-occasion-day7-several:
+  text: 'We beseech thee, O Lord, that thou wouldest vouchsafe to grant to the souls of thy servants N. the seventh day after whose burial we commemorate, the society of thy saints and elect, and wouldest pour down upon them the everlasting dew of thy mercy. Through Christ our Lord. Amen.'
+  status: draft
+
+requiem-occasion-day30:
+  text: 'We beseech thee, O Lord, that thou wouldest vouchsafe to grant to the soul of thy servant N. the thirtieth day after whose burial we commemorate, the society of thy saints and elect, and wouldest pour down upon it the everlasting dew of thy mercy. Through Christ our Lord. Amen.'
+  status: verified
+
+requiem-occasion-day30-woman:
+  text: 'We beseech thee, O Lord, that thou wouldest vouchsafe to grant to the soul of thy handmaid N. the thirtieth day after whose burial we commemorate, the society of thy saints and elect, and wouldest pour down upon it the everlasting dew of thy mercy. Through Christ our Lord. Amen.'
+  status: draft
+
+requiem-occasion-day30-several:
+  text: 'We beseech thee, O Lord, that thou wouldest vouchsafe to grant to the souls of thy servants N. the thirtieth day after whose burial we commemorate, the society of thy saints and elect, and wouldest pour down upon them the everlasting dew of thy mercy. Through Christ our Lord. Amen.'
+  status: draft
+
+requiem-occasion-anniversary:
+  text: 'O God, the Lord of forgiveness, grant unto the soul of thy servant N. the anniversary of whose burial we have in remembrance, a place of refreshment, the blessedness of rest, and the brightness of thy divine light. Through Christ our Lord. Amen.'
+  status: verified
+
+requiem-occasion-anniversary-woman:
+  text: 'O God, the Lord of forgiveness, grant unto the soul of thy handmaid N. the anniversary of whose burial we have in remembrance, a place of refreshment, the blessedness of rest, and the brightness of thy divine light. Through Christ our Lord. Amen.'
+  status: draft
+
+requiem-occasion-anniversary-several:
+  text: 'O God, the Lord of forgiveness, grant unto the souls of thy servants N. the anniversary of whose burial we have in remembrance, a place of refreshment, the blessedness of rest, and the brightness of thy divine light. Through Christ our Lord. Amen.'
+  status: draft
+
+requiem-occasion-departed:
+  text: 'O Lord, incline thine ear to our prayers, we humbly beseech thee, and grant that the soul of thy servant N., which thou hast commanded to pass out of this world, may be placed in the region of peace and light, and make him to be a partaker with thy Saints. Through Christ our Lord. Amen.'
+  status: verified
+
+requiem-occasion-departed-woman:
+  text: 'We beseech thee, O Lord, according to thy lovingkindness, have mercy upon the soul of thy handmaid N., and, now that she is set free from contact with mortal flesh, restore her to a portion in thine eternal salvation. Through Christ our Lord. Amen.'
+  status: verified
+
+requiem-occasion-departed-several:
+  text: 'O Lord, incline thine ear to our prayers, we humbly beseech thee, and grant that the souls of thy servants N., which thou hast commanded to pass out of this world, may be placed in the region of peace and light, and make them to be partakers with thy Saints. Through Christ our Lord. Amen.'
+  status: draft
+
+requiem-occasion-bishop:
+  text: 'O God, who amongst priests apostolic hast caused thy servant N. to be reckoned among those of Episcopal dignity in the Apostolic Ministry, grant, we beseech thee, that he may rejoice in the everlasting fellowship in heaven of those whose office he bore while on earth. Through Christ our Lord. Amen.'
+  status: draft
+
+requiem-occasion-priest:
+  text: 'O God, who amongst priests apostolic hast caused thy servant N. to be reckoned among those of Priestly dignity in the Apostolic Ministry, grant, we beseech thee, that he may rejoice in the everlasting fellowship in heaven of those whose office he bore while on earth. Through Christ our Lord. Amen.'
+  status: draft
+
+requiem-occasion-father:
+  text: 'O God, who hast commanded us to honour our father and mother: graciously have mercy upon the soul of my father, and forgive him all his sins; and grant me to behold him in the joy of eternal brightness. Through Christ our Lord. Amen.'
+  status: verified
+
+requiem-occasion-mother:
+  text: 'O God, who hast commanded us to honour our father and mother: graciously have mercy upon the soul of my mother, and forgive her all her sins; and grant me to behold her in the joy of eternal brightness. Through Christ our Lord. Amen.'
+  status: draft
+
+requiem-occasion-parents:
+  text: 'O God, who hast commanded us to honour our father and mother: graciously have mercy upon the souls of my father and mother, and forgive them all their sins; and grant me to behold them in the joy of eternal brightness. Through Christ our Lord. Amen.'
+  status: draft
+
+requiem-occasion-brethren:
+  text: 'O God, the giver of pardon and author of man’s salvation: we beseech thy mercy; that thou wouldst grant the brethren, sisters, kinsfolk, and benefactors of our congregation, who have passed away from this world, blessed Mary ever Virgin and all thy Saints praying for them, to come to the fellowship of eternal blessedness. Through Christ our Lord. Amen.'
+  status: verified

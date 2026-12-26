@@ -1,11 +1,27 @@
 import { HOUR_IDS, type HourId } from './hours/types';
 import type { LanguageCode } from './psalter/types';
+import type { Intention } from './hours/office';
+import { getSetting, setSetting } from './settings';
+import { LANGUAGES, LATIN_NAME, NAME, OCCASION, PERSON } from './preferences';
+
+export type Office = 'day' | 'dead';
+
+function storedLanguages(): AppState['languages'] {
+  return getSetting(LANGUAGES).split(',') as AppState['languages'];
+}
+
+function storedIntention(): Intention {
+  return { occasion: getSetting(OCCASION), person: getSetting(PERSON), name: getSetting(NAME), latinName: getSetting(LATIN_NAME) };
+}
 
 export interface AppState {
   date: string; // ISO YYYY-MM-DD
   selectedHour: HourId;
   /** Exactly one or two entries — see plan: one-language / two-language layout only. */
   languages: [LanguageCode] | [LanguageCode, LanguageCode];
+  /** The day's own office, or the votive Office of the Dead in its place. */
+  office: Office;
+  intention: Intention;
 }
 
 export function todayIso(): string {
@@ -32,7 +48,9 @@ export function defaultHourForTime(date: Date): HourId {
 const state: AppState = {
   date: todayIso(),
   selectedHour: defaultHourForTime(new Date()),
-  languages: ['en'],
+  languages: storedLanguages(),
+  office: 'day',
+  intention: storedIntention(),
 };
 
 // Whether `state.date` is auto-following "today" (the default/root-URL
@@ -80,13 +98,15 @@ export function goToToday(): void {
   followingToday = true;
 }
 
-/** "Now" jumps to today's date *and* the current time-of-day default hour, always. */
+/** "Now" jumps to today's date, the current time-of-day default hour and the
+ * day's own office, always. */
 export function goToNow(): void {
   const today = todayIso();
   const hour = defaultHourForTime(new Date());
-  if (state.date !== today || state.selectedHour !== hour) {
+  if (state.date !== today || state.selectedHour !== hour || state.office !== 'day') {
     state.date = today;
     state.selectedHour = hour;
+    state.office = 'day';
     notify();
   }
   followingToday = true;
@@ -123,6 +143,36 @@ export function shiftHour(delta: 1 | -1): void {
 
 export function setSelectedHour(hourId: HourId): void {
   state.selectedHour = hourId;
+  notify();
+}
+
+export function setOffice(office: Office): void {
+  state.office = office;
+  notify();
+}
+
+/** `persist` is false for an occasion that only came in on an address. */
+export function setIntention(intention: Intention, persist = true): void {
+  state.intention = intention;
+  if (persist) {
+    setSetting(OCCASION, intention.occasion);
+    setSetting(PERSON, intention.person);
+    setSetting(NAME, intention.name);
+    setSetting(LATIN_NAME, intention.latinName);
+  }
+  notify();
+}
+
+/** A language the user picked, kept for next time. */
+export function chooseLanguages(languages: AppState['languages']): void {
+  setSetting(LANGUAGES, languages.join(',') as 'en' | 'la' | 'en,la');
+  setLanguages(languages);
+}
+
+/** Re-reads what is stored, after settings arrive from another device. */
+export function reloadSettings(): void {
+  state.languages = storedLanguages();
+  state.intention = storedIntention();
   notify();
 }
 

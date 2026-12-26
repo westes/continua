@@ -2,8 +2,7 @@ import { getState, setSelectedHour } from '../app-state';
 import { resolveOrdo, type HourId } from '../hours';
 import { hourLabel } from './format';
 import { mountDropdown } from './dropdown';
-
-const BASE = import.meta.env.BASE_URL;
+import { urlFor } from '../router';
 
 // Grouped by weight/character rather than a flat wrapped list: Matins
 // alone (by far the longest hour), Lauds/Prime as a middling morning pair,
@@ -17,7 +16,7 @@ const HOUR_ROWS: readonly { label: string; hours: readonly HourId[] }[] = [
 ];
 
 export function renderHourList(container: HTMLElement): void {
-  const { date, selectedHour } = getState();
+  const { date, selectedHour, languages } = getState();
 
   const renderItem = (hourId: HourId): string => {
     const ordo = resolveOrdo(hourId, date);
@@ -25,7 +24,7 @@ export function renderHourList(container: HTMLElement): void {
     const isReady = !ordo.notImplemented;
     return `
       <a
-        href="${BASE}${date}/${hourId}"
+        href="${urlFor(date, hourId, languages)}"
         class="dropdown-item hour-item${isSelected ? ' is-selected' : ''}${isReady ? '' : ' is-pending'}"
         data-hour="${hourId}"
         aria-current="${isSelected ? 'true' : 'false'}"

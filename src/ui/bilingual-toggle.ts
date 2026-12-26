@@ -1,4 +1,4 @@
-import { getState, setLanguages, type AppState } from '../app-state';
+import { getState, chooseLanguages, type AppState } from '../app-state';
 import { urlFor } from '../router';
 import { mountDropdown } from './dropdown';
 
@@ -37,7 +37,7 @@ export function renderLanguageToggle(container: HTMLElement): void {
       }
       event.preventDefault();
       const langs = link.dataset.langs!.split(',') as AppState['languages'];
-      setLanguages(langs);
+      chooseLanguages(langs);
     });
   });
 }

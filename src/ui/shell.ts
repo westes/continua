@@ -7,6 +7,10 @@ import { renderHourList } from './hour-list';
 import { renderHourView } from './hour-view';
 import { renderLanguageToggle } from './bilingual-toggle';
 import { mountAboutPanel } from './about-panel';
+import { renderOfficeToggle } from './office-toggle';
+import { mountIntentionPanel } from './intention-panel';
+import { mountSettingsPanel } from './settings-panel';
+import { OFFICE_OF_THE_DEAD } from '../hours/office';
 import { mountKeyboardShortcuts } from './keyboard';
 import { documentTitle, hourLabel } from './format';
 
@@ -26,10 +30,15 @@ export function mountShell(root: HTMLElement): void {
           <span class="site-title">Continua</span>
         </div>
         <div data-slot="language-toggle"></div>
+        <div data-slot="settings-panel"></div>
         <div data-slot="about-panel"></div>
       </header>
       <div class="nav-row">
         <nav data-slot="hour-list" class="hour-list-nav" aria-label="Hours"></nav>
+        <div class="office-controls">
+          <div data-slot="office-toggle"></div>
+          <div data-slot="intention"></div>
+        </div>
         <div data-slot="day-nav-controls"></div>
       </div>
       <div data-slot="day-celebration"></div>
@@ -53,6 +62,9 @@ export function mountShell(root: HTMLElement): void {
     throw new Error('shell markup is missing an expected slot');
   }
   mountAboutPanel(aboutPanelEl);
+  mountSettingsPanel(root.querySelector<HTMLElement>('[data-slot="settings-panel"]')!);
+  const officeEl = root.querySelector<HTMLElement>('[data-slot="office-toggle"]')!;
+  const intentionButton = mountIntentionPanel(root.querySelector<HTMLElement>('[data-slot="intention"]')!);
   mountKeyboardShortcuts(announcerEl);
 
   function render(): void {
@@ -62,11 +74,16 @@ export function mountShell(root: HTMLElement): void {
     hourTitleEl!.textContent = hourLabel(getState().selectedHour);
     renderHourView(hourViewEl!);
     renderLanguageToggle(languageToggleEl!);
+    renderOfficeToggle(officeEl);
 
-    const { date, selectedHour, languages } = getState();
+    const { date, selectedHour, languages, office } = getState();
+    intentionButton.hidden = office !== 'dead';
     const isEveningHour = selectedHour === 'vespers' || selectedHour === 'compline';
     const day = isEveningHour ? resolveEveningDay(date) : resolveDay(date);
-    document.title = documentTitle(selectedHour, getDayLabel(day), languages, getDayTitleName(day));
+    document.title =
+      office === 'dead'
+        ? documentTitle(selectedHour, OFFICE_OF_THE_DEAD, languages, OFFICE_OF_THE_DEAD)
+        : documentTitle(selectedHour, getDayLabel(day), languages, getDayTitleName(day));
   }
 
   // Drop an earlier mount's subscription so a re-mount (tests) doesn't stack renders.

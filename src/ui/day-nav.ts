@@ -3,6 +3,7 @@ import { resolveDay } from '../calendar';
 import { resolveEveningDay } from '../calendar/vespers';
 import { getDayLabelItems, getVespersStatusLabel } from '../calendar/day-label';
 import { urlFor } from '../router';
+import { OCCASIONS, OFFICE_OF_THE_DEAD } from '../hours/office';
 import { formatDateLong, renderBilingual, renderBilingualList } from './format';
 
 /** Renders the prev/today/now/next day-navigation buttons. Split out from
@@ -13,7 +14,7 @@ export function renderDayNavControls(container: HTMLElement): void {
   const prevUrl = urlFor(addDays(date, -1), selectedHour, languages);
   const nextUrl = urlFor(addDays(date, 1), selectedHour, languages);
   const todayUrl = urlFor(todayIso(), selectedHour, languages);
-  const nowUrl = urlFor(todayIso(), defaultHourForTime(new Date()), languages);
+  const nowUrl = urlFor(todayIso(), defaultHourForTime(new Date()), languages, 'day');
   container.innerHTML = `
     <nav class="day-nav" aria-label="Day navigation">
       <a href="${prevUrl}" class="day-nav-btn" data-action="prev" aria-label="Previous day">&larr;</a>
@@ -53,7 +54,17 @@ export function renderDayNavControls(container: HTMLElement): void {
  * silently mismatched against what the hour itself was actually
  * rendering). */
 export function renderDayCelebration(container: HTMLElement): void {
-  const { date, selectedHour, languages } = getState();
+  const { date, selectedHour, languages, office, intention } = getState();
+  if (office === 'dead') {
+    const occasion = OCCASIONS.find((o) => o.id === intention.occasion)!;
+    container.innerHTML = `
+      <div class="day-nav-header">
+        ${renderBilingual(formatDateLong(date), languages, 'day-nav-date')}
+        ${renderBilingualList([OFFICE_OF_THE_DEAD, occasion.label], languages, 'day-nav-label')}
+      </div>
+    `;
+    return;
+  }
   const isEveningHour = selectedHour === 'vespers' || selectedHour === 'compline';
   const day = isEveningHour ? resolveEveningDay(date) : resolveDay(date);
   const dateLabel = formatDateLong(date);

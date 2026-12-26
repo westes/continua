@@ -1,0 +1,13 @@
+# The Office of the Dead as a votive office, said on any day by choice. Not on
+# the calendar: hours/office.ts puts it on a neutral day of its own. `common`
+# is a placeholder, as on all-souls.yml.
+id: office-of-the-dead
+name: "The Office of the Dead"
+nameLa: "Offícium Defunctórum"
+titleName: "Office of the Dead"
+titleNameLa: "In Offício Defunctórum"
+rank: semiduplex
+common: common-of-a-vigil
+propers: office-of-the-dead
+office: dead
+noParts: [lauds-capitulum, lauds-responsory, lauds-hymn, lauds-versicle, vespers-capitulum, vespers-responsory, vespers-hymn]

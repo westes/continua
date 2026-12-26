@@ -6,11 +6,12 @@
 # beats the second day of All Saints' octave, and an ordinary Sunday sends it
 # on to the next open day.
 #
-# The office itself (Office of the Dead, Matins Lessons from Augustine and
-# 1 Corinthians, the two day-specific collects, the Martyrology introduction) is
-# built in hours/all-souls.ts and engages whenever this feast is the day's
-# winner. `common` is a placeholder, never consulted: no part of that office
-# falls back to a Common.
+# The office itself is the Office of the Dead (`office: dead`, see
+# hours/resolve-common.ts's resolveDayRubrics). Its shared text is that of
+# propers/office-of-the-dead.yml (`officeFrom`); the Lessons from Augustine and
+# 1 Corinthians, the day's collects and the Martyrology introduction are in
+# propers/all-souls.yml. `common` is a placeholder, never consulted: no part of
+# that office falls back to a Common.
 id: all-souls
 name: "The Commemoration of All the Faithful Departed"
 nameLa: "Commemorátio Ómnium Fidélium Defunctórum"
@@ -20,6 +21,7 @@ rank: semiduplex
 common: common-of-a-vigil
 propers: all-souls
 office: dead
+officeFrom: office-of-the-dead
 # The Office of the Dead has no chapter, hymn or responsory at Lauds, and no
 # chapter, hymn or responsory at Vespers (its Vespers versicle is its own).
 noParts: [lauds-capitulum, lauds-responsory, lauds-hymn, lauds-versicle, vespers-capitulum, vespers-responsory, vespers-hymn]

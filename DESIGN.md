@@ -21,6 +21,17 @@ Handled more generously than any one historical rite. When multiple saints fall 
 day, each gets its own commemoration and reading, rather than a single "office winner" taking
 all and the rest being dropped. Every active octave gets its own reading, for the same reason.
 
+## The Office of the Dead on any day
+
+It can be said on any date in place of the day's office, never alongside it on one page.
+It takes nothing from the date: no saints, commemorations, octaves, season, reading plan or
+Martyrology. All Souls is the same office with its own lessons and collects.
+
+## Settings and other devices
+
+No accounts and nothing stored on a server. Settings travel in a link the user sends
+themself, held after `#`; entries merge newest-wins one at a time.
+
 ## Matins
 
 Matins' nocturn and reading structure is the point of deepest deliberate divergence from any

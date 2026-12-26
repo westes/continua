@@ -4,6 +4,7 @@ import { resolveEveningDay } from '../calendar/vespers';
 import { weekdayOf } from '../calendar/weekday';
 import { isAbsentByDesign, lookupPart } from './resolve-part';
 import { getDayLabel } from '../calendar/day-label';
+import { votiveDay } from './office';
 import { getPsalmVerses } from '../psalter';
 import { getOpeningVersicleId } from './opening-versicle';
 import { easterOffsetOf } from '../calendar/temporal';
@@ -314,28 +315,29 @@ function triduumVespersParts(parts: ResolvedPart[]): ResolvedPart[] {
   return kept.filter((p, i) => p.kind !== 'prayer' || i === firstPrayer);
 }
 
-export function resolveOrdo(date: string): ResolvedOrdo {
+export function resolveOrdo(date: string, votive = false): ResolvedOrdo {
   // Every part below is an evening-hour concern, same reasoning as
   // Compline — resolves off whichever day's identity actually governs
   // tonight, including the cross-day commemoration folded into
   // day.commemorations by resolveEveningDay itself (see calendar/
   // vespers.ts) — getDayCollects picks that up for free, no special
   // handling needed here.
-  const day = resolveEveningDay(date);
+  const day = votive ? votiveDay() : resolveEveningDay(date);
+  const on = votive ? day.date : date;
   // Today's own weekday, independent of the possibly-anticipated `day`
   // above — see resolvePsalmody's doc comment for why psalm selection
   // must not follow the evening's borrowed identity.
-  const weekday = weekdayOf(date);
+  const weekday = weekdayOf(on);
   // `day` is tomorrow's identity exactly when tonight anticipates its
   // First Vespers (resolveEveningDay), today's own otherwise -- so a date
   // mismatch is the one reliable test, covering temporal feasts too (the
   // `winner.vespersFrom` tag is only ever set on sanctoral winners).
-  const variant: VespersVariant = day.date === date ? 'second' : 'first';
-  const offset = easterOffsetOf(date);
+  const variant: VespersVariant = day.date === on ? 'second' : 'first';
+  const offset = easterOffsetOf(on);
   if (offset === -1) {
     return { hourId: 'vespers', date, parts: holySaturdayVespersParts(day), dayLabel: getDayLabel(day) };
   }
-  const parts = vespersDefinition.parts.flatMap((part) => resolvePart(part, day, weekday, variant, date));
+  const parts = vespersDefinition.parts.flatMap((part) => resolvePart(part, day, weekday, variant, on));
   if (offset === -2 || offset === -3) {
     return { hourId: 'vespers', date, parts: triduumVespersParts(parts), dayLabel: getDayLabel(day) };
   }

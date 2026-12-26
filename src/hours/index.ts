@@ -12,6 +12,7 @@ import { resolveDay } from '../calendar';
 import { resolveEveningDay } from '../calendar/vespers';
 import { resolveGloriaPatri } from './resolve-common';
 import { normalizeCitation } from '../propers/citations';
+import { applyIntention, votiveDay, type Intention } from './office';
 
 // Vespers and Compline resolve their *content* off resolveEveningDay's
 // possibly-anticipated identity (e.g. Holy Saturday evening is already
@@ -22,7 +23,7 @@ import { normalizeCitation } from '../propers/citations';
 // Gloria Patri as if they were still Holy Saturday's.
 const EVENING_HOURS = new Set<HourId>(['vespers', 'compline']);
 
-type Resolver = (date: string) => ResolvedOrdo;
+type Resolver = (date: string, votive?: boolean) => ResolvedOrdo;
 
 // Uniform on purpose — even though terce/sext/none are structurally
 // identical, callers never branch on which hour they're asking for.
@@ -69,11 +70,14 @@ function withBookNames<T>(value: T): T {
   ) as T;
 }
 
-export function resolveOrdo(hourId: HourId, date: string): ResolvedOrdo {
-  const ordo = registry[hourId](date);
-  const day = EVENING_HOURS.has(hourId) ? resolveEveningDay(date) : resolveDay(date);
+/** `intention` asks for the votive Office of the Dead in place of the day's
+ * office. */
+export function resolveOrdo(hourId: HourId, date: string, intention?: Intention): ResolvedOrdo {
+  const ordo = registry[hourId](date, !!intention);
+  const day = intention ? votiveDay() : EVENING_HOURS.has(hourId) ? resolveEveningDay(date) : resolveDay(date);
   const gloriaPatri = resolveGloriaPatri(day);
-  return { ...ordo, parts: withBookNames(withGloriaPatri(ordo.parts, gloriaPatri)) };
+  const parts = intention ? applyIntention(ordo.parts, intention) : ordo.parts;
+  return { ...ordo, date, parts: withBookNames(withGloriaPatri(parts, gloriaPatri)) };
 }
 
 export { HOUR_IDS };

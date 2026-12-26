@@ -99,6 +99,7 @@ import {
   officeWinnerEffectiveRank,
   withPaschaltideAlleluia,
 } from './resolve-common';
+import { votiveDay } from './office';
 import { getSaintRecord } from '../calendar/feasts';
 import { adventStart, easterOffsetOf, isInTriduum } from '../calendar/temporal';
 import { addDays } from '../calendar/date-math';
@@ -791,6 +792,7 @@ function nocturnReadingIds(
   threeNocturns: boolean,
   hasTemporalNamedOverride: boolean,
 ): string[] {
+  if (day.votive) return [day.winner.id];
   const ids = new Set<string>();
   // Not gated to `kind === 'sanctoral'` -- a named temporal override (e.g.
   // Immaculate Heart of Mary, calendar/movable-feasts.ts's applyMovableFeasts)
@@ -1101,7 +1103,8 @@ function buildReadingPool(
     seenReadingText.add(key);
     return false;
   };
-  for (const r of getBiblePlanReadings(temporalId, day.weekday, date)) {
+  // A votive office reads its own lessons only: no Bible plan.
+  for (const r of day.votive ? [] : getBiblePlanReadings(temporalId, day.weekday, date)) {
     const responsory = r.responsory ? { text: r.responsory, status: { la: 'verified' as const, en: 'verified' as const } } : undefined;
     // The user's own reading plan never pairs a Gospel with a homily (see
     // this file's own header) — a bare pericope, still its own 'gospel'
@@ -1290,8 +1293,11 @@ function distributeIntoNocturns(pool: ResolvedPart[], nocturnCount: number, fixe
   return chunks.map((chunk, i) => chunk.map((part) => ({ ...part, nocturn: i + 1 })));
 }
 
-export function resolveOrdo(date: string): ResolvedOrdo {
-  const day = resolveDay(date);
+export function resolveOrdo(date: string, votive = false): ResolvedOrdo {
+  const day = votive ? votiveDay() : resolveDay(date);
+  // Everything read by date follows the day, which for the votive office is not
+  // the calendar's.
+  const on = votive ? day.date : date;
   const winner = resolveOfficeWinner(day);
   // Octave-aware: an interior octave day is judged on the octave's own
   // per-day rank, not the origin feast's full rank — see
@@ -1309,8 +1315,8 @@ export function resolveOrdo(date: string): ResolvedOrdo {
     effectiveRank !== undefined &&
     !isAtLeast(effectiveRank, 'duplex-majus') &&
     // The octave's closing day is an end day, not an interior one.
-    !resolveActiveOctave(date)?.isClosingDay;
-  const temporalId = resolveTemporalId(date);
+    !resolveActiveOctave(on)?.isClosingDay;
+  const temporalId = resolveTemporalId(on);
   // Every Sunday, unconditionally, a Semiduplex+ sanctoral winner — the
   // user's own chosen threshold (2026-08, lowered from Duplex to
   // Semiduplex 2026-09-02), not gated on whether any content is actually
@@ -1358,7 +1364,7 @@ export function resolveOrdo(date: string): ResolvedOrdo {
     hasTemporalNamedOverride ||
     hasTemporalProperMatins ||
     isOfficeOfTheDead(winner);
-  const pool = buildReadingPool(day, temporalId, date, threeNocturns, hasTemporalNamedOverride);
+  const pool = buildReadingPool(day, temporalId, on, threeNocturns, hasTemporalNamedOverride);
   const rubrics = resolveDayRubrics(day);
   const [nocturn1Readings, nocturn2Readings, nocturn3Readings] = distributeIntoNocturns(pool, threeNocturns ? 3 : 1, isOfficeOfTheDead(winner));
 

@@ -38,3 +38,102 @@ requiem-compline-versicles:
     V. Dómine, exáudi oratiónem meam.
     R. Et clamor meus ad te véniat.
   status: verified
+
+# The collect for each occasion (hours/office.ts). Latin from the Roman
+# Missal's prayers for the dead; English from The Holy Cross Missal (1920).
+# `N.` takes the name. Draft entries are adapted from the printed form.
+requiem-occasion-burial:
+  text: 'Deus, cui próprium est miseréri semper et párcere, te súpplices exorámus pro ánima fámuli tui N., quam hódie de hoc sǽculo migráre jussísti: ut non tradas eam in manus inimíci, neque obliviscáris in finem, sed júbeas eam a sanctis Angelis súscipi, et ad pátriam paradísi perdúci; ut, quia in te sperávit et crédidit, non pœnas inférni sustíneat, sed gáudia ætérna possídeat. Per Christum Dóminum nostrum. Amen.'
+  status: verified
+
+requiem-occasion-burial-woman:
+  text: 'Deus, cui próprium est miseréri semper et párcere, te súpplices exorámus pro ánima fámulæ tuæ N., quam hódie de hoc sǽculo migráre jussísti: ut non tradas eam in manus inimíci, neque obliviscáris in finem, sed júbeas eam a sanctis Angelis súscipi, et ad pátriam paradísi perdúci; ut, quia in te sperávit et crédidit, non pœnas inférni sustíneat, sed gáudia ætérna possídeat. Per Christum Dóminum nostrum. Amen.'
+  status: verified
+
+requiem-occasion-burial-several:
+  text: 'Deus, cui próprium est miseréri semper et párcere, te súpplices exorámus pro animábus famulórum famularúmque tuárum N., quas hódie de hoc sǽculo migráre jussísti: ut non tradas eas in manus inimíci, neque obliviscáris in finem, sed júbeas eas a sanctis Angelis súscipi, et ad pátriam paradísi perdúci; ut, quia in te speravérunt et credidérunt, non pœnas inférni sustíneant, sed gáudia ætérna possídeant. Per Christum Dóminum nostrum. Amen.'
+  status: draft
+
+requiem-occasion-day3:
+  text: 'Quǽsumus, Dómine, ut ánimæ fámuli tui N., cujus depositiónis diem tértium commemorámus, Sanctórum atque electórum tuórum largíri dignéris consórtium: et rorem misericórdiæ tuæ perénnem infúndas. Per Christum Dóminum nostrum. Amen.'
+  status: verified
+
+requiem-occasion-day3-woman:
+  text: 'Quǽsumus, Dómine, ut ánimæ fámulæ tuæ N., cujus depositiónis diem tértium commemorámus, Sanctórum atque electórum tuórum largíri dignéris consórtium: et rorem misericórdiæ tuæ perénnem infúndas. Per Christum Dóminum nostrum. Amen.'
+  status: verified
+
+requiem-occasion-day3-several:
+  text: 'Quǽsumus, Dómine, ut animábus famulórum famularúmque tuárum N., quorum depositiónis diem tértium commemorámus, Sanctórum atque electórum tuórum largíri dignéris consórtium: et rorem misericórdiæ tuæ perénnem infúndas. Per Christum Dóminum nostrum. Amen.'
+  status: draft
+
+requiem-occasion-day7:
+  text: 'Quǽsumus, Dómine, ut ánimæ fámuli tui N., cujus depositiónis diem séptimum commemorámus, Sanctórum atque electórum tuórum largíri dignéris consórtium: et rorem misericórdiæ tuæ perénnem infúndas. Per Christum Dóminum nostrum. Amen.'
+  status: verified
+
+requiem-occasion-day7-woman:
+  text: 'Quǽsumus, Dómine, ut ánimæ fámulæ tuæ N., cujus depositiónis diem séptimum commemorámus, Sanctórum atque electórum tuórum largíri dignéris consórtium: et rorem misericórdiæ tuæ perénnem infúndas. Per Christum Dóminum nostrum. Amen.'
+  status: verified
+
+requiem-occasion-day7-several:
+  text: 'Quǽsumus, Dómine, ut animábus famulórum famularúmque tuárum N., quorum depositiónis diem séptimum commemorámus, Sanctórum atque electórum tuórum largíri dignéris consórtium: et rorem misericórdiæ tuæ perénnem infúndas. Per Christum Dóminum nostrum. Amen.'
+  status: draft
+
+requiem-occasion-day30:
+  text: 'Quǽsumus, Dómine, ut ánimæ fámuli tui N., cujus depositiónis diem trigésimum commemorámus, Sanctórum atque electórum tuórum largíri dignéris consórtium: et rorem misericórdiæ tuæ perénnem infúndas. Per Christum Dóminum nostrum. Amen.'
+  status: verified
+
+requiem-occasion-day30-woman:
+  text: 'Quǽsumus, Dómine, ut ánimæ fámulæ tuæ N., cujus depositiónis diem trigésimum commemorámus, Sanctórum atque electórum tuórum largíri dignéris consórtium: et rorem misericórdiæ tuæ perénnem infúndas. Per Christum Dóminum nostrum. Amen.'
+  status: verified
+
+requiem-occasion-day30-several:
+  text: 'Quǽsumus, Dómine, ut animábus famulórum famularúmque tuárum N., quorum depositiónis diem trigésimum commemorámus, Sanctórum atque electórum tuórum largíri dignéris consórtium: et rorem misericórdiæ tuæ perénnem infúndas. Per Christum Dóminum nostrum. Amen.'
+  status: draft
+
+requiem-occasion-anniversary:
+  text: 'Deus indulgentiárum Dómine: da ánimæ fámuli tui N., cujus anniversárium depositiónis diem commemorámus, refrigérii sedem, quiétis beatitúdinem et lúminis claritátem. Per Christum Dóminum nostrum. Amen.'
+  status: verified
+
+requiem-occasion-anniversary-woman:
+  text: 'Deus indulgentiárum Dómine: da ánimæ fámulæ tuæ N., cujus anniversárium depositiónis diem commemorámus, refrigérii sedem, quiétis beatitúdinem et lúminis claritátem. Per Christum Dóminum nostrum. Amen.'
+  status: verified
+
+requiem-occasion-anniversary-several:
+  text: 'Deus indulgentiárum Dómine: da animábus famulórum famularúmque tuárum N., quorum anniversárium depositiónis diem commemorámus, refrigérii sedem, quiétis beatitúdinem et lúminis claritátem. Per Christum Dóminum nostrum. Amen.'
+  status: verified
+
+requiem-occasion-departed:
+  text: 'Inclína, Dómine, aurem tuam ad preces nostras, quibus misericórdiam tuam súpplices deprecámur: ut ánimam fámuli tui N., quam de hoc sǽculo migráre jussísti, in pacis ac lucis regióne constítuas, et Sanctórum tuórum júbeas esse consórtem. Per Christum Dóminum nostrum. Amen.'
+  status: verified
+
+requiem-occasion-departed-woman:
+  text: 'Quǽsumus, Dómine, pro tua pietáte miserére ánimæ fámulæ tuæ N.: et a contágiis mortalitátis exútam, in ætérnæ salvatiónis partem restítue. Per Christum Dóminum nostrum. Amen.'
+  status: verified
+
+requiem-occasion-departed-several:
+  text: 'Inclína, Dómine, aurem tuam ad preces nostras, quibus misericórdiam tuam súpplices deprecámur: ut ánimas famulórum tuórum N., quas de hoc sǽculo migráre jussísti, in pacis ac lucis regióne constítuas, et Sanctórum tuórum júbeas esse consórtes. Per Christum Dóminum nostrum. Amen.'
+  status: verified
+
+requiem-occasion-bishop:
+  text: 'Deus, qui inter apostólicos Sacerdótes fámulum tuum N. pontificáli fecísti dignitáte vigére: præsta, quǽsumus; ut eórum quoque perpétuo aggregétur consórtio. Per Christum Dóminum nostrum. Amen.'
+  status: verified
+
+requiem-occasion-priest:
+  text: 'Deus, qui inter apostólicos Sacerdótes fámulum tuum N. sacerdotáli fecísti dignitáte vigére: præsta, quǽsumus; ut eórum quoque perpétuo aggregétur consórtio. Per Christum Dóminum nostrum. Amen.'
+  status: verified
+
+requiem-occasion-father:
+  text: 'Deus, qui nos patrem et matrem honoráre præcepísti: miserére cleménter ánimæ patris mei, ejúsque peccáta dimítte; meque eum in ætérnæ claritátis gáudio fac vidére. Per Christum Dóminum nostrum. Amen.'
+  status: verified
+
+requiem-occasion-mother:
+  text: 'Deus, qui nos patrem et matrem honoráre præcepísti: miserére cleménter ánimæ matris meæ, ejúsque peccáta dimítte; meque eam in ætérnæ claritátis gáudio fac vidére. Per Christum Dóminum nostrum. Amen.'
+  status: verified
+
+requiem-occasion-parents:
+  text: 'Deus, qui nos patrem et matrem honoráre præcepísti: miserére cleménter animábus patris et matris meæ, eorúmque peccáta dimítte; meque eos in ætérnæ claritátis gáudio fac vidére. Per Christum Dóminum nostrum. Amen.'
+  status: verified
+
+requiem-occasion-brethren:
+  text: 'Deus, véniæ largítor et humánæ salútis amátor: quǽsumus cleméntiam tuam; ut nostræ congregatiónis fratres, propínquos et benefactóres, qui ex hoc sǽculo transiérunt, beáta María semper Vírgine intercedénte cum ómnibus Sanctis tuis, ad perpétuæ beatitúdinis consórtium perveníre concédas. Per Christum Dóminum nostrum. Amen.'
+  status: verified

@@ -21,7 +21,8 @@ describe('dropdowns', () => {
 
   it('starts collapsed and shows the current choice on the trigger', () => {
     const triggers = document.querySelectorAll<HTMLButtonElement>('.dropdown-trigger');
-    expect(triggers).toHaveLength(2);
+    expect(triggers).toHaveLength(3);
+    expect(document.querySelector('.office-toggle .dropdown-current')?.textContent).toBe('Office of the day');
     triggers.forEach((t) => expect(t.getAttribute('aria-expanded')).toBe('false'));
     expect(document.querySelector('.language-toggle .dropdown-current')?.textContent).toBe('English');
     expect(document.querySelector('.hour-dropdown .dropdown-current')?.textContent).toBe('Prime');

@@ -1,0 +1,196 @@
+# The Office of the Dead (Commune C9), said on any day. All Souls' Day shares
+# these through officeFrom and keeps its own lessons and collects in all-souls.yml.
+# The Office of the Dead at Matins (Commune C9, with All Souls' own Lessons 4-9).
+matins-invitatory:
+  text: Regem, cui ómnia vivunt, * Veníte adorémus.
+  status: verified
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 5
+        antiphon: Dírige, * Dómine, Deus meus, in conspéctu tuo viam meam.
+      - psalms:
+          - 6
+        antiphon: 'Convértere, * Dómine, et éripe ánimam meam: quóniam non est in morte, qui memor sit tui.'
+      - psalms:
+          - 7
+        antiphon: Nequándo rápiat * ut leo ánimam meam, dum non est qui rédimat, neque qui salvum fáciat.
+    versicle:
+      v: A porta ínferi.
+      r: Erue, Dómine, ánimas eórum.
+  nocturn2:
+    groups:
+      - psalms:
+          - 22
+        antiphon: In loco páscuæ * ibi me collocávit.
+      - psalms:
+          - 24
+        antiphon: Delícta * juventútis meæ, et ignorántias meas ne memíneris, Dómine.
+      - psalms:
+          - 26
+        antiphon: Credo vidére * bona Dómini in terra vivéntium.
+    versicle:
+      v: Cóllocet eos Dóminus cum princípibus.
+      r: Cum princípibus pópuli sui.
+  nocturn3:
+    groups:
+      - psalms:
+          - 39
+        antiphon: 'Compláceat tibi, Dómine, ut erípias me: * Dómine, ad adjuvándum me réspice.'
+      - psalms:
+          - 40
+        antiphon: Sana, Dómine, * ánimam meam, quia peccávi tibi.
+      - psalms:
+          - 41
+        antiphon: 'Sitívit * ánima mea ad Deum vivum: quando véniam, et apparébo ante fáciem Dómini?'
+    versicle:
+      v: Ne tradas béstiis ánimas confiténtes tibi.
+      r: Et ánimas páuperum tuórum ne obliviscáris in finem.
+# Lauds, Vespers: the Office of the Dead (Commune C9). The psalms, canticle and antiphons
+# are its own, whatever the rank; see resolve-common.ts's getPsalmodyNumbersOverrideId.
+lauds-psalmody:
+  groups:
+    - psalms:
+        - 50
+      antiphon: 'Exsultábunt Dómino * ossa humiliáta.'
+    - psalms:
+        - 64
+      antiphon: 'Exáudi, Dómine, * oratiónem meam: ad te omnis caro véniet.'
+    - psalms:
+        - 62
+        - 66
+      antiphon: 'Me suscépit * déxtera tua, Dómine.'
+  canticle:
+    id: canticum-ezechiae
+    antiphon: 'A porta ínferi * érue, Dómine, ánimam meam.'
+  laudate:
+    antiphon: 'Omnis spíritus * laudet Dóminum.'
+vespers-psalmody:
+  groups:
+    - psalms:
+        - 114
+      antiphon: 'Placébo Dómino * in regióne vivórum.'
+    - psalms:
+        - 119
+      antiphon: 'Heu mihi, Dómine, * quia incolátus meus prolongátus est.'
+    - psalms:
+        - 120
+      antiphon: 'Dóminus custódit te ab omni malo: * custódiat ánimam tuam Dóminus.'
+    - psalms:
+        - 129
+      antiphon: 'Si iniquitátes * observáveris, Dómine: Dómine, quis sustinébit?'
+    - psalms:
+        - 137
+      antiphon: 'Ópera * mánuum tuárum, Dómine, ne despícias.'
+benedictus-antiphon:
+  text: 'Ego sum resurréctio et vita: qui credit in me, étiam si mórtuus fúerit, vivet; et omnis qui vivit et credit in me, non moriétur in ætérnum.'
+  status: verified
+magnificat-antiphon:
+  text: 'Omne * quod dat mihi Pater, ad me véniet; et eum qui venit ad me, non ejíciam foras.'
+  status: verified
+vespers-versicle:
+  text: |
+    V. Audívi vocem de cælo dicéntem mihi.
+    R. Beáti mórtui qui in Dómino moriúntur.
+  status: verified
+nocturn-readings:
+  readings:
+    - nocturn: 1
+      isGospel: false
+      citation: Job 7:16-21
+      text: 'Parce mihi, Dómine; nihil enim sunt dies mei. Quid est homo, quia magníficas eum? aut quid appónis erga eum cor tuum? Vísitas eum dilúculo, et súbito probas illum. Usquequo non parcis mihi, nec dimíttis me, ut glútiam salívam meam? Peccávi, quid fáciam tibi, o custos hóminum? quare posuísti me contrárium tibi, et factus sum mihimetípsi gravis? Cur non tollis peccátum meum, et quare non aufers iniquitátem meam? Ecce nunc in púlvere dórmiam: et, si mane me quæsíeris, non subsístam.'
+      responsory: |-
+        R. Credo quod Redémptor meus vivit, et in novíssimo die de terra surrectúrus sum,
+        * Et in carne mea vidébo Deum Salvatórem meum.
+        V. Quem visúrus sum ego ipse, et non álius; et óculi mei conspectúri sunt.
+        R. Et in carne mea vidébo Deum Salvatórem meum.
+      status: verified
+    - nocturn: 1
+      isGospel: false
+      citation: Job 10:1-7
+      text: 'Tædet ánimam meam vitæ meæ; dimíttam advérsum me elóquium meum: loquar in amaritúdine ánimæ meæ. Dicam Deo: Noli me condemnáre; índica mihi cur me ita júdices. Numquid bonum tibi vidétur, si calumniéris me, et ópprimas me opus mánuum tuárum, et consílium impiórum ádjuves? Numquid óculi cárnei tibi sunt? aut sicut videt homo, et tu vidébis? Numquid sicut dies hóminis dies tui, et anni tui sicut humána sunt témpora, ut quæras iniquitátem meam, et peccátum meum scrutéris, et scias quia nihil ímpium fécerim, cum sit nemo qui de manu tua possit erúere?'
+      responsory: |-
+        R. Qui Lázarum resuscitásti a monuménto fœ́tidum,
+        * Tu eis, Dómine, dona réquiem, et locum indulgéntiæ.
+        V. Qui ventúrus es judicáre vivos et mórtuos, et sǽculum per ignem.
+        R. Tu eis, Dómine, dona réquiem, et locum indulgéntiæ.
+      status: verified
+    - nocturn: 1
+      isGospel: false
+      citation: Job 10:8-12
+      text: 'Manus tuæ fecérunt me, et plasmavérunt me totum in circúitu: et sic repénte præcípitas me? Meménto, quæso, quod sicut lutum féceris me, et in púlverem redúces me. Nonne sicut lac mulsísti me, et sicut cáseum me coagulásti? Pelle et cárnibus vestísti me; óssibus et nervis compegísti me. Vitam et misericórdiam tribuísti mihi, et visitátio tua custodívit spíritum meum.'
+      responsory: |-
+        R. Dómine, quando véneris judicáre terram, ubi me abscóndam a vultu iræ tuæ?
+        * Quia peccávi nimis in vita mea.
+        V. Commíssa mea pavésco, et ante te erubésco: dum véneris judicáre, noli me condemnáre.
+        R. Quia peccávi nimis in vita mea.
+      status: verified
+    - nocturn: 2
+      isGospel: false
+      citation: Job 13:22-28
+      text: 'Respónde mihi. Quantas hábeo iniquitátes et peccáta? scélera mea et delícta osténde mihi. Cur fáciem tuam abscóndis, et arbitráris me inimícum tuum? Contra fólium, quod vento rápitur, osténdis poténtiam tuam, et stípulam siccam perséqueris: scribis enim contra me amaritúdines, et consúmere me vis peccátis adolescéntiæ meæ. Posuísti in nervo pedem meum, et observásti omnes sémitas meas, et vestígia pedum meórum considerásti: qui quasi putrédo consuméndus sum, et quasi vestiméntum quod coméditur a tínea.'
+      responsory: |-
+        R. Meménto mei, Deus, quia ventus est vita mea,
+        * Nec aspíciat me visus hóminis.
+        V. De profúndis clamávi ad te, Dómine: Dómine, exáudi vocem meam.
+        R. Nec aspíciat me visus hóminis.
+      status: verified
+    - nocturn: 2
+      isGospel: false
+      citation: Job 14:1-6
+      text: 'Homo natus de mulíere, brevi vivens témpore, replétur multis misériis. Qui quasi flos egréditur et contéritur, et fugit velut umbra, et nunquam in eódem statu pérmanet. Et dignum ducis super hujuscémodi aperíre óculos tuos, et addúcere eum tecum in judícium? Quis potest fácere mundum de immúndo concéptum sémine? Nonne tu qui solus es? Breves dies hóminis sunt: númerus ménsium ejus apud te est: constituísti términos ejus, qui præteríri non póterunt. Recéde páululum ab eo, ut quiéscat, donec optáta véniat, sicut mercenárii, dies ejus.'
+      responsory: |-
+        R. Hei mihi, Dómine, quia peccávi nimis in vita mea: Quid fáciam, miser? ubi fúgiam, nisi ad te, Deus meus?
+        * Miserére mei, dum véneris in novíssimo die.
+        V. Anima mea turbáta est valde, sed tu, Dómine, succúrre ei.
+        R. Miserére mei, dum véneris in novíssimo die.
+      status: verified
+    - nocturn: 2
+      isGospel: false
+      citation: Job 14:13-16
+      text: 'Quis mihi hoc tríbuat, ut in inférno prótegas me, et abscóndas me donec pertránseat furor tuus, et constítuas mihi tempus in quo recordéris mei? Putásne mórtuus homo rursum vivat? cunctis diébus quibus nunc mílito, expécto donec véniat immutátio mea. Vocábis me, et ego respondébo tibi: óperi mánuum tuárum porríges déxteram. Tu quidem gressus meos dinumerásti: sed parce peccátis meis.'
+      responsory: |-
+        R. Ne recordéris peccáta mea, Dómine,
+        * Dum véneris judicáre sǽculum per ignem.
+        V. Dírige, Dómine, Deus meus, in conspéctu tuo viam meam.
+        R. Dum véneris judicáre sǽculum per ignem.
+        V. Réquiem ætérnam dona eis, Dómine: et lux perpétua lúceat eis.
+        R. Dum véneris judicáre sǽculum per ignem.
+      status: verified
+    - nocturn: 3
+      isGospel: false
+      citation: Job 17:1-3; 17:11-15
+      text: 'Spíritus meus attenuábitur; dies mei breviabúntur: et solum mihi súperest sepúlchrum. Non peccávi, et in amaritudínibus morátur óculus meus. Líbera me, Dómine, et pone me juxta te, et cujúsvis manus pugnet contra me. Dies mei transiérunt; cogitatiónes meæ dissipátæ sunt, torquéntes cor meum. Noctem vertérunt in diem, et rursum post ténebras spero lucem. Si sustinúero, inférnus domus mea est, et in ténebris stravi léctulum meum. Putrédini dixi: Pater meus es; Mater mea, et soror mea, vérmibus. Ubi est ergo nunc præstolátio mea? et patiéntiam meam quis consíderat?'
+      responsory: |-
+        R. Peccántem me cotídie, et non me pœniténtem, timor mortis contúrbat me:
+        * Quia in inférno nulla est redémptio, miserére mei, Deus, et salva me.
+        V. Deus, in nómine tuo salvum me fac, et in virtúte tua líbera me.
+        R. Quia in inférno nulla est redémptio, miserére mei, Deus, et salva me.
+      status: verified
+    - nocturn: 3
+      isGospel: false
+      citation: Job 19:20-27
+      text: 'Pelli meæ, consúmptis cárnibus, adhǽsit os meum, et derelícta sunt tantúmmodo lábia circa dentes meos. Miserémini mei, miserémini mei saltem vos, amíci mei, quia manus Dómini tétigit me. Quare persequímini me sicut Deus, et cárnibus meis saturámini? Quis mihi tríbuat ut scribántur sermónes mei? quis mihi det ut exaréntur in libro stylo férreo et plumbi lámina, vel celte sculpántur in sílice? Scio enim quod redémptor meus vivit, et in novíssimo die de terra surrectúrus sum: et rursum circúmdabor pelle mea, et in carne mea vidébo Deum meum: quem visúrus sum ego ipse, et óculi mei conspectúri sunt, et non álius: repósita est hæc spes mea in sinu meo.'
+      responsory: |-
+        R. Dómine, secúndum actum meum noli me judicáre: nihil dignum in conspéctu tuo egi; ídeo déprecor majestátem tuam,
+        * Ut tu, Deus, déleas iniquitátem meam.
+        V. Amplius lava me, Dómine, ab injustítia mea, et a delícto meo munda me.
+        R. Ut tu, Deus, déleas iniquitátem meam.
+      status: verified
+    - nocturn: 3
+      isGospel: false
+      citation: Job 10:18-22
+      text: 'Quare de vulva eduxísti me? qui útinam consúmptus essem, ne óculus me vidéret. Fuíssem quasi non essem, de útero translátus ad túmulum. Numquid non páucitas diérum meórum finiétur brevi? dimítte ergo me, ut plangam páululum dolórem meum, ántequam vadam, et non revértar, ad terram tenebrósam, et opértam mortis calígine: terram misériæ et tenebrárum, ubi umbra mortis et nullus ordo, sed sempitérnus horror inhábitat.'
+      responsory: |-
+        R. Líbera me, Dómine, de morte ætérna in die illa treménda,
+        * Quando cæli movéndi sunt et terra,
+        V. Tremens factus sum ego et tímeo, dum discússio vénerit atque ventúra ira.
+        R. Quando cæli movéndi sunt et terra,
+        V. Dies illa, dies iræ, calamitátis et misériæ, dies magna et amára valde.
+        Dum véneris judicáre sǽculum per ignem.
+        R. Dum véneris judicáre sǽculum per ignem.
+      status: verified
+collect:
+  text: 'Fidélium, Deus, ómnium Cónditor et Redémptor, animábus famulórum famularúmque tuárum remissiónem cunctórum tríbue peccatórum: ut indulgéntiam, quam semper optavérunt, piis supplicatiónibus consequántur: Qui vivis et regnas cum Deo Patre, in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.'
+  status: verified

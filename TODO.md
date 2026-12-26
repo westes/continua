@@ -22,24 +22,24 @@ content in the same shape, not a design change. The dated log below is that pipe
    - Audio ("read it to me"): a button per hour/text that plays the office aloud, e.g. via
      the Web Speech API (stays offline-first). Open questions: bilingual (La/En) voice
      selection, Latin pronunciation quality. Needs its own design pass first.
-   - Votive offices: let a user substitute a different office (e.g. Little Office of the
-     BVM, Office of the Dead, a weekday votive like St. Joseph/Wednesday or Passion/Friday)
+   - Votive offices: the Office of the Dead is built (see Work Log, 2026-12-26). Still
+     wanted: letting a user substitute another office (e.g. Little Office of the
+     BVM, a weekday votive like St. Joseph/Wednesday or Passion/Friday)
      for the day's actual resolved office, on demand. Deferred deliberately (2026-09-11):
      unlike every other "choice" in continua (bilingual toggle, the planned user-editable
      calendar below), this isn't about correctness of *which* office today's date resolves
      to — it's runtime substitution of a different office entirely, closer to the reference
      engine's browsable-reference-tool use case than continua's fixed-daily-office one. Real
      cost isn't content (most votives reuse existing Commune/C1-C12 files already sourced for
-     saints; only weekday votives like St. Joseph/Passion are new proper text) but mechanism
-     that doesn't exist yet: an office dimension orthogonal to `HourId`/date threaded through
-     `resolveOrdo`, the `/{date}/{hourId}` route, and a new UI selector — plus refolding the
-     one existing one-off precedent (`isAllSouls(date)`, hand-copied into all 8 hour files)
-     into that generic path instead of adding a third copy-pasted special case. Track as its
-     own item, don't fold into user-editable calendar below — picking which saint wins a date
-     and substituting a whole different office are different mechanisms even though both are
-     user-override flavored. Several chaplet-shaped devotions are also wanted here eventually
-     (2026-09-11, user) — detail/specific chaplets TBD, noted as a placeholder alongside the
-     votive offices this mechanism would also need to cover.
+     saints; only weekday votives like St. Joseph/Passion are new proper text). The
+     Office menu (`ui/office-toggle.ts`) and `resolveOrdo`'s optional argument are where
+     another office plugs in. Track as its own item, don't fold into user-editable calendar
+     below. Several chaplet-shaped devotions are also wanted here eventually (2026-09-11,
+     user) — detail TBD.
+   - Settings transfer is manual (a link). Automatic sync (the user's own Drive, or device
+     pairing) waits for the calendar editor; it would carry the same record (`settings.ts`).
+   - Office of the Dead texts marked draft: adapted woman and several-people forms of the
+     occasion collects, to be checked against a printed source.
    - User-editable calendar: let a user pick/override which saints actually contest a
      given date, rather than only vu's own shipped `sanctoral-calendar.yml`. Motivating
      case (2026-09): `ss-eustace-and-companions.yml` is fully authored but deliberately
@@ -9191,3 +9191,11 @@ St. Francis of Paola.
 A vigil no longer takes First Vespers or is commemorated the evening before; a saint sharing its
 day keeps First Vespers, and before a Sunday Dec 24 or Jan 5 the evening is the Sunday's
 (`asSeenTheEveningBefore` in `src/calendar/vespers.ts`).
+
+### Office of the Dead on any day, and settings transfer (2026-12-26)
+
+An Office menu replaces the day's office with the Office of the Dead at all eight hours,
+for any of thirteen occasions, with an optional name. The office carries nothing from the
+date (`hours/office.ts`). All Souls now shares its content through `officeFrom`, output
+unchanged. Settings move between devices by a link that keeps its data after `#`
+(`settings.ts`, `preferences.ts`); no accounts, nothing stored on a server.

@@ -188,8 +188,8 @@ function renderPart(part: ResolvedPart, languages: readonly string[]): string {
 }
 
 export function renderHourView(container: HTMLElement): void {
-  const { date, selectedHour, languages } = getState();
-  const ordo = resolveOrdo(selectedHour, date);
+  const { date, selectedHour, languages, office, intention } = getState();
+  const ordo = resolveOrdo(selectedHour, date, office === 'dead' ? intention : undefined);
 
   if (ordo.notImplemented) {
     container.innerHTML = `

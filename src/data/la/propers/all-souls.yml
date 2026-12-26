@@ -19,7 +19,6 @@ commemoratio/defunctorum-close:
     V. Requiéscant in pace.
     R. Amen.
   status: verified
-
 # Verified against Divinum Officium (Monastic Tridentinum 1617), 2026-08-25 run.
 commemoratio/defunctorum-intro:
   text: |
@@ -27,7 +26,6 @@ commemoratio/defunctorum-intro:
     V. Requiéscant in pace.
     R. Amen.
   status: verified
-
 # Ant+V/R+collect bundle for the commemoration made at Vespers of All Saints (Nov 1). Sourced from Commune/C9 ([Ant 1], [Versum 1], [Oratio_Fid]) in the reference engine.
 commemoration:
   text: |
@@ -38,54 +36,6 @@ commemoration:
     Fidélium, Deus, ómnium Cónditor et Redémptor, animábus famulórum famularúmque tuárum remissiónem cunctórum tríbue peccatórum: ut indulgéntiam, quam semper optavérunt, piis supplicatiónibus consequántur: Qui vivis et regnas cum Deo Patre, in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.
     R. Amen.
   status: verified
-
-# The Office of the Dead at Matins (Commune C9, with All Souls' own Lessons 4-9).
-matins-invitatory:
-  text: Regem, cui ómnia vivunt, * Veníte adorémus.
-  status: verified
-matins-psalmody:
-  nocturn1:
-    groups:
-      - psalms:
-          - 5
-        antiphon: Dírige, * Dómine, Deus meus, in conspéctu tuo viam meam.
-      - psalms:
-          - 6
-        antiphon: 'Convértere, * Dómine, et éripe ánimam meam: quóniam non est in morte, qui memor sit tui.'
-      - psalms:
-          - 7
-        antiphon: Nequándo rápiat * ut leo ánimam meam, dum non est qui rédimat, neque qui salvum fáciat.
-    versicle:
-      v: A porta ínferi.
-      r: Erue, Dómine, ánimas eórum.
-  nocturn2:
-    groups:
-      - psalms:
-          - 22
-        antiphon: In loco páscuæ * ibi me collocávit.
-      - psalms:
-          - 24
-        antiphon: Delícta * juventútis meæ, et ignorántias meas ne memíneris, Dómine.
-      - psalms:
-          - 26
-        antiphon: Credo vidére * bona Dómini in terra vivéntium.
-    versicle:
-      v: Cóllocet eos Dóminus cum princípibus.
-      r: Cum princípibus pópuli sui.
-  nocturn3:
-    groups:
-      - psalms:
-          - 39
-        antiphon: 'Compláceat tibi, Dómine, ut erípias me: * Dómine, ad adjuvándum me réspice.'
-      - psalms:
-          - 40
-        antiphon: Sana, Dómine, * ánimam meam, quia peccávi tibi.
-      - psalms:
-          - 41
-        antiphon: 'Sitívit * ánima mea ad Deum vivum: quando véniam, et apparébo ante fáciem Dómini?'
-    versicle:
-      v: Ne tradas béstiis ánimas confiténtes tibi.
-      r: Et ánimas páuperum tuórum ne obliviscáris in finem.
 nocturn-readings:
   readings:
     - nocturn: 1
@@ -189,58 +139,9 @@ nocturn-readings:
 collect/~-matins:
   text: 'Fidélium, Deus, ómnium Cónditor et Redémptor, animábus famulórum famularúmque tuárum remissiónem cunctórum tríbue peccatórum: ut indulgéntiam, quam semper optavérunt, piis supplicatiónibus consequántur: Qui vivis et regnas cum Deo Patre, in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.'
   status: verified
-
-# Lauds, Vespers: the Office of the Dead (Commune C9). The psalms, canticle and antiphons
-# are its own, whatever the rank; see resolve-common.ts's getPsalmodyNumbersOverrideId.
-lauds-psalmody:
-  groups:
-    - psalms:
-        - 50
-      antiphon: 'Exsultábunt Dómino * ossa humiliáta.'
-    - psalms:
-        - 64
-      antiphon: 'Exáudi, Dómine, * oratiónem meam: ad te omnis caro véniet.'
-    - psalms:
-        - 62
-        - 66
-      antiphon: 'Me suscépit * déxtera tua, Dómine.'
-  canticle:
-    id: canticum-ezechiae
-    antiphon: 'A porta ínferi * érue, Dómine, ánimam meam.'
-  laudate:
-    antiphon: 'Omnis spíritus * laudet Dóminum.'
-vespers-psalmody:
-  groups:
-    - psalms:
-        - 114
-      antiphon: 'Placébo Dómino * in regióne vivórum.'
-    - psalms:
-        - 119
-      antiphon: 'Heu mihi, Dómine, * quia incolátus meus prolongátus est.'
-    - psalms:
-        - 120
-      antiphon: 'Dóminus custódit te ab omni malo: * custódiat ánimam tuam Dóminus.'
-    - psalms:
-        - 129
-      antiphon: 'Si iniquitátes * observáveris, Dómine: Dómine, quis sustinébit?'
-    - psalms:
-        - 137
-      antiphon: 'Ópera * mánuum tuárum, Dómine, ne despícias.'
-benedictus-antiphon:
-  text: 'Ego sum resurréctio et vita: qui credit in me, étiam si mórtuus fúerit, vivet; et omnis qui vivit et credit in me, non moriétur in ætérnum.'
-  status: verified
-magnificat-antiphon:
-  text: 'Omne * quod dat mihi Pater, ad me véniet; et eum qui venit ad me, non ejíciam foras.'
-  status: verified
-vespers-versicle:
-  text: |
-    V. Audívi vocem de cælo dicéntem mihi.
-    R. Beáti mórtui qui in Dómino moriúntur.
-  status: verified
 collect:
   text: 'Deus, véniæ largítor et humánæ salútis amátor: quǽsumus cleméntiam tuam; ut ánimas ómnium fidélium qui ex hoc sǽculo transiérunt, beáta María semper Vírgine intercedénte cum ómnibus Sanctis tuis, ad perpétuæ beatitúdinis consórtium perveníre concédas. Per Christum Dóminum nostrum. Amen.'
   status: verified
-
 # Prime: the day's own collect (Sancti/11-02 [Oratio mortuorum2]) and the introduction to the Martyrology.
 collect/~-prime:
   text: 'Súpplices, Dómine, pro animábus ómnium famulórum famularúmque tuárum preces effúndimus: ut, quidquid conversatióne contraxérunt humána, clemens indúlgeas, et pœnis eórum finem benígnus impónas. Per Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.'
@@ -248,7 +149,6 @@ collect/~-prime:
 martyrology-intro:
   text: 'Hac die Commemorátio ómnium Fidélium Defunctórum; in qua commúnis pia Mater Ecclésia, postquam univérsos fílios suos iam in cælo lætántes cóngruis stúduit celebráre præcóniis, mox et omnes adhuc in Purgatório geméntes válidis apud Dóminum et Sponsum Christum satágit suffrágiis adiuváre, ut quam cítius váleant ad societátem supernórum cívium perveníre.'
   status: verified
-
 collect/~-compline:
   text: 'Propitiáre, quǽsumus, Dómine, animábus ómnium famulórum famularúmque tuárum, pro quibus majestátem tuam supplíciter exorámus: ut, per hæc piæ deprecatiónis offícia, perveníre mereántur ad réquiem sempitérnam. Per Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.'
   status: verified

@@ -2,6 +2,7 @@ import type { HourDefinition, HourPart, ResolvedOrdo, ResolvedPart } from './typ
 import type { LiturgicalDay, Weekday } from '../calendar/types';
 import { resolveDay } from '../calendar';
 import { getDayLabel } from '../calendar/day-label';
+import { votiveDay } from './office';
 import { getPsalmsFor } from '../psalter/distribution';
 import { getPsalmVerses } from '../psalter';
 import { getOpeningVersicleId } from './opening-versicle';
@@ -106,8 +107,8 @@ function resolvePart(part: HourPart, day: LiturgicalDay): ResolvedPart[] {
   }
 }
 
-export function resolveOrdo(date: string): ResolvedOrdo {
-  const day = resolveDay(date);
+export function resolveOrdo(date: string, votive = false): ResolvedOrdo {
+  const day = votive ? votiveDay() : resolveDay(date);
   const definition = resolveDayRubrics(day).ordoVariant === 'dead' ? sextDeadDefinition : sextDefinition;
   const parts = definition.parts.flatMap((part) => resolvePart(part, day));
   return { hourId: 'sext', date, parts, dayLabel: getDayLabel(day) };

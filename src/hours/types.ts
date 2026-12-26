@@ -224,9 +224,11 @@ export type HourPart =
   // Renders as a plain 'prayer' ResolvedPart.
   | { kind: 'day-collect' };
 
+/** `dated` on a part: it belongs to the calendar date, so a votive office
+ * leaves it out. */
 export interface HourDefinition {
   id: HourId;
-  parts: HourPart[];
+  parts: (HourPart & { dated?: boolean })[];
 }
 
 /** A part with its text actually filled in, ready for the UI to render. */
