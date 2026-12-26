@@ -514,7 +514,8 @@ button:focus-visible {
 }
 
 .form-dialog select,
-.form-dialog input[type='text'] {
+.form-dialog input[type='text'],
+.form-dialog input[type='date'] {
   display: block;
   width: 100%;
   font: inherit;

@@ -9199,3 +9199,10 @@ for any of thirteen occasions, with an optional name. The office carries nothing
 date (`hours/office.ts`). All Souls now shares its content through `officeFrom`, output
 unchanged. Settings move between devices by a link that keeps its data after `#`
 (`settings.ts`, `preferences.ts`); no accounts, nothing stored on a server.
+
+### Date of death in the Office of the Dead (2026-12-26)
+
+The occasion "By the date of death" picks the prayer from the day being read: the day of
+death, the third, seventh and thirtieth days (the day of death is the first), each
+anniversary, and otherwise the prayer for the departed by name.
+

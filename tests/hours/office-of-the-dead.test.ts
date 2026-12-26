@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { HOUR_IDS, resolveOrdo } from '../../src/hours';
 import { activeOctavesFor } from '../../src/calendar';
-import { GENERAL_INTENTION, OCCASIONS, occasionFields, votiveDay, type Intention } from '../../src/hours/office';
+import { GENERAL_INTENTION, OCCASIONS, occasionFields, occasionOn, votiveDay, type Intention } from '../../src/hours/office';
 
 const DATES = [
   '2026-04-03', // Good Friday
@@ -45,7 +45,7 @@ describe('the votive Office of the Dead', () => {
   );
 
   it.each(cases)('%s (%s) gives every hour its collect', (occasion, person) => {
-    const intention: Intention = { occasion, person, name: 'Jane', latinName: 'Joánnæ' };
+    const intention: Intention = { occasion, person, name: 'Jane', latinName: 'Joánnæ', deathDate: '' };
     for (const hour of HOUR_IDS) {
       const collects = resolveOrdo(hour, '2027-02-16', intention).parts.filter((p) => p.kind === 'prayer');
       expect(collects.length).toBeGreaterThan(0);
@@ -58,6 +58,26 @@ describe('the votive Office of the Dead', () => {
         expect(first!.text.text.la).toContain('Joánnæ');
       }
     }
+  });
+
+  it.each([
+    ['2027-03-09', 'departed'], // the day before
+    ['2027-03-10', 'burial'],
+    ['2027-03-12', 'day3'],
+    ['2027-03-16', 'day7'],
+    ['2027-04-08', 'day30'],
+    ['2027-04-09', 'departed'],
+    ['2028-03-10', 'anniversary'],
+    ['2026-03-10', 'departed'], // a year earlier is no anniversary
+  ])('on %s after a death on 2027-03-10 says the %s prayer', (date, occasion) => {
+    expect(occasionOn({ ...GENERAL_INTENTION, occasion: 'by-date', deathDate: '2027-03-10' }, date)).toBe(occasion);
+  });
+
+  it('keeps a Feb 29 anniversary on Feb 28 in common years', () => {
+    const intention: Intention = { ...GENERAL_INTENTION, occasion: 'by-date', deathDate: '2028-02-29' };
+    expect(occasionOn(intention, '2029-02-28')).toBe('anniversary');
+    expect(occasionOn(intention, '2032-02-28')).toBe('departed');
+    expect(occasionOn(intention, '2032-02-29')).toBe('anniversary');
   });
 
   it('reads cleanly with no name', () => {

@@ -3,7 +3,7 @@ import { resolveDay } from '../calendar';
 import { resolveEveningDay } from '../calendar/vespers';
 import { getDayLabelItems, getVespersStatusLabel } from '../calendar/day-label';
 import { urlFor } from '../router';
-import { OCCASIONS, OFFICE_OF_THE_DEAD } from '../hours/office';
+import { OCCASIONS, occasionOn, OFFICE_OF_THE_DEAD } from '../hours/office';
 import { formatDateLong, renderBilingual, renderBilingualList } from './format';
 
 /** Renders the prev/today/now/next day-navigation buttons. Split out from
@@ -56,7 +56,7 @@ export function renderDayNavControls(container: HTMLElement): void {
 export function renderDayCelebration(container: HTMLElement): void {
   const { date, selectedHour, languages, office, intention } = getState();
   if (office === 'dead') {
-    const occasion = OCCASIONS.find((o) => o.id === intention.occasion)!;
+    const occasion = OCCASIONS.find((o) => o.id === occasionOn(intention, date))!;
     container.innerHTML = `
       <div class="day-nav-header">
         ${renderBilingual(formatDateLong(date), languages, 'day-nav-date')}

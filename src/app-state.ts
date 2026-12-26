@@ -2,7 +2,7 @@ import { HOUR_IDS, type HourId } from './hours/types';
 import type { LanguageCode } from './psalter/types';
 import type { Intention } from './hours/office';
 import { getSetting, setSetting } from './settings';
-import { LANGUAGES, LATIN_NAME, NAME, OCCASION, PERSON } from './preferences';
+import { DEATH_DATE, LANGUAGES, LATIN_NAME, NAME, OCCASION, PERSON } from './preferences';
 
 export type Office = 'day' | 'dead';
 
@@ -11,7 +11,7 @@ function storedLanguages(): AppState['languages'] {
 }
 
 function storedIntention(): Intention {
-  return { occasion: getSetting(OCCASION), person: getSetting(PERSON), name: getSetting(NAME), latinName: getSetting(LATIN_NAME) };
+  return { occasion: getSetting(OCCASION), person: getSetting(PERSON), name: getSetting(NAME), latinName: getSetting(LATIN_NAME), deathDate: getSetting(DEATH_DATE) };
 }
 
 export interface AppState {
@@ -159,6 +159,7 @@ export function setIntention(intention: Intention, persist = true): void {
     setSetting(PERSON, intention.person);
     setSetting(NAME, intention.name);
     setSetting(LATIN_NAME, intention.latinName);
+    setSetting(DEATH_DATE, intention.deathDate);
   }
   notify();
 }

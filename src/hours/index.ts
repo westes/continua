@@ -76,7 +76,7 @@ export function resolveOrdo(hourId: HourId, date: string, intention?: Intention)
   const ordo = registry[hourId](date, !!intention);
   const day = intention ? votiveDay() : EVENING_HOURS.has(hourId) ? resolveEveningDay(date) : resolveDay(date);
   const gloriaPatri = resolveGloriaPatri(day);
-  const parts = intention ? applyIntention(ordo.parts, intention) : ordo.parts;
+  const parts = intention ? applyIntention(ordo.parts, intention, date) : ordo.parts;
   return { ...ordo, date, parts: withBookNames(withGloriaPatri(parts, gloriaPatri)) };
 }
 

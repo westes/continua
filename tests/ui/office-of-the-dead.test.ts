@@ -66,6 +66,23 @@ describe('Office of the Dead in the interface', () => {
     expect([...root().querySelectorAll('a')].map((a) => a.getAttribute('href')).join()).not.toContain('Margaret');
   });
 
+  it('takes a date of death and follows the day being read, keeping it out of addresses', () => {
+    setOffice('dead');
+    click('.intention-trigger');
+    const dialog = root().querySelector<HTMLDialogElement>('.intention-dialog')!;
+    const occasion = dialog.querySelector<HTMLSelectElement>('[name="occasion"]')!;
+    occasion.value = 'by-date';
+    occasion.dispatchEvent(new Event('change'));
+    expect(dialog.querySelector<HTMLElement>('[data-field="date"]')!.hidden).toBe(false);
+    dialog.querySelector<HTMLInputElement>('[name="deathDate"]')!.value = '2026-08-07';
+    dialog.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
+    expect(root().querySelector('.day-nav-label')!.textContent).toContain('Third day');
+    setDate('2026-08-13');
+    // The 7th is the first day, so the 13th is the seventh.
+    expect(root().querySelector('.day-nav-label')!.textContent).toContain('Seventh day');
+    expect(window.location.href).not.toContain('2026-08-07');
+  });
+
   it('announces the office on a keyboard move', () => {
     setOffice('dead');
     document.body.dispatchEvent(new KeyboardEvent('keydown', { key: ']', bubbles: true }));

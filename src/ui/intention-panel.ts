@@ -13,6 +13,10 @@ export function mountIntentionPanel(container: HTMLElement): HTMLButtonElement {
         <label>Occasion
           <select name="occasion">${OCCASIONS.map((o) => `<option value="${o.id}">${o.label.en}</option>`).join('')}</select>
         </label>
+        <div data-field="date">
+          <label>Date of death <input type="date" name="deathDate"></label>
+          <p>The prayer then follows the day you are reading: the day of death, the third, seventh and thirtieth days, counting the day of death as the first, and each anniversary.</p>
+        </div>
         <fieldset data-field="person">
           <legend>Who it is for</legend>
           <label><input type="radio" name="person" value="man"> A man</label>
@@ -23,7 +27,7 @@ export function mountIntentionPanel(container: HTMLElement): HTMLButtonElement {
           <label>Name (optional) <input type="text" name="name" maxlength="200" autocomplete="off"></label>
           <label>Name as it should read in Latin (optional) <input type="text" name="latinName" maxlength="200" autocomplete="off"></label>
         </div>
-        <p>The name stays on this device. It is never put in the page address.</p>
+        <p>The name and date stay on this device. They are never put in the page address.</p>
         <div class="about-actions">
           <button type="submit">Save</button>
           <button type="button" data-action="clear">Clear</button>
@@ -40,7 +44,10 @@ export function mountIntentionPanel(container: HTMLElement): HTMLButtonElement {
   const name = field<HTMLInputElement>('[name="name"]');
   const latinName = field<HTMLInputElement>('[name="latinName"]');
 
+  const deathDate = field<HTMLInputElement>('[name="deathDate"]');
+
   const showFields = (): void => {
+    field<HTMLElement>('[data-field="date"]').hidden = occasion.value !== 'by-date';
     const uses = occasionFields(occasion.value as OccasionId);
     field<HTMLElement>('[data-field="person"]').hidden = !uses.person;
     field<HTMLElement>('[data-field="name"]').hidden = !uses.name;
@@ -50,6 +57,7 @@ export function mountIntentionPanel(container: HTMLElement): HTMLButtonElement {
     field<HTMLInputElement>(`[name="person"][value="${intention.person}"]`).checked = true;
     name.value = intention.name;
     latinName.value = intention.latinName;
+    deathDate.value = intention.deathDate;
     showFields();
   };
 
@@ -65,6 +73,7 @@ export function mountIntentionPanel(container: HTMLElement): HTMLButtonElement {
       person: field<HTMLInputElement>('[name="person"]:checked').value as Person,
       name: name.value.trim(),
       latinName: latinName.value.trim(),
+      deathDate: deathDate.value,
     });
     dialog.close();
   });
