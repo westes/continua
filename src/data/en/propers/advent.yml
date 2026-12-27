@@ -167,3 +167,24 @@ marian-antiphon/alma-redemptoris-~:
 matins-invitatory:
   text: "The Lord, the King who is to come, * O come, let us adore Him."
   status: verified
+
+# Dec 21 and 23 have a Benedictus antiphon by date (Major Special.txt, [Adv Ant
+# 21L]/[Adv Ant 23L]).
+
+benedictus-antiphon/~-12-21:
+  text: "Fear not: * yet five days and the Lord shall come unto you."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-12-23:
+  text: "Behold, all things are fulfilled * which were spoken by the Angel concerning the Virgin Mary."
+  status: verified
+  temporal: true
+
+# Dec 17-23: a commemorated feria at Vespers, whose O Antiphon is already at the
+# Magnificat. Our own use of this late-Advent Lauds psalm antiphon.
+
+magnificat-antiphon/commemoration-~:
+  text: "Drop down, ye heavens, from above, * and let the skies pour down the Righteous One: let the earth open and bring forth the Saviour."
+  status: verified
+  temporal: true

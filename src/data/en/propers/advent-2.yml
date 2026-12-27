@@ -225,3 +225,61 @@ nocturn-readings:
         V. And in mercy shall His throne be established, and He shall sit upon it in truth.
         R. Then shall every one be saved for, behold, He cometh.
       status: verified
+
+# Each weekday's own Benedictus and Magnificat antiphons, from the reference's
+# Tempora/Adv2-1..6 ([Ant 2] and [Ant 3]).
+
+benedictus-antiphon/~-monday:
+  text: "The Lord the Ruler * cometh from heaven, and in His hand are honour and dominion."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-monday:
+  text: "Behold, the Lord cometh * the King of all the earth, to take off from us the yoke of our captivity."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-tuesday:
+  text: "The Lord shall arise * upon thee, O Jerusalem, and His glory shall be seen upon thee."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-tuesday:
+  text: "The voice * of one crying in the wilderness: Prepare ye the way of the Lord, make His paths straight."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-wednesday:
+  text: "Behold I send My angel * which shall prepare My way before thy face."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-wednesday:
+  text: "Thou shalt yet be built anew, * O Zion, and thou shalt see thy Righteous One, Who shall come in thee."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-thursday:
+  text: "O Lord, Thou art He That should come, * for Whom we look, that Thou shouldest save thy people."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-thursday:
+  text: "He it is * Who, coming after me, is preferred before me, Whose shoe's latchet I am not worthy to unloose."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-friday:
+  text: "Say: * Ye that are of a fearful heart, be strong; behold, the Lord our God will come."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-friday:
+  text: "Sing unto the Lord * a new song; from the end of the earth, let the voice of praise be heard."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-saturday:
+  text: "The Lord shall lift up a standard * unto the nations, and shall gather together the outcasts of Israel."
+  status: verified
+  temporal: true

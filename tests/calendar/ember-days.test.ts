@@ -63,11 +63,11 @@ describe('Ember days', () => {
     });
   });
 
-  it('Advent Ember Wednesday/Friday/Saturday 2026 (Dec 16/18/19): no competing saint, the Ember day itself wins outright with real content', () => {
+  it('Advent Ember Wednesday/Friday/Saturday 2023 (Dec 20/22/23): no competing saint, the Ember day itself wins outright with real content', () => {
     for (const [date, id] of [
-      ['2026-12-16', 'ember-advent-wednesday'],
-      ['2026-12-18', 'ember-advent-friday'],
-      ['2026-12-19', 'ember-advent-saturday'],
+      ['2023-12-20', 'ember-advent-wednesday'],
+      ['2023-12-22', 'ember-advent-friday'],
+      ['2023-12-23', 'ember-advent-saturday'],
     ] as const) {
       const day = resolveDay(date);
       expect(day.winner).toEqual({ kind: 'temporal', id });
@@ -84,9 +84,9 @@ describe('Ember days', () => {
       ['2023-09-20', 'Hoc genus'],
       ['2024-09-20', 'Múlier'],
       ['2025-09-20', 'Illumináre, Dómine'],
-      ['2026-12-16', 'Missus est Gábriel'],
-      ['2026-12-18', 'Ex quo facta est'],
-      ['2026-12-19', 'Quómodo fiet istud'],
+      ['2023-12-20', 'Missus est Gábriel'],
+      ['2023-12-22', 'Ex quo facta est'],
+      ['2023-12-23', 'Quómodo fiet istud'],
     ];
     for (const [date, expectedStart] of cases) {
       const ordo = resolveOrdo('lauds', date);
@@ -124,9 +124,9 @@ describe('Ember days', () => {
     // Winning-outright cases: previously fell through to the plain
     // ordinal weekday label with no Ember mention at all.
     expect(getDayLabel(resolveDay('2023-09-20')).en).toBe('Ember Wednesday in September (Feria) — Vigil of St. Matthew — St. Agapitus I, Pope and Confessor');
-    expect(getDayLabel(resolveDay('2026-12-16')).en).toBe('Ember Wednesday in Advent (Feria)');
-    expect(getDayLabel(resolveDay('2026-12-18')).en).toBe('Ember Friday in Advent (Feria)');
-    expect(getDayLabel(resolveDay('2026-12-19')).en).toContain('Ember Saturday in Advent (Feria)');
+    expect(getDayLabel(resolveDay('2023-12-20')).en).toBe('Ember Wednesday in Advent (Feria) — Vigil of St. Thomas');
+    expect(getDayLabel(resolveDay('2023-12-22')).en).toBe('Ember Friday in Advent (Feria)');
+    expect(getDayLabel(resolveDay('2023-12-23')).en).toContain('Ember Saturday in Advent (Feria)');
   });
 
   it('the day label names Lent/Pentecost Ember days too, including the Pentecost-octave-headline exception (2026-09-19 fix)', () => {

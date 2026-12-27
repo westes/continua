@@ -228,3 +228,24 @@ marian-antiphon/alma-redemptoris-~:
 matins-invitatory:
   text: "Regem ventúrum Dóminum, * Veníte, adorémus."
   status: verified
+
+# Dec 21 and 23 have a Benedictus antiphon by date (Major Special.txt, [Adv Ant
+# 21L]/[Adv Ant 23L]).
+
+benedictus-antiphon/~-12-21:
+  text: "Nolíte timére; * quinta enim die véniet ad vos Dóminus noster."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-12-23:
+  text: "Ecce compléta sunt * ómnia, quæ dicta sunt per Ángelum de Vírgine María."
+  status: verified
+  temporal: true
+
+# Dec 17-23: a commemorated feria at Vespers, whose O Antiphon is already at the
+# Magnificat. Our own use of this late-Advent Lauds psalm antiphon.
+
+magnificat-antiphon/commemoration-~:
+  text: "Roráte, cæli, désuper, * et nubes pluant justum: aperiátur terra, et gérminet Salvatórem."
+  status: verified
+  temporal: true

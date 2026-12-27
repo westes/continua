@@ -1,0 +1,188 @@
+# The Annunciation's texts (propers/annunciation.yml) without the Paschaltide
+# Alleluia, and "O Virgo virginum" (CommuneOP/C12A.txt) at the Benedictus.
+collect:
+  text: |
+    Orémus.
+    Deus, qui de beátæ Maríæ Vírginis útero Verbum tuum, Angelo nuntiánte, carnem suscípere
+    voluísti: præsta supplícibus tuis; ut, qui vere eam Genetrícem Dei crédimus, ejus apud
+    te intercessiónibus adjuvémur.
+    Per eúndem Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in
+    unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.
+    R. Amen.
+  status: verified
+
+commemoration:
+  text: |
+    Ant. O Virgo vírginum, * quómodo fiet istud? quia nec primam símilem visa es, nec habére sequéntem. Fíliæ Jerúsalem, quid me admirámini? Divínum est mystérium hoc quod cérnitis.
+    V. Ora pro nobis sancta Dei Génitrix.
+    R. Ut digni efficiámur promissiónibus Christi.
+    Orémus.
+    Deus, qui de beátæ Maríæ Vírginis útero Verbum tuum, Angelo nuntiánte, carnem suscípere
+    voluísti: præsta supplícibus tuis; ut, qui vere eam Genetrícem Dei crédimus, ejus apud
+    te intercessiónibus adjuvémur.
+    Per eúndem Dóminum nostrum Jesum Christum, Fílium tuum: qui tecum vivit et regnat in
+    unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum.
+    R. Amen.
+  status: verified
+
+matins-invitatory:
+  text: 'Ave, María, grátia plena: * Dóminus tecum.'
+  status: verified
+
+lauds-capitulum:
+  text: Ecce virgo concípiet, et páriet fílium, et vocábitur nomen ejus Emmánuel. Butýrum et mel cómedet, ut sciat reprobáre malum, et elígere bonum.
+  citation: Isa 7:14-15
+  status: verified
+
+lauds-hymn:
+  text: |-
+    O gloriósa Dómina,
+    Excélsa super sídera:
+    Qui te creávit, próvide
+    Lactásti sacro úbere.
+
+    Quod Heva tristis ábstulit,
+    Tu reddis almo gérmine:
+    Intrent ut astra flébiles,
+    Cæli fenéstra facta es.
+
+    Tu Regis alti jánua,
+    Et porta lucis fúlgida:
+    Vitam datam per Vírginem,
+    Gentes redémptæ, pláudite.
+
+    Glória tibi Dómine,
+    Qui natus es de Vírgine,
+    Cum Patre et Sancto Spíritu,
+    In sempitérna sǽcula. Amen.
+  status: verified
+
+lauds-responsory:
+  text: |
+    R.br. Ave María, grátia plena, * Dóminus tecum.
+    R. Ave María, grátia plena, * Dóminus tecum.
+    V. Benedícta tu in muliéribus, et benedíctus fructus ventris tui.
+    R. Dóminus tecum.
+    V. Glória Patri, et Fílio, * et Spirítui Sancto.
+    R. Ave María, grátia plena, * Dóminus tecum.
+  status: verified
+
+lauds-versicle:
+  text: |
+    V. Ave, María, grátia plena.
+    R. Dóminus tecum.
+  status: verified
+
+prime-lectio:
+  text: Egrediétur virga de radíce Jesse, et flos de radíce ejus ascéndet. Et requiéscet super eum Spíritus Dómini.
+  citation: Isa 11:1-2
+  status: verified
+
+vespers-hymn:
+  text: |-
+    Ave maris stella,
+    Dei Mater alma,
+    Atque semper Virgo,
+    Felix cæli porta.
+
+    Sumens illud Ave
+    Gabriélis ore,
+    Funda nos in pace,
+    Mutans Hevæ nomen.
+
+    Solve vincla reis,
+    Profer lumen cæcis,
+    Mala nostra pelle,
+    Bona cuncta posce.
+
+    Monstra te esse matrem,
+    Sumat per te preces,
+    Qui pro nobis natus,
+    Tulit esse tuus.
+
+    Virgo singuláris,
+    Inter omnes mitis,
+    Nos culpis solútos
+    Mites fac et castos.
+
+    Vitam præsta puram,
+    Iter para tutum,
+    Ut vidéntes Jesum,
+    Semper collætémur.
+
+    Sit laus Deo Patri,
+    Summo Christo decus,
+    Spirítui Sancto,
+    Tribus honor unus. Amen.
+  status: verified
+
+vespers-responsory:
+  text: |
+    R.br. Ángelus Dómini * Nuntiávit Maríæ.
+    R. Ángelus Dómini * Nuntiávit Maríæ.
+    V. Et concépit de Spíritu Sancto.
+    R. Nuntiávit Maríæ.
+    V. Glória Patri, et Fílio, * et Spirítui Sancto.
+    R. Ángelus Dómini * Nuntiávit Maríæ.
+  status: verified
+
+vespers-versicle:
+  text: |
+    V. Ave, María, grátia plena.
+    R. Dóminus tecum.
+  status: verified
+
+benedictus-antiphon:
+  text: "O Virgo vírginum, * quómodo fiet istud? quia nec primam símilem visa es, nec habére sequéntem. Fíliæ Jerúsalem, quid me admirámini? Divínum est mystérium hoc quod cérnitis."
+  status: verified
+
+magnificat-antiphon:
+  text: 'Gábriel Angelus * locútus est Maríæ dicens: Ave, grátia plena; Dóminus tecum: benedícta tu in muliéribus.'
+  status: verified
+
+magnificat-antiphon/~-first:
+  text: 'Spíritus Sanctus * in te descéndet, María, et virtus Altíssimi obumbrábit tibi. '
+  status: verified
+
+vespers-psalmody:
+  groups:
+    - psalms:
+        - 109
+      antiphon: Missus est * Gábriel Angelus ad Maríam Vírginem desponsátam Joseph.
+    - psalms:
+        - 112
+      antiphon: 'Ave, María, * grátia plena; Dóminus tecum: benedícta tu in muliéribus.'
+    - psalms:
+        - 121
+      antiphon: 'Ne tímeas, María, * invenísti grátiam apud Dóminum: ecce concípies et páries fílium.'
+    - psalms:
+        - 126
+      antiphon: 'Ecce ancílla Dómini: * fiat mihi secúndum verbum tuum.'
+
+nocturn-readings:
+  readings:
+    - nocturn: 2
+      isGospel: false
+      source: "Sermo sancti Leónis Papæ 2 de Nativitáte"
+      text: |-
+        Deus omnípotens et clemens, cujus natúra bónitas, cujus volúntas poténtia, cujus opus misericórdia est, statim ut nos diabólica malígnitas venéno suæ mortificávit invídiæ, prædestináta renovándis mortálibus suæ pietátis remédia, inter ipsa mundi primórdia præsignávit; denúntians serpénti futúrum semen mulíeris, quod nóxii cápitis elatiónem sua virtúte contéreret, Christum scílicet in carne ventúrum; Deum hominémque signans, qui natus ex Vírgine, violatórem humánæ propáginis incorrúpta nativitáte damnáret.
+
+        Nam quia gloriabátur diábolus hóminem sua fraude decéptum divínis caruísse munéribus, et immortalitátis dote nudátum, duram mortis subísse senténtiam, seque in malis suis quoddam de prævaricatóris consórtio invenísse solátium; Deum quoque, justæ severitátis exigénte ratióne, erga hóminem, quem in tanto honóre condíderat, antíquam mutásse senténtiam: opus fuit, dilectíssimi, secréti dispensatióne consílii ut incommutábilis Deus, cujus volúntas non potest sua benignitáte privári, primam pietátis suæ dispositiónem sacraménto occultióre compléret; et homo diabólicæ iniquitátis versútia actus in culpam, contra Dei propósitum non períret.
+
+        Adveniéntibus ergo tempóribus, dilectíssimi, quæ redemptióni hóminum fúerant præstitúta, ingréditur hæc ínfima Jesus Christus, Dóminus noster, de cælésti sede descéndens, et a patérna glória non recédens, novo órdine, nova nativitáte generátus: novo órdine, quia, invisíbilis in suis, visíbilis factus est in nostris; incomprehensíbilis, vóluit comprehéndi; ante témpora manens, esse cœpit ex témpore; universitátis Dóminus servílem formam, obumbráta majestátis suæ dignitáte, suscépit; impassíbilis Deus, non dedignátus est homo esse passíbilis; et immortális, mortis légibus subjacére.
+      status: verified
+    - nocturn: 3
+      isGospel: true
+      citation: Luc 1:26-38
+      text: 'In illo témpore: Missus est Angelus Gábriel a Deo in civitátem Galilǽæ, cui nomen Názareth, ad Vírginem desponsátam viro, cui nomen erat Joseph, de domo David, et nomen Vírginis María. Et ingréssus Angelus ad eam, dixit: Ave, grátia plena; Dóminus tecum: benedícta tu in muliéribus. Quæ cum audísset, turbáta est in sermóne ejus: et cogitábat, qualis esset ista salutátio. Et ait Angelus ei: Ne tímeas, María, invenísti enim grátiam apud Deum: ecce, concípies in útero, et páries fílium, et vocábis nomen ejus Jesum. Hic erit magnus, et Fílius Altíssimi vocábitur, et dabit illi Dóminus Deus sedem David, patris ejus: et regnábit in domo Jacob in ætérnum, et regni ejus non erit finis. Dixit autem María ad Angelum: Quómodo fiet istud, quóniam virum non cognósco? Et respóndens Angelus, dixit ei: Spíritus Sanctus supervéniet in te, et virtus Altíssimi obumbrábit tibi. Ideóque et quod nascétur ex te Sanctum, vocábitur Fílius Dei. Et ecce, Elísabeth, cognáta tua, et ipsa concépit fílium in senectúte sua: et hic mensis sextus est illi, quæ vocátur stérilis: quia non erit impossíbile apud Deum omne verbum. Dixit autem María: Ecce ancílla Dómini, fiat mihi secúndum verbum tuum.'
+      status: verified
+    - nocturn: 3
+      isGospel: false
+      source: "Sancti Ambrósii Epíscopi, in Lucam Liber 2 (Luc 1:26-38)"
+      text: |-
+        Latent quidem divína mystéria, nec fácile, juxta prophéticum dictum, quisquam hóminum potest scire consílium Dei. Sed tamen ex céteris factis, atque præcéptis Dómini Salvatóris póssumus intellégere, et hoc propensióris fuísse consílii, quod ea potíssimum elécta est, ut Dóminum páreret, quæ erat desponsáta viro. Cur autem non ántequam desponsarétur, impléta est? Fortásse ne dicerétur quod concéperat ex adultério.
+
+        Et ingréssus ad eam Angelus. Disce vírginem móribus, disce vírginem verecúndia, disce oráculo, disce mystério. Trepidáre vírginum est, et ad omnes viri ingréssus pavére, omnes viri affátus veréri. Discant mulíeres propósitum pudóris imitári. Sola in penetrálibus, quam nemo virórum víderit, solus Angelus repérerit: sola sine cómite, sola sine teste, ne quo degénere depravarétur affátu, ab Angelo salutátur.
+
+        Tanti namque mandáti mystérium non hóminis fuit, sed Angeli ore proméndum. Hódie primum audítur: Spíritus Sanctus supervéniet in te. Et audítur, et créditur. Dénique, Ecce, inquit, ancílla Dómini: contíngat mihi secúndum verbum tuum. Vide humilitátem, vide devotiónem. Ancíllam se dicit Dómini, quæ mater elígitur: nec repentíno exaltáta promísso est.
+      status: verified

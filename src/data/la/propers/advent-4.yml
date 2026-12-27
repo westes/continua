@@ -269,3 +269,31 @@ nocturn-readings:
         V. Juxta est salus mea, ut véniat: et justítia mea, ut revelétur.
         R. Et testaméntum pacis erit in Jerúsalem.
       status: verified
+
+# Each weekday's own Benedictus and Magnificat antiphons, from the reference's
+# Tempora/Adv4-1..6 ([Ant 2] and [Ant 3]).
+
+benedictus-antiphon/~-monday:
+  text: "Dicit Dóminus: * Pœniténtiam ágite: appropinquávit enim regnum cælórum, allelúia."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-tuesday:
+  text: "Consúrge, consúrge, * indúere fortitúdinem, brácchium Dómini."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-wednesday:
+  text: "Ponam in Sion * salútem, et in Jerúsalem glóriam meam, allelúia."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-thursday:
+  text: "Consolámini, consolámini, * pópule meus, dicit Dóminus Deus vester."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-friday:
+  text: "Ecce compléta sunt * ómnia, quæ dicta sunt per Angelum de Vírgine María."
+  status: verified
+  temporal: true

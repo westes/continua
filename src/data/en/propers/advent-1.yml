@@ -225,3 +225,61 @@ nocturn-readings:
         V. He shall sit upon the throne of David, and upon his kingdom for ever.
         R. And His name shall be called Wonderful, the Mighty God.
       status: verified
+
+# Each weekday's own Benedictus and Magnificat antiphons, from the reference's
+# Tempora/Adv1-1..6 ([Ant 2] and [Ant 3]).
+
+benedictus-antiphon/~-monday:
+  text: "The angel of the Lord * announced unto Mary, and she conceived of the Holy Ghost. Alleluia."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-monday:
+  text: "Lift up thine eyes, * O Jerusalem, and see that thy King is mighty behold, thy Saviour shall come and loose thee from thy chain."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-tuesday:
+  text: "Before they came together, * Mary was found with child of the Holy Ghost. Alleluia."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-tuesday:
+  text: "Seek ye the Lord * while He may be found; call ye upon Him while He is near. Alleluia."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-wednesday:
+  text: "Out of Zion * shall go forth the law, and the word of the Lord from Jerusalem."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-wednesday:
+  text: "There cometh One mightier * than I after me, the latchet of Whose shoes I am not worthy to unloose."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-thursday:
+  text: "Blessed art thou * among women, and blessed is the fruit of thy womb."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-thursday:
+  text: "I will wait * upon the Lord my Saviour, and come before Him when He is near, alleluia."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-friday:
+  text: "He that is both God and man * shall come of the house of David and sit in David's seat. Alleluia."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-friday:
+  text: "Out of Egypt * have I called My Son; He shall come to save His people."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-saturday:
+  text: "Fear not * Zion, behold, thy God cometh, Alleluia."
+  status: verified
+  temporal: true

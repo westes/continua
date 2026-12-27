@@ -217,3 +217,31 @@ nocturn-readings:
         V. My salvation is near to come, and My righteousness to be revealed.
         R. And the covenant of My peace shall be in Jerusalem.
       status: verified
+
+# Each weekday's own Benedictus and Magnificat antiphons, from the reference's
+# Tempora/Adv4-1..6 ([Ant 2] and [Ant 3]).
+
+benedictus-antiphon/~-monday:
+  text: "Thus saith the Lord: * Repent ye, for the kingdom of heaven is at hand. Alleluia."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-tuesday:
+  text: "Awake, awake, * put on strength, O arm of the Lord!"
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-wednesday:
+  text: "I will place salvation * in Zion, and My glory in Jerusalem. Alleluia."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-thursday:
+  text: "Comfort ye, comfort ye, * My people, saith the Lord your God."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-friday:
+  text: "Behold, all things are fulfilled * which were spoken by the Angel concerning the Virgin Mary."
+  status: verified
+  temporal: true

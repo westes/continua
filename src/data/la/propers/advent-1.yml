@@ -290,3 +290,61 @@ nocturn-readings:
         V. Super sólium David, et super regnum ejus sedébit in ætérnum.
         R. Et vocábitur nomen ejus Admirábilis, Deus, Fortis.
       status: verified
+
+# Each weekday's own Benedictus and Magnificat antiphons, from the reference's
+# Tempora/Adv1-1..6 ([Ant 2] and [Ant 3]).
+
+benedictus-antiphon/~-monday:
+  text: "Angelus Dómini * nuntiávit Maríæ, et concépit de Spíritu Sancto, allelúia."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-monday:
+  text: "Leva, Jerúsalem, * óculos tuos, et vide poténtiam regis: ecce Salvátor venit sólvere te a vínculo."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-tuesday:
+  text: "Antequam convenírent, * invénta est María habens in útero de Spíritu Sancto, allelúia."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-tuesday:
+  text: "Quǽrite Dóminum, * dum inveníri potest: invocáte eum, dum prope est, allelúia."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-wednesday:
+  text: "De Sion * exíbit lex, et verbum Dómini de Jerúsalem."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-wednesday:
+  text: "Véniet * fórtior me post me, cujus non sum dignus sólvere corrígiam calceamentórum."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-thursday:
+  text: "Benedícta * tu in muliéribus, et benedíctus fructus ventris tui."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-thursday:
+  text: "Exspectábo * Dóminum Salvatórem meum, et præstolábor eum dum prope est, allelúia."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-friday:
+  text: "Ecce véniet * Deus et homo de domo David sedére in throno, allelúia."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-friday:
+  text: "Ex Ægýpto * vocávi Fílium meum: véniet, ut salvet pópulum suum."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-saturday:
+  text: "Sion, noli timére, * ecce Deus tuus véniet, allelúia."
+  status: verified
+  temporal: true

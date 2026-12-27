@@ -116,6 +116,9 @@ export interface SaintRecord {
    * from `name`, so it follows a transfer, a rename, and a feast the user's
    * calendar doesn't keep. */
   martyrologyAnnouncement?: true;
+  /** An English announcement of the feast's own, in place of the one
+   * generated from `name`. */
+  martyrologyAnnouncementEn?: string;
   /** For a `rank: vigil` record only — the real id of the feast this is
    * the eve of (e.g. `st-andrew`, not derivable from this record's own id
    * by stripping a `vigil-of-` prefix: several vigils' ids don't match

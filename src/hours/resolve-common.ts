@@ -1,5 +1,7 @@
 import type { HourId, ResolvedPart, ResolvedText } from './types';
-import { isFeastWinner, lookupPartTiered } from './resolve-part';
+import { isFeastWinner, lookupPart, lookupPartTiered } from './resolve-part';
+import { addDays } from '../calendar/date-math';
+import { weekdayOf } from '../calendar/weekday';
 import type { Commemoration, DayWinner, FeastClass, LiturgicalDay, Weekday } from '../calendar/types';
 import type { ProperText } from '../propers';
 import { getCommonProper, getTemporalProper } from '../propers';
@@ -1138,9 +1140,21 @@ function temporalCommemorationPart(
   const label = commemorationLabel(commemoration.name ?? idLabel.en ?? '');
   const labelLa = commemorationLabelLa(commemoration.nameLa ?? idLabel.la);
   const collect = toResolvedText(getTemporalProper(`collect-${commemoration.id}`));
-  const antiphon = toResolvedText(
-    getTemporalProper(`${hour === 'lauds' ? 'benedictus' : 'magnificat'}-antiphon-${commemoration.id}`),
-  );
+  // The antiphon the day would have had at the Benedictus or Magnificat had
+  // it won. A commemoration carrying its own name is the evening's own day
+  // losing Vespers to tomorrow's, so it belongs to the date before `day`'s.
+  const ownDate = commemoration.name ? addDays(day.date, -1) : day.date;
+  const part = hour === 'lauds' ? 'benedictus' : 'magnificat';
+  const keys = gospelAntiphonKeys(commemoration.id, ownDate, weekdayOf(ownDate));
+  // On Dec 17-23 the O Antiphon is already at the Magnificat, so Vespers
+  // takes "Rorate" instead.
+  const monthDay = ownDate.slice(5);
+  const antiphonIds =
+    hour === 'vespers' && monthDay >= '12-17' && monthDay <= '12-23'
+      ? ['magnificat-antiphon-commemoration-advent']
+      : keys.map((key) => `${part}-antiphon-${key}`);
+  const candidates = antiphonIds.map((id) => toResolvedText(getTemporalProper(id)));
+  const antiphon = candidates.find((t) => t.status.la !== 'missing' || t.status.en !== 'missing') ?? candidates[0]!;
   if (antiphon.status.la !== 'missing' || antiphon.status.en !== 'missing') {
     const versicleId =
       hour === 'lauds'
@@ -1148,7 +1162,9 @@ function temporalCommemorationPart(
         : day.weekday === 'saturday'
           ? 'vespers-versicle-saturday'
           : 'vespers-versicle-sunday-ferial';
-    let versicle = resolveCommon(versicleId);
+    // The season's versicle where it has one, else the weekday's.
+    const season = seasonalOfficeSuffix(day.season);
+    let versicle = season ? lookupPart({ day, hour, part: 'versicle', temporalKeys: [season], ignoreWinner: true }) : resolveCommon(versicleId);
     let commemorationAntiphon = antiphon;
     if (hour === 'vespers') {
       // A day may name its own Vespers texts for when it is only commemorated,
@@ -1354,14 +1370,23 @@ export function resolveSuffrages(
  * *commemorated* saint's, which is a separate, weaker standing (see
  * getDayCollects/sanctoralCommemorationPart).
  */
+/** The ids a temporal day's Benedictus or Magnificat antiphon is filed under,
+ * most to least specific. An Advent week's ferias have their own, and Dec 21
+ * and 23 one by date; otherwise the week file (the Sunday's) serves. A named
+ * day (an Ember day) keeps its own file ahead of the week's. */
+function gospelAntiphonKeys(id: string, date: string, weekday: Weekday): string[] {
+  const week = resolveTemporalId(date);
+  const advent = id === week && week.startsWith('advent-') ? [`advent-${date.slice(5)}`, ...(weekday === 'sunday' ? [] : [`${week}-${weekday}`])] : [];
+  return [...advent, id, week];
+}
+
 export function getBenedictusAntiphon(day: LiturgicalDay): ResolvedText {
   const winner = resolveOfficeWinner(day);
   const found = lookupPartTiered({
     day,
     hour: 'lauds',
     part: 'benedictus',
-    // A temporal winner is its own file, else the governing week's.
-    temporalKeys: winner.kind === 'temporal' ? [winner.id, resolveTemporalId(day.date)] : [],
+    temporalKeys: winner.kind === 'temporal' ? gospelAntiphonKeys(winner.id, day.date, day.weekday) : [],
   });
   if (!found) {
     return { text: {}, status: { la: 'missing', en: 'missing' } };
@@ -1496,7 +1521,8 @@ export function getMagnificatAntiphon(day: LiturgicalDay, vespersVariant?: Vespe
     // from `day.date` when this evening anticipates tomorrow's First Vespers
     // (Saturday Dec 19 is "O radix Jesse" even though it opens Advent IV).
     date: eveningDate,
-    temporalKeys: winner.kind === 'temporal' ? [monthWeek ? `month-week-${monthWeek}` : undefined, winner.id, resolveTemporalId(day.date)].filter((k): k is string => !!k) : [],
+    temporalKeys:
+      winner.kind === 'temporal' ? [...(monthWeek ? [`month-week-${monthWeek}`] : []), ...gospelAntiphonKeys(winner.id, day.date, day.weekday)] : [],
     // A ferial day, and a Vigil (whose `[Rule]` always borrows the weekday's
     // own antiphon), take the weekday's Magnificat antiphon.
     fallback: () => magnificatWeekdayDefault(day),

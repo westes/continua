@@ -283,3 +283,61 @@ nocturn-readings:
         V. Et præparábitur in misericórdia sólium ejus, et sedébit super illud in veritáte.
         R. Tunc salvus erit omnis homo: quia ecce véniet.
       status: verified
+
+# Each weekday's own Benedictus and Magnificat antiphons, from the reference's
+# Tempora/Adv2-1..6 ([Ant 2] and [Ant 3]).
+
+benedictus-antiphon/~-monday:
+  text: "De cælo véniet * Dominátor Dóminus, et in manu ejus honor et impérium."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-monday:
+  text: "Ecce véniet Rex * Dóminus terræ, et ipse áuferet jugum captivitátis nostræ."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-tuesday:
+  text: "Super te, * Jerúsalem, oriétur Dóminus, et glória ejus in te vidébitur."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-tuesday:
+  text: "Vox clamántis * in desérto, Paráte viam Dómini, rectas fácite sémitas Dei nostri."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-wednesday:
+  text: "Ecce ego mitto * Angelum meum, qui præparábit viam meam ante fáciem tuam."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-wednesday:
+  text: "Sion, renováberis, * et vidébis justum tuum, qui ventúrus est in te."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-thursday:
+  text: "Tu es qui ventúrus es, * Dómine, quem exspectámus, ut salvum fácias pópulum tuum."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-thursday:
+  text: "Qui post me véniet, * ante me factus est: cujus non sum dignus calceaménta sólvere."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-friday:
+  text: "Dícite: Pusillánimes, * confortámini: ecce Dóminus Deus noster véniet."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-friday:
+  text: "Cantáte Dómino * cánticum novum: laus ejus ab extrémis terræ."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-saturday:
+  text: "Levábit Dóminus signum, * in natiónibus, et congregábit dispérsos Israël."
+  status: verified
+  temporal: true

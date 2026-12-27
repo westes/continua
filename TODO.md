@@ -9211,3 +9211,11 @@ anniversary, and otherwise the prayer for the departed by name.
 The override that gave a Sunday on Dec 26-29 the office and moved the saint to Dec 30 is gone.
 Stephen, John, Innocents and Becket keep their day, the Sunday is commemorated, and nothing moves
 to Dec 30. The three Duplex II. classis saints keep their own Vespers on the Sunday too.
+
+### Advent commemorations, and the Expectation of the BVM (2026-12-27)
+
+Advent weekdays have their own Benedictus and Magnificat antiphons; a
+commemorated Advent or Lenten day takes the season's versicle; on Dec 17-23 a
+feria commemorated at Vespers takes "Rorate" as its antiphon, the O Antiphon
+keeping the Magnificat. Dec 18 is now the Expectation of the BVM (Duplex
+majus), on the Annunciation's texts with "O Virgo virginum" at the Benedictus.

@@ -67,6 +67,9 @@ export function martyrologyAnnouncementFor(
       : undefined;
   }
   if (!record.martyrologyAnnouncement) return undefined;
+  if ('martyrologyAnnouncementEn' in record && record.martyrologyAnnouncementEn) {
+    return both(record.martyrologyAnnouncementEn, latin(record.nameLa));
+  }
   if (/^Vigil of /.test(record.name)) {
     return both(`On the morrow is the eve of ${record.name.replace(/^Vigil of /, '')}.`, latin(record.nameLa));
   }

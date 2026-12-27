@@ -290,3 +290,61 @@ nocturn-readings:
 matins-invitatory:
   text: "Prope est jam Dóminus, * Veníte, adorémus."
   status: verified
+
+# Each weekday's own Benedictus and Magnificat antiphons, from the reference's
+# Tempora/Adv3-1..6 ([Ant 2] and [Ant 3]).
+
+benedictus-antiphon/~-monday:
+  text: "Egrediétur * virga de radíce Jesse, et replébitur omnis terra glória Dómini: et vidébit omnis caro salutáre Dei."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-monday:
+  text: "Beátam me dicent * omnes generatiónes, quia ancíllam húmilem respéxit Deus."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-tuesday:
+  text: "Tu Béthlehem * terra Juda, non eris mínima: ex te enim éxiet Dux, qui regat pópulum meum Israël."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-tuesday:
+  text: "Eleváre, eleváre, * consúrge Jerúsalem: solve víncula colli tui, captíva fília Sion."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-wednesday:
+  text: "Missus est Gábriel * Angelus ad Maríam Vírginem desponsátam Joseph."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-wednesday:
+  text: "Ecce ancílla Dómini: * fiat mihi secúndum verbum tuum."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-thursday:
+  text: "Vigiláte * ánimo, in próximo est Dóminus Deus noster."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-thursday:
+  text: "Lætámini * cum Jerúsalem, et exsultáte in ea, omnes qui dilígitis eam, in ætérnum."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-friday:
+  text: "Ex quo facta est * vox salutatiónis tuæ in áuribus meis, exsultávit in gáudio infans in útero meo, allelúia."
+  status: verified
+  temporal: true
+
+magnificat-antiphon/~-friday:
+  text: "Hoc est testimónium, * quod perhíbuit Joánnes: Qui post me venit, ante me factus est."
+  status: verified
+  temporal: true
+
+benedictus-antiphon/~-saturday:
+  text: "Quómodo fiet istud, * Angele Dei, quóniam virum non cognósco? Audi, María Virgo: Spíritus Sanctus supervéniet in te, et virtus Altíssimi obumbrábit tibi."
+  status: verified
+  temporal: true
