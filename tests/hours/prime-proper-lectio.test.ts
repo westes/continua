@@ -32,7 +32,7 @@ describe('resolveOrdo("prime", ...) proper Lectio Brevis', () => {
     ['2025-12-25', 'christmas-day', 'Ipsi períbunt, tu'],
     ['2025-12-24', 'vigil-of-christmas', 'Per quem accépimus'],
     ['2026-04-22', 'patronage-of-st-joseph', 'Fílius accréscens Joseph,'],
-    ['2026-12-27', 'christmas-octave-sunday', 'Itaque jam non'],
+    ['2029-12-30', 'christmas-octave-sunday', 'Itaque jam non'],
     ['2025-01-02', 'holy-name-of-jesus', 'Omne quodcúmque fácitis'],
     ['2026-05-24', 'pentecost-sunday', 'Judǽi quoque et'],
     ['2026-06-07', 'post-pentecost-02', 'Filíoli mei, non'],

@@ -120,15 +120,8 @@ describe('December sanctoral pull (first pass, 12/12)', () => {
     ]);
   });
 
-  it('the underlying ordinary-sunday classification still governs Dec 31 (outside the Dec 26-30 window applyChristmasOctaveSunday owns) -- a Duplex still beats the Sunday there, live-verified', () => {
-    // St. Silvester (Dec 31) wins outright when it falls on the Sunday --
-    // unaffected by applyChristmasOctaveSunday, which is deliberately
-    // scoped to exactly Dec 26-30 (see tests/calendar/
-    // christmas-octave-sunday.test.ts for that window's own, different
-    // rule). This is what confirms christmastide's own `ordinary-sunday`
-    // temporal-category classification (see data/calendar/
-    // temporal-categories.yml) is still real and still needed, not
-    // superseded outright by the newer Dec 26-30 rule.
+  it('the underlying ordinary-sunday classification still governs Dec 31 -- a Duplex still beats the Sunday there, live-verified', () => {
+    // St. Silvester (Dec 31) wins outright when it falls on the Sunday.
     const silvesterSunday = resolveDay('2023-12-31');
     expect(silvesterSunday.winner).toEqual({
       kind: 'sanctoral',
@@ -138,28 +131,6 @@ describe('December sanctoral pull (first pass, 12/12)', () => {
       rank: 'duplex',
     });
     expect(silvesterSunday.commemorations).toContainEqual({ kind: 'temporal', id: 'christmas-octave-sunday' });
-  });
-
-  it('the Christmas Octave Sunday still keeps a lesser feast from winning, now via applyChristmasOctaveSunday specifically', () => {
-    // St. Thomas Becket (Dec 29) transfers off the Sunday
-    // rather than winning it -- per calendar/index.ts's
-    // applyChristmasOctaveSunday (see its own dedicated test file), which
-    // now unconditionally wins the Sunday over *any* rank within Dec
-    // 26-29, superseding the plain ordinary-sunday rule for this narrow
-    // window specifically (that rule is still real outside it -- see the
-    // Dec 31/St. Silvester test above).
-    const beckettSunday = resolveDay('2024-12-29');
-    expect(beckettSunday.winner.kind).toBe('temporal');
-    expect(beckettSunday.commemorations.some((c) => c.kind === 'sanctoral')).toBe(false);
-    // St. Thomas still gets his day -- pushed to the next open one.
-    const transferred = resolveDay('2024-12-30');
-    expect(transferred.winner).toEqual({
-      kind: 'sanctoral',
-      id: 'st-thomas-becket',
-      name: 'St. Thomas of Canterbury, Bishop and Martyr',
-      nameLa: 'Sanctus Thomas Cantuariénsis, Epíscopus et Martyr',
-      rank: 'duplex',
-    });
   });
 
   it('the Christmas Octave commemorations build up day by day as each Comites Christi feast starts its own octave', () => {

@@ -91,11 +91,9 @@ bySeason:
   # them wins outright over the Sunday, which is merely commemorated in
   # return — exactly ordinary-sunday's Duplex+ rule, and the reverse of
   # privileged-sunday's (which would keep the Sunday primary and only nod
-  # to the saint). Dec 29 (St. Thomas Becket, Semiduplex) still transfers
-  # off the Sunday rather than winning, and a day with no saint at all
-  # (e.g. Dec 30) still resolves to the Sunday cleanly — both of those
-  # match ordinary-sunday too, so nothing here actually depended on the
-  # stronger tier.
+  # to the saint). Dec 29 (St. Thomas Becket)
+  # beats it too, and a day with no saint (e.g. Dec 30) resolves to the
+  # Sunday cleanly.
   christmastide: { sunday: ordinary-sunday, feria: privileged-feria-minor }
   epiphanytide: { sunday: ordinary-sunday, feria: ordinary-feria }
   septuagesima: { sunday: privileged-sunday, feria: ordinary-feria }

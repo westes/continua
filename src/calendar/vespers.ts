@@ -85,6 +85,12 @@ function hasFirstVespers(day: LiturgicalDay): boolean {
   return day.winner.kind === 'sanctoral';
 }
 
+/** The three feasts that follow Christmas, Dec 26-28. */
+function isInChristmasOctave(isoDate: string): boolean {
+  const monthDay = isoDate.slice(5);
+  return monthDay >= '12-26' && monthDay <= '12-28';
+}
+
 /** Does this day keep its own Second Vespers regardless of what tomorrow is?
  * `privileged-sunday`, `privileged-feria-major`/`-major-commemorating` (Ash
  * Wednesday, Holy Week: no saint ever beats them by day), and a major fixed
@@ -155,7 +161,9 @@ function keepsOwnSecondVespers(today: LiturgicalDay, tomorrow: LiturgicalDay): b
     );
   }
   if (today.winner.kind === 'sanctoral') {
-    return false;
+    // Stephen, John and Innocents keep their own evening on the Sunday too,
+    // as they do on the octave's weekdays above.
+    return isInChristmasOctave(today.date) && isAtLeast(today.winner.rank, 'duplex-2-classis');
   }
   const threshold = minimumOutrightWinningRank('ordinary-sunday')!;
   return !(tomorrow.winner.kind === 'sanctoral' && isAtLeast(tomorrow.winner.rank, threshold));

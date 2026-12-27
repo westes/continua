@@ -12,7 +12,7 @@
 // relabeling the day's own temporal id so an Ember day's real, distinct
 // proper content (collect, Matins readings) gets found instead of
 // inheriting whatever Sunday governs that week, the same way
-// applyMarianSaturday/applyChristmasOctaveSunday relabel a feria's own id
+// applyMarianSaturday relabels a feria's own id
 // for the same reason.
 import type { Commemoration, DayWinner } from './types';
 import { septemberEmberDayOffset, adventEmberDayOffset, lentEmberDayOffset, pentecostEmberDayOffset } from './temporal';

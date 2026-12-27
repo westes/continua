@@ -1148,8 +1148,21 @@ function temporalCommemorationPart(
         : day.weekday === 'saturday'
           ? 'vespers-versicle-saturday'
           : 'vespers-versicle-sunday-ferial';
-    const versicle = resolveCommon(versicleId);
-    return { kind: 'preces', text: combineCommemorationBundle(antiphon, versicle, collect), label, labelLa };
+    let versicle = resolveCommon(versicleId);
+    let commemorationAntiphon = antiphon;
+    if (hour === 'vespers') {
+      // A day may name its own Vespers texts for when it is only commemorated,
+      // different from those it uses when it holds the office. `-first` is the
+      // evening before; a `name` marks today's own day losing the evening.
+      const first = day.winner.kind === 'sanctoral' && day.winner.vespersFrom === 'firstVespersOfTomorrow' && !commemoration.name;
+      const own = (part: 'antiphon' | 'versicle') =>
+        toResolvedText(getTemporalProper(`vespers-commemoration-${part}-${commemoration.id}${first ? '-first' : ''}`));
+      const ownAntiphon = own('antiphon');
+      const ownVersicle = own('versicle');
+      if (ownAntiphon.status.la !== 'missing') commemorationAntiphon = ownAntiphon;
+      if (ownVersicle.status.la !== 'missing') versicle = ownVersicle;
+    }
+    return { kind: 'preces', text: combineCommemorationBundle(commemorationAntiphon, versicle, collect), label, labelLa };
   }
   if (collect.status.la !== 'missing' || collect.status.en !== 'missing') {
     return { kind: 'preces', text: collect, label, labelLa };

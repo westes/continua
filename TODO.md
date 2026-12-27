@@ -9206,3 +9206,8 @@ The occasion "By the date of death" picks the prayer from the day being read: th
 death, the third, seventh and thirtieth days (the day of death is the first), each
 anniversary, and otherwise the prayer for the departed by name.
 
+### Christmas-octave saints keep their day on the Sunday (2026-12-27)
+
+The override that gave a Sunday on Dec 26-29 the office and moved the saint to Dec 30 is gone.
+Stephen, John, Innocents and Becket keep their day, the Sunday is commemorated, and nothing moves
+to Dec 30. The three Duplex II. classis saints keep their own Vespers on the Sunday too.

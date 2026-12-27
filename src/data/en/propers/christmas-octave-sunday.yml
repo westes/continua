@@ -162,6 +162,28 @@ magnificat-antiphon/~-first:
   text: When the sun shall have risen * from heaven, ye shall see the King of kings proceeding from the Father, as a bridegroom from his chamber.
   status: verified
 
+# The Sunday only commemorated at Vespers (reference engine Tempora/Nat1-0:
+# Ant 3 and Versum 1; `-first` uses Ant 1).
+vespers-commemoration-antiphon:
+  text: 'And Jesus advanced in wisdom * and age, and grace with God and men.'
+  status: verified
+
+vespers-commemoration-antiphon/~-first:
+  text: 'While all things were in quiet silence * and that night was in the midst of her swift course, thine Almighty Word, O Lord, leapt down out of thy Royal Throne.'
+  status: verified
+
+vespers-commemoration-versicle:
+  text: |
+    V. The Word was made flesh, alleluia.
+    R. And dwelt among us, alleluia.
+  status: verified
+
+vespers-commemoration-versicle/~-first:
+  text: |
+    V. The Word was made flesh, alleluia.
+    R. And dwelt among us, alleluia.
+  status: verified
+
 lauds-psalmody:
   groups:
     - psalms:

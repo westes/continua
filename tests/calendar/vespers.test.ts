@@ -18,7 +18,6 @@ describe('resolveEveningDay', () => {
 
   it.each([
     ['2026-12-07', 'immaculate-conception'],
-    ['2026-12-29', 'st-john-apostle'],
     ['2026-12-31', 'circumcision'],
     ['2026-03-24', 'annunciation'],
     ['2027-03-18', 'st-joseph'],
