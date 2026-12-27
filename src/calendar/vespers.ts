@@ -9,7 +9,7 @@
 // best-effort, not sourced from a primary text for this era, expect
 // corrections.
 import type { Commemoration, DayWinner, LiturgicalDay } from './types';
-import { resolveDay, withoutRepeats } from './index';
+import { isChristmastideFeria, resolveDay, withoutRepeats } from './index';
 import { resolveTemporalId } from './temporal-id';
 import { resolveActiveOctave, octaveGoverningPrivilegedDay, type ActiveOctave } from './octaves';
 import { addDays } from './date-math';
@@ -210,7 +210,8 @@ function commemorationOfDisplacedPredecessor(today: LiturgicalDay): Commemoratio
     return undefined;
   }
   const label = temporalLabel(today);
-  return { kind: 'temporal', id: loser.id, name: label.en, nameLa: label.la };
+  const commemoration: Commemoration = { kind: 'temporal', id: loser.id, name: label.en, nameLa: label.la };
+  return isChristmastideFeria(commemoration, today.weekday) ? undefined : commemoration;
 }
 
 /**
@@ -488,10 +489,15 @@ function resolveEveningDayUnfiltered(isoDate: string): LiturgicalDay {
   // closing day, against tomorrow's Sunday at that Sunday's own threshold
   // (engine: Aug 22 octave day of the Assumption keeps Second Vespers over
   // the following Sunday, which is commemorated).
+  const todayFeast = today.winner.kind === 'temporal' ? getTemporalFeastRecord(today.winner.id) : undefined;
+  const todayFeastRank = todayFeast?.firstVespers ? todayFeast.rank : undefined;
+  const tomorrowFeast = tomorrow.winner.kind === 'temporal' ? getTemporalFeastRecord(tomorrow.winner.id) : undefined;
+  const tomorrowFeastRank = tomorrowFeast?.firstVespers ? tomorrowFeast.rank : undefined;
   const todayOctave = governingOctave(today);
   const tomorrowOctave = governingOctave(tomorrow);
   let octaveDecision: boolean | undefined;
-  if (todayOctave && tomorrow.winner.kind !== 'sanctoral') {
+  // A ranked feast with its own First Vespers is not one more octave day.
+  if (todayOctave && tomorrow.winner.kind !== 'sanctoral' && !tomorrowFeastRank) {
     if (tomorrowOctave) {
       octaveDecision = compareFeastClass(todayOctave.wins, tomorrowOctave.wins) >= 0;
     } else if (todayOctave.isClosingDay && tomorrow.weekday === 'sunday') {
@@ -500,10 +506,6 @@ function resolveEveningDayUnfiltered(isoDate: string): LiturgicalDay {
     }
   }
 
-  const todayFeast = today.winner.kind === 'temporal' ? getTemporalFeastRecord(today.winner.id) : undefined;
-  const todayFeastRank = todayFeast?.firstVespers ? todayFeast.rank : undefined;
-  const tomorrowFeast = tomorrow.winner.kind === 'temporal' ? getTemporalFeastRecord(tomorrow.winner.id) : undefined;
-  const tomorrowFeastRank = tomorrowFeast?.firstVespers ? tomorrowFeast.rank : undefined;
   // A Saturday (or any) saint of Duplex or higher keeps Second Vespers over
   // tomorrow's Sunday, which is commemorated -- Monastic 1617 / Tridentine
   // 1906 concurrence (horascommon.pl `concurrence`: a Sunday's First Vespers

@@ -36,7 +36,7 @@ describe('getDayLabel — ordinal temporal label', () => {
     // commemoration never carries a rank parenthetical, only the day's
     // own winner does.
     expect(getDayLabel(resolveDay('2026-05-31')).en).toBe(
-      'The Most Holy Trinity (Double of the II Class) — The Queenship of the Blessed Virgin Mary',
+      'The Most Holy Trinity (Double of the II Class) — The 1st Sunday after Pentecost — The Queenship of the Blessed Virgin Mary — Octave of Pentecost',
     );
     // St. Vincent Ferrer is only Duplex, below the Easter-octave backlog's
     // duplex-majus floor (calendar/index.ts's `EASTER_OCTAVE_BACKLOG_FLOOR`)
@@ -55,7 +55,7 @@ describe('getDayLabel — ordinal temporal label', () => {
     // so this is real Latin throughout — the rank label ("Duplex II.
     // Classis") was already real Latin before this.
     expect(getDayLabel(resolveDay('2026-05-31')).la).toBe(
-      'Sanctíssima Trínitas (Duplex II. Classis) — Beáta María Virgo Regína',
+      'Sanctíssima Trínitas (Duplex II. Classis) — Domínica I post Pentecósten — Beáta María Virgo Regína — In Octáva Pentecóstes',
     );
     expect(getDayLabel(resolveDay('2026-04-05')).la).toBe(
       'Pascha (Duplex I. Classis) — Sanctus Vincéntius Ferrérius, Présbyter (omíssa hoc anno)',
@@ -276,14 +276,15 @@ describe('getDayLabel — active octave', () => {
     // Duplex II Class, its own live-verified rank, not the earlier
     // (never-verified) "Duplex I Class" placeholder this test used to
     // assert.
-    expect(getDayLabel(resolveDay('2030-06-16')).en).toBe('The Most Holy Trinity (Double of the II Class)');
+    expect(getDayLabel(resolveDay('2030-06-16')).en).toBe('The Most Holy Trinity (Double of the II Class) — The 1st Sunday after Pentecost — Octave of Pentecost');
   });
 
-  it("a temporal day with real standing of its own (not ordinary-feria) never shows an octave name at all, even with one active -- live-verified counterexample: the Christmas Octave's own stack (Dec 30) titles itself off the Sunday, never any of the four octaves layered on top of it", () => {
+  it("a day keeping its temporal title still lists every octave it commemorates (Dec 30: the four Christmas octaves)", () => {
     const day = resolveDay('2033-12-30');
     expect(day.temporalCategory).toBe('privileged-feria-minor');
-    expect(getDayLabel(day).en).not.toContain('Octave');
-    expect(getDayLabel(day).en).toBe('Friday in Christmastide (Feria)');
+    const [title, ...commemorated] = getDayLabel(day).en!.split(' — ');
+    expect(title).toBe('Friday in Christmastide (Feria)');
+    expect(commemorated).toHaveLength(4);
   });
 
   it("picks St. Lawrence's own elevated closing day (Aug 17) over the Assumption's ordinary day 3, both duplex now that Assumption's octave is strengthened, via the closing-day tie-break", () => {

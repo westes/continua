@@ -99,6 +99,14 @@ const EMBER_DAY_NAMES: Record<string, Bi> = {
   'ember-pentecost-saturday': bi('Ember Saturday in Pentecost', 'Sábbato Quáttuor Témporum Pentecóstes'),
 };
 
+/** The Sunday Trinity displaces. Its id is the week's, so the ordinary
+ * labels would call it "Trinity Sunday" when it is commemorated that day. */
+export function displacedSundayLabel(id: string, weekday: Weekday): Bi | undefined {
+  return id === 'post-pentecost-01' && weekday === 'sunday'
+    ? bi('The 1st Sunday after Pentecost', 'Domínica I post Pentecósten')
+    : undefined;
+}
+
 export function emberDayLabel(id: string): Bi | undefined {
   return EMBER_DAY_NAMES[id];
 }
@@ -592,17 +600,10 @@ const CROSS_DAY_VESPERS_LABELS: Record<'today' | 'tomorrow', Bi> = {
  *   `applyEpiphany6Commemoration`'s fixed `post-epiphany-6` don't get
  *   mistaken for it. Rendered via `anchorDayName`/`temporalLabel`, the
  *   same machinery a primary temporal label uses, minus the rank.
- * - `octave`: every active octave other than `excludeOctaveId` (the
- *   octave already serving as the day's own headline, if any) — only
- *   when `showOctaves` is true. Live-verified this is *not* simply "is an
- *   octave active": on a Sunday or privileged feria a saint won outright
- *   against, an unrelated active octave isn't commemorated at all (Aug
- *   16's St. Joachim names only the Sunday, not St. Lawrence's/the
- *   Assumption's octaves, even though both are technically active) —
- *   octaves are only shown on `ordinary-feria` (no real standing of its
- *   own to prefer instead) or when the octave itself is governing the
- *   headline. Rendered via `octaveCommemorationLabel` — the "Octave of X
- *   (Nth Day)" phrasing, no rank.
+ * - `octave`: every commemorated octave other than `excludeOctaveId` (the
+ *   octave already serving as the day's own headline, if any). What the
+ *   hours say, the heading lists (user, 2026-12-09 and 2026-12-27),
+ *   including the Christmas octaves the reference engine leaves unnamed.
  */
 /** Sort key alongside each rendered `Bi`, so the merged list below can be
  * ordered "most recent date first" (see commemoration-order.ts) across
@@ -616,10 +617,10 @@ interface CommemorationItem {
 
 function collectCommemorations(
   day: LiturgicalDay,
-  opts: { showOctaves: boolean; excludeOctaveId?: string; includeTemporal?: boolean },
+  opts: { excludeOctaveId?: string } = {},
 ): Bi[] {
   const temporalId = resolveTemporalId(day.date);
-  const activeOctaves = opts.showOctaves ? activeOctavesFor(day.date) : [];
+  const activeOctaves = activeOctavesFor(day.date);
   const items: CommemorationItem[] = [];
   for (const c of day.commemorations) {
     if (c.kind === 'sanctoral') {
@@ -639,7 +640,7 @@ function collectCommemorations(
       } else {
         items.push({ c, bi: name });
       }
-    } else if (c.kind === 'temporal' && opts.includeTemporal) {
+    } else if (c.kind === 'temporal') {
       // `c.id === temporalId` (the plain governing weekday, e.g. "Saturday
       // in the 15th week after Trinity") is deliberately never shown here:
       // this function only ever runs to list *secondary* identities
@@ -682,7 +683,7 @@ function collectCommemorations(
           items.push({ c, bi: biName(feast.name, feast.nameLa) });
         }
       } else if (day.weekday === 'sunday') {
-        items.push({ c, bi: temporalLabel(day) });
+        items.push({ c, bi: displacedSundayLabel(c.id, day.weekday) ?? temporalLabel(day) });
       } else if (day.season === 'advent') {
         // An Advent feria shares its Sunday's temporal id (there is no
         // separate id per weekday), so `c.id === temporalId` here does not
@@ -700,7 +701,7 @@ function collectCommemorations(
         // carries its own real bilingual label for exactly this reason.
         items.push({ c, bi: biName(c.name, c.nameLa) });
       }
-    } else if (c.kind === 'octave' && opts.showOctaves && c.id !== opts.excludeOctaveId) {
+    } else if (c.kind === 'octave' && c.id !== opts.excludeOctaveId) {
       const octave = activeOctaves.find((a) => a.id === c.id);
       items.push({ c, bi: octave ? octaveCommemorationLabel(octave) : biName(c.name, c.nameLa) });
     }
@@ -845,15 +846,7 @@ function withTransferNote(day: LiturgicalDay, items: Bi[]): Bi[] {
  */
 export function getDayLabelItems(day: LiturgicalDay): Bi[] {
   if (day.winner.kind === 'sanctoral') {
-    // A commemorated octave is always listed (user, 2026-12-09, including
-    // on Sundays: Aug 16, 2026, St. Joachim names the Lawrence and Assumption
-    // octaves too). The earlier `ordinary-feria`-only gate hid the
-    // Immaculate Conception octave on Dec 10 and Dec 14, 2026 although its
-    // commemoration is said at Lauds and Vespers.
-    const commemorations = collectCommemorations(day, {
-      showOctaves: true,
-      includeTemporal: true,
-    });
+    const commemorations = collectCommemorations(day);
     const rank = formatRank(day.winner.rank);
     const winnerName = biName(day.winner.name, day.winner.nameLa);
     const winner = day.winner.transferredFrom
@@ -873,10 +866,7 @@ export function getDayLabelItems(day: LiturgicalDay): Bi[] {
     const primary = namedFeast.rank
       ? bi(`${name.en} (${formatRank(namedFeast.rank).en})`, `${name.la} (${formatRank(namedFeast.rank).la})`)
       : name;
-    // A named movable feast over a Lenten feria (the Passion feasts, which
-    // carry `firstVespers`) names the feria it displaces, as a saint winning
-    // over a feria does.
-    const commemorations = collectCommemorations(day, { showOctaves: false, includeTemporal: namedFeast.firstVespers === true });
+    const commemorations = collectCommemorations(day);
     return withTransferNote(day, [primary, ...commemorations]);
   }
 
@@ -889,7 +879,7 @@ export function getDayLabelItems(day: LiturgicalDay): Bi[] {
   // what's actually being celebrated even when a lesser saint rides along.
   const anchorName = anchorDayName(day);
   if (anchorName) {
-    const commemorations = collectCommemorations(day, { showOctaves: false });
+    const commemorations = collectCommemorations(day);
     return withTransferNote(day, [anchorName, ...commemorations]);
   }
 
@@ -931,7 +921,7 @@ export function getDayLabelItems(day: LiturgicalDay): Bi[] {
   // Pentecost (Nth Day)" label, never the Ember day's own real identity
   // -- found live 2026-09-19 alongside the office-content version of the
   // same bug. The Octave itself still rides along as a commemoration via
-  // `showOctaves` in the fallback branch below, same as every other
+  // the fallback branch below, same as every other
   // active-but-not-governing octave.
   const winnerIsPentecostEmber = day.winner.kind === 'temporal' && day.winner.id.startsWith('ember-pentecost-');
   const activeOctave = winnerIsPentecostEmber
@@ -940,7 +930,7 @@ export function getDayLabelItems(day: LiturgicalDay): Bi[] {
       ? resolveActiveOctave(day.date)
       : octaveGoverningPrivilegedDay(day);
   if (activeOctave) {
-    const commemorations = collectCommemorations(day, { showOctaves: true, excludeOctaveId: activeOctave.id });
+    const commemorations = collectCommemorations(day, { excludeOctaveId: activeOctave.id });
     const primary = octaveLabel(activeOctave);
     return withTransferNote(day, [primary, ...commemorations]);
   }
@@ -948,14 +938,8 @@ export function getDayLabelItems(day: LiturgicalDay): Bi[] {
   const temporalRank = TEMPORAL_CATEGORY_RANK_LABELS[day.temporalCategory];
   const label = (day.winner.kind === 'temporal' ? emberDayLabel(day.winner.id) : undefined) ?? temporalLabel(day);
   const temporal = bi(`${label.en} (${temporalRank.en})`, `${label.la} (${temporalRank.la})`);
-  // An active-but-not-governing octave (a mere mid-octave day within an
-  // otherwise ordinary Sunday, e.g. — see octaveGoverningPrivilegedDay's
-  // 2026-09-13 carve-out) still rides along as a commemoration here, same
-  // as every other headline branch above — except during christmastide,
-  // where the Christmas Octave's own stacked octaves are deliberately
-  // never named at all, even as a commemoration (see the governing-octave
-  // branch's own doc comment for why).
-  const commemorations = collectCommemorations(day, { showOctaves: day.season !== 'christmastide' });
+  // An active-but-not-governing octave still rides along as a commemoration.
+  const commemorations = collectCommemorations(day);
   return withTransferNote(day, [temporal, ...commemorations]);
 }
 

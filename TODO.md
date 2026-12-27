@@ -9219,3 +9219,11 @@ commemorated Advent or Lenten day takes the season's versicle; on Dec 17-23 a
 feria commemorated at Vespers takes "Rorate" as its antiphon, the O Antiphon
 keeping the Magnificat. Dec 18 is now the Expectation of the BVM (Duplex
 majus), on the Annunciation's texts with "O Virgo virginum" at the Benedictus.
+
+### Heading lists what the hours commemorate, at Christmastide (2026-12-27)
+
+A Christmastide weekday is no longer commemorated as a feria; the heading lists every commemorated octave; the Jan 3/4 octave day no longer commemorates itself.
+
+### Trinity Sunday and the Sunday it displaces (2027 dates checked, 2026-12-27)
+
+The 1st Sunday after Pentecost has its own collect and antiphons (they held Trinity's), is named in the heading and the hours, and Trinity now has both its Vespers. The heading also names the Sunday under other named feasts (Christ the King).

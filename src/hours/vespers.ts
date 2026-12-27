@@ -245,7 +245,7 @@ function resolvePart(part: HourPart, day: LiturgicalDay, weekday: Weekday, varia
       return [{ kind: 'preces', text: resolveCommon(id) }];
     }
     case 'day-collects':
-      return getDayCollects(day, 'vespers');
+      return getDayCollects(day, 'vespers', variant);
     case 'suffrages':
       return resolveDayRubrics(day).suffrages ? resolveSuffrages(day, part.omitOnDouble, 'vespers') : [];
     case 'preces': {

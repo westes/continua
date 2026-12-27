@@ -1,4 +1,4 @@
-import type { Commemoration, DayWinner, FeastClass, LiturgicalDay, SanctoralIdentity, TemporalCategory } from './types';
+import type { Commemoration, DayWinner, FeastClass, LiturgicalDay, SanctoralIdentity, TemporalCategory, Weekday } from './types';
 import { weekdayOf } from './weekday';
 import { resolveSeason, resolveTemporalCategory, easterOffsetOf } from './temporal';
 import { resolveTemporalId } from './temporal-id';
@@ -217,6 +217,17 @@ export function withoutRepeats(list: Commemoration[]): Commemoration[] {
   });
 }
 
+/**
+ * `christmas-octave-sunday` is the temporal id of every Christmastide day, but
+ * only the Sunday is a day worth commemorating: on a weekday it would say the
+ * Sunday's collect as a feria's, beside the Octave of Christmas which already
+ * covers the day (user, 2026-12-26). `weekday` is that of the day the entry
+ * stands for, not of the evening it is said on.
+ */
+export function isChristmastideFeria(c: Commemoration, weekday: Weekday): boolean {
+  return c.kind === 'temporal' && c.id === 'christmas-octave-sunday' && weekday !== 'sunday';
+}
+
 export function resolveDay(isoDate: string): LiturgicalDay {
   const weekday = weekdayOf(isoDate);
   const season = resolveSeason(isoDate);
@@ -276,7 +287,7 @@ export function resolveDay(isoDate: string): LiturgicalDay {
   const landsSomewhere = !(isoOffset >= -7 && isoOffset <= 7 && result.transfer && !isAtLeast(result.transfer.candidate.rank, EASTER_OCTAVE_BACKLOG_FLOOR));
   const transferredAway = result.transfer ? { candidate: result.transfer.candidate, landed: landsSomewhere } : undefined;
 
-  return { date: isoDate, weekday, season, temporalCategory, winner, commemorations: withoutRepeats(commemorations), transferredAway };
+  return { date: isoDate, weekday, season, temporalCategory, winner, commemorations: withoutRepeats(commemorations).filter((c) => !isChristmastideFeria(c, weekday)), transferredAway };
 }
 
 /**

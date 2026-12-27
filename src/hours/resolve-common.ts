@@ -12,7 +12,7 @@ import { ensureSingleAlleluia } from './paschal-alleluia';
 import { resolveTemporalId } from '../calendar/temporal-id';
 import { sortCommemorations } from '../calendar/commemoration-order';
 import { isInTriduum, easterOffsetOf } from '../calendar/temporal';
-import { temporalLabel, emberDayLabel, biName } from '../calendar/day-label';
+import { temporalLabel, emberDayLabel, displacedSundayLabel, biName } from '../calendar/day-label';
 import { splitAntiphon, isDoubleOrHigher } from './antiphon';
 import { getLaudsPsalmodyOverride } from './lauds-psalmody-overrides';
 import vespersMagnificatAntiphonsData from '../data/hours/vespers-magnificat-antiphons.yml';
@@ -1117,6 +1117,7 @@ function temporalCommemorationPart(
   commemoration: Extract<Commemoration, { kind: 'temporal' }>,
   day: LiturgicalDay,
   hour: 'lauds' | 'vespers',
+  variant: VespersVariant | undefined,
 ): ResolvedPart {
   // `commemoration.name` (set by calendar/vespers.ts) means this
   // commemoration's own date differs from `day`'s — `temporalLabel(day)`
@@ -1136,7 +1137,7 @@ function temporalCommemorationPart(
   // Ember Friday outright showed two identically-labeled commemorations).
   const emberName = emberDayLabel(commemoration.id);
   const namedFeast = emberName ? undefined : getTemporalFeastRecord(commemoration.id);
-  const idLabel = emberName ?? (namedFeast ? biName(namedFeast.name, namedFeast.nameLa) : undefined) ?? temporalLabel(day);
+  const idLabel = emberName ?? displacedSundayLabel(commemoration.id, day.weekday) ?? (namedFeast ? biName(namedFeast.name, namedFeast.nameLa) : undefined) ?? temporalLabel(day);
   const label = commemorationLabel(commemoration.name ?? idLabel.en ?? '');
   const labelLa = commemorationLabelLa(commemoration.nameLa ?? idLabel.la);
   const collect = toResolvedText(getTemporalProper(`collect-${commemoration.id}`));
@@ -1170,7 +1171,7 @@ function temporalCommemorationPart(
       // A day may name its own Vespers texts for when it is only commemorated,
       // different from those it uses when it holds the office. `-first` is the
       // evening before; a `name` marks today's own day losing the evening.
-      const first = day.winner.kind === 'sanctoral' && day.winner.vespersFrom === 'firstVespersOfTomorrow' && !commemoration.name;
+      const first = variant === 'first' && !commemoration.name;
       const own = (part: 'antiphon' | 'versicle') =>
         toResolvedText(getTemporalProper(`vespers-commemoration-${part}-${commemoration.id}${first ? '-first' : ''}`));
       const ownAntiphon = own('antiphon');
@@ -1219,7 +1220,7 @@ function temporalCommemorationPart(
  * octave is skipped and every active one renders here — the only place
  * those four octaves' real "Commemoratio Octavæ ..." content surfaces.
  */
-export function getDayCollects(day: LiturgicalDay, hour: 'lauds' | 'vespers'): ResolvedPart[] {
+export function getDayCollects(day: LiturgicalDay, hour: 'lauds' | 'vespers', variant?: VespersVariant): ResolvedPart[] {
   const parts: ResolvedPart[] = [{ kind: 'prayer', text: getDayCollect(day, hour) }];
   // Mirrors resolveOfficeWinner's own gate: an octave only actually
   // supplied the primary collect when the day's winner itself wasn't a
@@ -1233,12 +1234,14 @@ export function getDayCollects(day: LiturgicalDay, hour: 'lauds' | 'vespers'): R
   // 10, 12, 14) hand the office to the octave too, so it must not also
   // be commemorated.
   const substitutedOctaveId =
-    day.winner.kind !== 'sanctoral' && !ALWAYS_OVERRIDE_TEMPORAL_IDS.has(day.winner.id)
+    day.winner.kind !== 'sanctoral' &&
+    // The second test is Jan 3/4: an always-override id that still yields to the octave day.
+    (!ALWAYS_OVERRIDE_TEMPORAL_IDS.has(day.winner.id) || resolveOfficeWinner(day) !== day.winner)
       ? (day.temporalCategory === 'ordinary-feria' ? resolveActiveOctave(day.date) : octaveGoverningPrivilegedDay(day))?.id
       : undefined;
   for (const commemoration of sortCommemorations(day, day.commemorations)) {
     if (commemoration.kind === 'temporal') {
-      parts.push(temporalCommemorationPart(commemoration, day, hour));
+      parts.push(temporalCommemorationPart(commemoration, day, hour, variant));
     } else if (commemoration.kind === 'sanctoral') {
       parts.push(sanctoralCommemorationPart(commemoration, day, hour));
     } else if (commemoration.kind === 'octave' && commemoration.id !== substitutedOctaveId) {
