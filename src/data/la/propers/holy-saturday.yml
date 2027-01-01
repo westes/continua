@@ -58,3 +58,48 @@ benedictus-antiphon:
 magnificat-antiphon/~-vespers:
   text: Véspere autem sábbati, * quæ lucéscit in prima sábbati, venit María Magdaléne et áltera María vidére sepúlcrum, allelúia.
   status: verified
+
+# Matins psalmody: engine render, Monastic Tridentinum 1617.
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 4
+        antiphon: 'In pace * in idípsum, dórmiam et requiéscam.'
+      - psalms:
+          - 14
+        antiphon: 'Habitábit * in tabernáculo tuo, requiéscet in monte sancto tuo.'
+      - psalms:
+          - 15
+        antiphon: 'Caro mea * requiéscet in spe.'
+    versicle:
+      v: 'In pace in idípsum.'
+      r: 'Dórmiam et requiéscam.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 23
+        antiphon: 'Elevámini, * portæ æternáles, et introíbit Rex glóriæ.'
+      - psalms:
+          - 26
+        antiphon: 'Credo vidére * bona Dómini in terra vivéntium.'
+      - psalms:
+          - 29
+        antiphon: 'Dómine, * abstraxísti ab ínferis ánimam meam.'
+    versicle:
+      v: 'Destrúxit quidem claustra inférni, et subvértit poténtias diáboli.'
+      r: 'Et resúscita me, et retríbuam eis.'
+  nocturn3:
+    groups:
+      - psalms:
+          - 53
+        antiphon: 'Deus ádjuvat me, * et Dóminus suscéptor est ánimæ meæ.'
+      - psalms:
+          - 75
+        antiphon: 'In pace * factus est locus ejus, et in Sion habitátio ejus.'
+      - psalms:
+          - 87
+        antiphon: 'Factus sum * sicut homo sine adjutório, inter mórtuos liber.'
+    versicle:
+      v: 'In pace factus est locus ejus.'
+      r: 'Et in Sion habitátio ejus.'

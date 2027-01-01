@@ -1351,8 +1351,12 @@ export function resolveOrdo(date: string, votive = false): ResolvedOrdo {
   // pre-Lenten Passion feasts) keeps three nocturns, with its own authored Matins
   // psalmody where there is one (the matins-psalmody section of data/<lang>/propers/,
   // or its `officeFrom`'s); every other temporal feast stays as it was.
+  // Only on the feast itself, not on the later days of its octave, which
+  // borrow it as the office winner. Pentecost's runs Sunday to Tuesday: from
+  // Ember Wednesday the reference engine goes back to the ferial form.
+  const isFeastDay = winner.id === day.winner.id && (winner.id !== 'pentecost-sunday' || ['sunday', 'monday', 'tuesday'].includes(day.weekday));
   const temporalMatinsSource =
-    winner.kind === 'temporal'
+    winner.kind === 'temporal' && isFeastDay
       ? (getMatinsSaintOverride(winner.id) ??
           (getTemporalFeastRecord(winner.id)?.firstVespers ? getMatinsPsalmodyOverride(sharedOfficeId(winner.id)) : undefined))
       : undefined;
@@ -1411,7 +1415,14 @@ export function resolveOrdo(date: string, votive = false): ResolvedOrdo {
   // Sunday's); below that, the Sunday's psalm numbers carrying the Common's
   // antiphon text (psalmody follows rank, antiphon content does not).
   const sundaySanctoral = day.weekday === 'sunday' && winner.kind === 'sanctoral';
-  const sundaySanctoralProperOverride = sundaySanctoral && !borrowedWeakOctaveWinner ? getMatinsSaintOverride(winner.id) : undefined;
+  // A temporal feast with its own proper psalmody (Christmas, the
+  // Circumcision) keeps it on a Sunday too.
+  const sundaySanctoralProperOverride =
+    sundaySanctoral && !borrowedWeakOctaveWinner
+      ? getMatinsSaintOverride(winner.id)
+      : day.weekday === 'sunday'
+        ? temporalMatinsSource
+        : undefined;
   const sundaySanctoralCommon = sundaySanctoral && !sundaySanctoralProperOverride ? getMatinsCommonOverride(winner.id) : undefined;
   const sundayCommonWholeScheme =
     sundaySanctoralCommon !== undefined && effectiveRank !== undefined && isAtLeast(effectiveRank, 'duplex-majus') ? sundaySanctoralCommon : undefined;

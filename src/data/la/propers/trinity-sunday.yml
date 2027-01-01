@@ -320,3 +320,70 @@ nocturn-readings:
 matins-invitatory:
   text: "Deum verum, unum in Trinitáte, et Trinitátem in Unitáte, * Veníte, adorémus."
   status: verified
+
+# Matins psalmody: engine render, Monastic Tridentinum 1617.
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 8
+        antiphon: 'Adésto, unus Deus * omnípotens, Pater, Fílius, et Spíritus Sanctus.'
+      - psalms:
+          - 18
+        antiphon: 'Te unum * in substántia, Trinitátem in persónis confitémur.'
+      - psalms:
+          - 23
+        antiphon: 'Te semper idem * esse, vívere, et intellégere profitémur.'
+      - psalms:
+          - 28
+        antiphon: 'Te invocámus, * te laudámus, te adorámus, o beáta Trínitas.'
+      - psalms:
+          - 32
+        antiphon: 'Spes nostra, * salus nostra, honor noster, o beáta Trínitas.'
+      - psalms:
+          - 45
+        antiphon: 'Líbera nos, * salva nos, vivífica nos, o beáta Trínitas.'
+    versicle:
+      v: 'Benedicámus Patrem et Fílium cum Sancto Spíritu.'
+      r: 'Laudémus et superexaltémus eum in sǽcula.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 46
+        antiphon: 'Cáritas * Pater est, grátia Fílius, communicátio Spíritus Sanctus, o beáta Trínitas.'
+      - psalms:
+          - 47
+        antiphon: 'Verax est * Pater, véritas Fílius, véritas Spíritus Sanctus, o beáta Trínitas.'
+      - psalms:
+          - 71
+        antiphon: 'Pater, * et Fílius, et Spíritus Sanctus una substántia est, o beáta Trínitas.'
+      - psalms:
+          - 95
+        antiphon: 'Glória * et honor Deo in unitáte Trinitátis, Patri et Fílio cum Sancto Spíritu, in sempitérna sǽcula.'
+      - psalms:
+          - 96
+        antiphon: 'In Patre * manet ætérnitas, in Fílio æquálitas, in Spíritu Sancto æternitátis æqualitatísque connéxio.'
+      - psalms:
+          - 97
+        antiphon: 'Sanctus, * Sanctus, Sanctus, Dóminus Deus omnípotens, qui erat, et qui est, et qui ventúrus est.'
+    versicle:
+      v: 'Benedíctus es, Dómine, in firmaménto cæli.'
+      r: 'Et laudábilis et gloriósus in sǽcula.'
+  nocturn3:
+    antiphon: 'Laus Deo Patri, * parilíque Proli et tibi, Sancte, stúdio perénni, Spíritus, nostro résonet ab ore omne per ævum.'
+    canticles:
+      - refs:
+          - book: isa
+            chapter: 33
+            verses: 2-10
+      - refs:
+          - book: isa
+            chapter: 33
+            verses: 13-18
+      - refs:
+          - book: sir
+            chapter: 36
+            verses: 14-19
+    versicle:
+      v: 'Verbo Dómini cæli firmáti sunt.'
+      r: 'Et Spíritu oris ejus omnis virtus eórum.'

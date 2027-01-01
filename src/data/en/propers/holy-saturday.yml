@@ -22,3 +22,48 @@ benedictus-antiphon:
 magnificat-antiphon/~-vespers:
   text: And in the end of the sabbath, * when it began to dawn towards the first day of the week, came Mary Magdalen and the other Mary, to see the sepulchre, alleluia.
   status: verified
+
+# Matins psalmody: engine render, Monastic Tridentinum 1617.
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 4
+        antiphon: 'I will both lay me down in peace, * and sleep.'
+      - psalms:
+          - 14
+        antiphon: 'He shall abide in thy tabernacle: * he shall dwell in thy holy hill.'
+      - psalms:
+          - 15
+        antiphon: 'My flesh * shall rest in hope.'
+    versicle:
+      v: 'I will both lay me down in peace.'
+      r: 'And sleep.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 23
+        antiphon: 'Be ye lift up, * ye everlasting doors, and the King of glory shall come in.'
+      - psalms:
+          - 26
+        antiphon: 'I believe that I shall yet see * the goodness of the Lord in the land of the living.'
+      - psalms:
+          - 29
+        antiphon: 'O Lord, * Thou hast brought up my soul from the grave.'
+    versicle:
+      v: 'But Thou, O Lord, be merciful unto me.'
+      r: 'And raise me up; and I will requite them.'
+  nocturn3:
+    groups:
+      - psalms:
+          - 53
+        antiphon: 'God is my helper, * and the Lord upholdeth my soul.'
+      - psalms:
+          - 75
+        antiphon: 'His place is in peace * and His dwelling-place in Zion.'
+      - psalms:
+          - 87
+        antiphon: 'I am as a man that hath no strength, * lying nerveless among the dead.'
+    versicle:
+      v: 'His place is in peace.'
+      r: 'And His dwelling-place in Zion.'

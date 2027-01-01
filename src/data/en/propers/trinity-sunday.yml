@@ -225,3 +225,70 @@ nocturn-readings:
 matins-invitatory:
   text: "The True God is Unity in Trinity, and Trinity in Unity. * O come, let us worship."
   status: verified
+
+# Matins psalmody: engine render, Monastic Tridentinum 1617.
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 8
+        antiphon: 'Be present, * O One Almighty God, Father, Son, and Holy Ghost.'
+      - psalms:
+          - 18
+        antiphon: 'We acknowledge that Thou art One in Being, * and Three in Persons.'
+      - psalms:
+          - 23
+        antiphon: 'We testify that thy Being, * thy Life, and thine Understanding are One and eternally unchangeable.'
+      - psalms:
+          - 28
+        antiphon: 'Upon thee do we call, * thee do we praise, thee do we worship, O Blessed Trinity.'
+      - psalms:
+          - 32
+        antiphon: 'Thou art our Hope, * Thou art our Salvation, Thou art our glory, O Blessed Trinity.'
+      - psalms:
+          - 45
+        antiphon: 'Be Thou our Deliverer, * our Saviour, our Life-giver, O Blessed Trinity.'
+    versicle:
+      v: 'Bless we the Father, and the Son, and the Holy Ghost.'
+      r: 'Let us praise Him and exalt Him above all for ever.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 46
+        antiphon: 'The Father is Love; * the Son is Grace; the Holy Ghost is Communion. Blessed be the Trinity.'
+      - psalms:
+          - 47
+        antiphon: 'The Father is Truth; * the Son is Truth; the Holy Ghost is Truth. Blessed be the Trinity.'
+      - psalms:
+          - 71
+        antiphon: 'The Being of the Father, * and of the Son, and of the Holy Ghost, is one. Blessed be the Trinity.'
+      - psalms:
+          - 95
+        antiphon: 'Glory and honour to God in the unity of the Trinity, * Father and Son with the Holy Ghost, forever and ever.'
+      - psalms:
+          - 96
+        antiphon: 'The Father is eternal, * the son is equal, and the Holy Spirit binds them together in eternity and equality.'
+      - psalms:
+          - 97
+        antiphon: 'Holy, * holy, holy, Lord God Almighty, who was, and who is, and who is to come.'
+    versicle:
+      v: 'Blessed art Thou, O Lord, in the firmament of heaven.'
+      r: 'And above all to be praised and glorified for ever.'
+  nocturn3:
+    antiphon: 'Praise be to God the Father, * and to his co-equal Son, and to you, O Holy Ghost: with perpetual delight may it resound from our lips forever.'
+    canticles:
+      - refs:
+          - book: isa
+            chapter: 33
+            verses: 2-10
+      - refs:
+          - book: isa
+            chapter: 33
+            verses: 13-18
+      - refs:
+          - book: sir
+            chapter: 36
+            verses: 14-19
+    versicle:
+      v: 'By the Word of the Lord were the heavens made.'
+      r: 'And all the host of them by the Breath of His mouth.'

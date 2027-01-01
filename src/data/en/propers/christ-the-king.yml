@@ -268,3 +268,70 @@ nocturn-readings:
         V. All the families of the nations shall bow down before him; for dominion is the Lord's.
         R. And he shall reign for ever and ever.
       status: verified
+
+# Matins psalmody: engine render, Monastic 1963 (the feast is not in 1617).
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 2
+        antiphon: 'I have been set up as King by Him on Sion, * His holy mountain, proclaiming His decree.'
+      - psalms:
+          - 8
+        antiphon: 'Thou hast crowned him with glory and honor, * O Lord, putting all things under His feet.'
+      - psalms:
+          - 23
+        antiphon: 'Reach up you ancient portals, * that the King of glory may come in.'
+      - psalms:
+          - 28
+        antiphon: 'The Lord is enthroned as King forever; * may the Lord bless his people with peace.'
+      - psalms:
+          - 44
+        antiphon: 'A tempered rod is thy royal scepter; * therefore shall nations praise thee forever and ever.'
+      - psalms:
+          - 46
+        antiphon: 'Sing praise to our King sing praise; * for he is the great King over all earth.'
+    versicle:
+      v: 'Given to me is all power.'
+      r: 'In heaven and in earth.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 47
+        antiphon: 'This is God, * our God unto eternity, and for ever and ever: he shall rule us for evermore.'
+      - psalms:
+          - 71
+        antiphon: 'In Him shall all the tribes of the earth be blessed; * all the nations shall proclaim His greatness.'
+      - psalms:
+          - 95
+        antiphon: 'Say ye among the Gentiles, * the Lord hath reigned, He shall judge the world with justice, and the people with his truth.'
+      - psalms:
+          - 96
+        antiphon: 'The Lord hath reigned, * let the earth rejoice: let many islands be glad.'
+      - psalms:
+          - 97
+        antiphon: 'Make a joyful noise before the Lord our king: * because he cometh to judge the earth.'
+      - psalms:
+          - 98
+        antiphon: 'Exalt ye the Lord our God, * and adore at his holy mountain: for the Lord our God is holy.'
+    versicle:
+      v: 'Bring ye to the Lord, O ye families of the nations.'
+      r: 'Bring ye to the Lord glory and empire.'
+  nocturn3:
+    antiphon: 'Christ is given all principality and the honour of the kingdom: * all peoples and tribes and languages will serve him forever.'
+    canticles:
+      - refs:
+          - book: 1par
+            chapter: 29
+            verses: 10-13
+      - refs:
+          - book: 1reg
+            chapter: 2
+            verses: 1-8
+      - refs:
+          - book: 1reg
+            chapter: 2
+            verses: 9-16
+    versicle:
+      v: 'They shall adore him: all kings of the earth.'
+      r: 'All nations shall serve him.'

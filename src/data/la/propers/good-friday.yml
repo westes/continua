@@ -73,3 +73,48 @@ vespers-psalmody:
     - psalms:
         - 141
       antiphon: Considerábam * ad déxteram, et vidébam, et non erat qui cognósceret me.
+
+# Matins psalmody: engine render, Monastic Tridentinum 1617.
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 2
+        antiphon: 'Astitérunt reges terræ, * et príncipes convenérunt in unum, advérsus Dóminum, et advérsus Christum ejus.'
+      - psalms:
+          - 21
+        antiphon: 'Divisérunt sibi * vestiménta mea, et super vestem meam misérunt sortem.'
+      - psalms:
+          - 26
+        antiphon: 'Insurrexérunt in me * testes iníqui, et mentíta est iníquitas sibi.'
+    versicle:
+      v: 'Divisérunt sibi vestiménta mea.'
+      r: 'Et super vestem meam misérunt sortem.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 37
+        antiphon: 'Vim faciébant, * qui quærébant ánimam meam.'
+      - psalms:
+          - 39
+        antiphon: 'Confundántur * et revereántur, qui quærunt ánimam meam, ut áuferant eam.'
+      - psalms:
+          - 53
+        antiphon: 'Aliéni * insurrexérunt in me, et fortes quæsiérunt ánimam meam.'
+    versicle:
+      v: 'Insurrexérunt in me testes iníqui.'
+      r: 'Et mentíta est iníquitas sibi.'
+  nocturn3:
+    groups:
+      - psalms:
+          - 58
+        antiphon: 'Ab insurgéntibus in me * líbera me, Dómine, quia occupavérunt ánimam meam.'
+      - psalms:
+          - 87
+        antiphon: 'Longe fecísti * notos meos a me: tráditus sum, et non egrediébar.'
+      - psalms:
+          - 93
+        antiphon: 'Captábunt * in ánimam justi, et sánguinem innocéntem condemnábunt.'
+    versicle:
+      v: 'Locúti sunt advérsum me lingua dolósa.'
+      r: 'Et sermónibus ódii circumdedérunt me, et expugnavérunt me gratis.'

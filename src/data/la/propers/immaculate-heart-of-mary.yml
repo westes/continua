@@ -327,3 +327,74 @@ nocturn-readings:
 
         Quam bene nobis erit sub præsídio tantæ Matris? Quis nos detráhere audébit de sinu ejus? Quæ nos tentátio superáre póterit, confidéntes in patrocínio Matris Dei et nostræ? neque nos primi érimus in tanti consecutióne benefícii. Multi nos præcessérunt; multi, inquam, ad singuláre et plane matérnum patrocínium tantæ Vírginis accessérunt, et nemo confúsus aut tristis dimíssus est, sed omnes hílares et gaudéntes, freti patrocínio tantæ Matris.
       status: verified
+
+# The feast's nine antiphons are the monastic Common of Our Lady's; its 47, 84,
+# 98 and canticles complete the monastic twelve.
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 8
+        antiphon: Benedícta tu * in muliéribus, et benedíctus fructus ventris tui.
+      - psalms:
+          - 18
+        antiphon: Sicut myrrha * elécta, odórem dedísti suavitátis, sancta Dei Génitrix.
+      - psalms:
+          - 23
+        antiphon: Ante torum * hujus Vírginis frequentáte nobis dúlcia cántica drámatis.
+      - psalms:
+          - 44
+        antiphon: Spécie tua * et pulchritúdine tua inténde, próspere procéde, et regna.
+      - psalms:
+          - 45
+        antiphon: 'Adjuvábit eam * Deus vultu suo: Deus in médio ejus, non commovébitur.'
+      - psalms:
+          - 47
+        antiphon: 'Favus distíllans * lábia tua, Sponsa, mel et lac sub lingua tua: † et odor vestimentórum tuórum sicut odor thuris.'
+    versicle:
+      v: Spécie tua et pulchritúdine tua.
+      r: Inténde, próspere procéde, et regna.
+  nocturn2:
+    groups:
+      - psalms:
+          - 84
+        antiphon: Fons hortórum, * púteus aquárum vivéntium, † quæ fluunt ímpetu de Líbano.
+      - psalms:
+          - 86
+        antiphon: Sicut lætántium * ómnium nostrum habitátio est in te, sancta Dei Génitrix.
+      - psalms:
+          - 95
+        antiphon: 'Gaude, María Virgo: * cunctas hǽreses sola interemísti in univérso mundo.'
+      - psalms:
+          - 96
+        antiphon: 'Dignáre me * laudáre te, Virgo sacráta: da mihi virtútem contra hostes tuos.'
+      - psalms:
+          - 97
+        antiphon: 'Post partum, * Virgo, invioláta permansísti: Dei Génitrix, intercéde pro nobis.'
+      - psalms:
+          - 98
+        antiphon: Descéndi * in hortum nucum, ut vidérem poma convállium, † et inspícerem, si floruísset vinea, et germinássent mala púnica, allelúia.
+    versicle:
+      v: Adjuvábit eam Deus vultu suo.
+      r: Deus in médio ejus, non commovébitur.
+  nocturn3:
+    antiphon: 'Hortus conclúsus * es Dei Génitrix, hortus conclúsus, fons signátus: † surge própera, amíca mea, et veni.'
+    canticles:
+      - refs:
+          - book: sir
+            chapter: 39
+            verses: 17-21
+      - refs:
+          - book: isa
+            chapter: 61
+            verses: 10-11
+          - book: isa
+            chapter: 62
+            verses: 1-3
+      - refs:
+          - book: isa
+            chapter: 62
+            verses: 4-7
+    versicle:
+      v: Elégit eam Deus, et præelégit eam.
+      r: In tabernáculo suo habitáre facit eam.

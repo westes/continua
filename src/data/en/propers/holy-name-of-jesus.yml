@@ -169,3 +169,70 @@ nocturn-readings:
 
         It is no wonder that it should be at his circumcision that the Name of Jesus, being interpreted Saviour, is given to the Child who is born unto us, for it was then that he for the first time shed that sinless Blood which is the means whereby he hath chosen to work out our salvation. It is no matter for the speculation of Christians why the Lord Christ was pleased to be circumcised. He was circumcised for the same reason for which he was born, and for which he suffered. Neither one nor the other was for himself, but all for the sake of the elect. He was not born in sin; he was not circumcised to separate him from sin; neither did he die for sins of his own, but for ours. His Name, it is written, was called Jesus, which was so named of the Angel before he was conceived in the womb. The Angel gave him that title, but not for the first time: Saviour is his Name from everlasting; he hath it of his own proper nature to save.
       status: verified
+
+# Matins psalmody: engine render, Monastic Divino 1930 (none in 1617).
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 8
+        antiphon: 'O Lord our Lord, * how admirable is thy name in the whole earth!'
+      - psalms:
+          - 18
+        antiphon: 'At the Name of Jesus, * let every knee bow, of things in heaven, and things in earth, and things under the earth.'
+      - psalms:
+          - 23
+        antiphon: 'Praise the Lord, * and call upon His Name; remember that His Name is exalted.'
+      - psalms:
+          - 44
+        antiphon: 'They shall be mindful of thy Name, * O Lord, unto all generations.'
+      - psalms:
+          - 45
+        antiphon: 'O magnify the Lord with me, * and let us exalt His Name together.'
+      - psalms:
+          - 86
+        antiphon: 'All nations whom Thou hast made, * shall come and worship before thee, O Lord, and shall glorify thy Name.'
+    versicle:
+      v: 'For thy Name''s sake, O Lord, pardon mine iniquity.'
+      r: 'For it is great.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 84
+        antiphon: 'Holy and terrible is his name: * the fear of the Lord is the beginning of wisdom.'
+      - psalms:
+          - 47
+        antiphon: 'Whosoever shall call upon the name of the Lord, * shall be saved.'
+      - psalms:
+          - 95
+        antiphon: 'Sing unto the Lord, * and bless His Name show forth His salvation from day to day.'
+      - psalms:
+          - 96
+        antiphon: 'According to thy Name, * O God, so is thy praise unto the ends of the earth; thy right hand is full of righteousness.'
+      - psalms:
+          - 97
+        antiphon: 'Sing unto God, * sing praises to His Name; spread a path before Him That rideth upon the heavens the Lord is His Name.'
+      - psalms:
+          - 98
+        antiphon: 'But I will rejoice in the Lord: * and I will joy in God my Jesus.'
+    versicle:
+      v: 'Some trust in chariots, and some in horses: but we will call upon the name of the Lord our God.'
+      r: 'And forgive our sins, for thy Name''s sake.'
+  nocturn3:
+    antiphon: 'I will sacrifice the sacrifice of praise, * and I will call upon the name of the Lord.'
+    canticles:
+      - refs:
+          - book: isa
+            chapter: 9
+            verses: 2-7
+      - refs:
+          - book: isa
+            chapter: 26
+            verses: 1-12
+      - refs:
+          - book: isa
+            chapter: 66
+            verses: 10-16
+    versicle:
+      v: 'Give unto the Lord glory and honour.'
+      r: 'Give unto the Lord the glory due unto His Name.'

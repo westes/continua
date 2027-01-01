@@ -626,3 +626,70 @@ octave-readings/~-octave-day-8:
 matins-invitatory:
   text: "Cor Jesu amóre nostri vulnerátum * Veníte, adorémus."
   status: verified
+
+# Matins psalmody: engine render, Monastic 1963 (the feast is not in 1617).
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 32
+        antiphon: 'Cogitatiónes * Cordis eius in generatióne et generatiónem.'
+      - psalms:
+          - 33
+        antiphon: 'Gustáte * et vidéte, quóniam suávis est Dóminus: beátus vir, qui sperat in eo.'
+      - psalms:
+          - 35
+        antiphon: 'Apud te * est fons vitæ; torrénte voluptátis tuæ potábis nos, Dómine.'
+      - psalms:
+          - 40
+        antiphon: 'Homo * pacis meæ, qui edébat panes meos, magnificávit super me supplantatiónem.'
+      - psalms:
+          - 46
+        antiphon: 'Rex omnis terræ * Deus; regnábit super gentes.'
+      - psalms:
+          - 60
+        antiphon: 'Dum anxiarétur * Cor meum, in petra exaltásti me.'
+    versicle:
+      v: 'Tóllite iugum meum super vos et díscite a me.'
+      r: 'Quia mitis sum et húmilis Corde.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 84
+        antiphon: 'Dóminus * dabit benignitátem, loquétur pacem in plebem suam.'
+      - psalms:
+          - 85
+        antiphon: 'Suávis * et mitis es, Dómine, et multæ misericórdiæ omnibus invocántibus te.'
+      - psalms:
+          - 93
+        antiphon: 'Secúndum multitúdinem * dolórum meórum in Corde meo, consolatiónes tuæ lætificavérunt ánimam meam.'
+      - psalms:
+          - 96
+        antiphon: 'Qui dilígitis Dóminum, * confitémini memóriæ sanctificatiónis eius.'
+      - psalms:
+          - 97
+        antiphon: 'Vidérunt * omnes términi terræ salutáre Dei nostri.'
+      - psalms:
+          - 107
+        antiphon: 'Psallam tibi * in natiónibus, quia magna est super cælos misericórdia tua.'
+    versicle:
+      v: 'Ego dixi, Dómine, miserére mei.'
+      r: 'Sana ánimam meam quia peccávi tibi.'
+  nocturn3:
+    antiphon: 'Confitémini Dómino, * et invocáte nomen eius: notas fácite in pópulis adinventiónes eius.'
+    canticles:
+      - refs:
+          - book: isa
+            chapter: 12
+            verses: 1-7
+      - refs:
+          - book: 1reg
+            chapter: 2
+            verses: 1-8
+      - refs:
+          - book: 1reg
+            chapter: 2
+            verses: 9-16
+    versicle:
+      v: 'Memóriam fecit mirabílium suórum miserátor Dóminus.'
+      r: 'Escam dedit timéntibus se.'

@@ -690,3 +690,70 @@ octave-readings/~-octave-day-8:
 matins-invitatory:
   text: "Allelúia, Christum Dóminum ascendéntem in cælum, * Veníte adorémus, allelúia."
   status: verified
+
+# Matins psalmody: engine render, Monastic Tridentinum 1617.
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 8
+        antiphon: 'Eleváta est * magnificéntia tua super cælos, Deus, allelúja.'
+      - psalms:
+          - 10
+        antiphon: 'Dóminus in templo * sancto suo, Dóminus in cælo, allelúja.'
+      - psalms:
+          - 18
+        antiphon: 'A summo cælo * egréssio ejus, et occúrsus ejus usque ad summum ejus, allelúja.'
+      - psalms:
+          - 20
+        antiphon: 'Exaltáre, Dómine, * in virtúte tua: cantábimus et psallémus, allelúja.'
+      - psalms:
+          - 23
+        antiphon: 'Elevámini, * elevámini, portæ æternáles: et introíbit rex glóriæ, allelúja.'
+      - psalms:
+          - 29
+        antiphon: 'Exaltábo te, * Dómine, quóniam suscepísti me, allelúja.'
+    versicle:
+      v: 'Ascéndit Deus in jubilatióne, allelúja.'
+      r: 'Et Dóminus in voce tubæ, allelúja.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 45
+        antiphon: 'Exaltábor * in géntibus, et exaltábor in terra, allelúja.'
+      - psalms:
+          - 46
+        antiphon: 'Ascéndit Deus * in jubilatióne, et Dóminus in voce tubæ, allelúja.'
+      - psalms:
+          - 95
+        antiphon: 'Læténtur * cæli, et exsúltet terra, quia venit Dóminus, allelúja.'
+      - psalms:
+          - 96
+        antiphon: 'Nimis exaltátus est, * allelúja: super omnes deos, allelúja.'
+      - psalms:
+          - 98
+        antiphon: 'Dóminus in Sion, * allelúja: magnus et excélsus, allelúja.'
+      - psalms:
+          - 102
+        antiphon: 'Dóminus in cælo, * allelúja: parávit sedem suam, allelúja.'
+    versicle:
+      v: 'Ascéndens Christus in altum, allelúja.'
+      r: 'Captívam duxit captivitátem, allelúja.'
+  nocturn3:
+    antiphon: 'Illi autem profécti * prædicavérunt ubíque, Dómino cooperánte, et sermónem confirmánte sequéntibus signis, allelúja, allelúja.'
+    canticles:
+      - refs:
+          - book: isa
+            chapter: 63
+            verses: 1-5
+      - refs:
+          - book: osee
+            chapter: 6
+            verses: 1-6
+      - refs:
+          - book: soph
+            chapter: 3
+            verses: 8-13
+    versicle:
+      v: 'Ascéndo ad Patrem meum, et Patrem vestrum, allelúja.'
+      r: 'Deum meum, et Deum vestrum, allelúja.'

@@ -512,3 +512,70 @@ octave-readings/~-octave-day-6:
   responsory: |
     R. In princípio erat Verbum, et Verbum erat apud Deum, † et Deus erat Verbum. * Hoc erat in princípio apud Deum. V. Omnia per ipsum facta sunt, et sine ipso factum est nihil. R. Hoc erat in princípio apud Deum.
   status: verified
+
+# Monastic Tridentinum 1617 Matins: SanctiM/12-25 and Sancti/12-25; checked against the engine render.
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 2
+        antiphon: 'Dóminus dixit * ad me: Fílius meus es tu, ego hódie génui te.'
+      - psalms:
+          - 18
+        antiphon: 'Tamquam sponsus * Dóminus procédens de thálamo suo.'
+      - psalms:
+          - 23
+        antiphon: 'Elevámini, * portæ æternáles, et introíbit Rex glóriæ.'
+      - psalms:
+          - 44
+        antiphon: 'Diffúsa est * grátia in lábiis tuis, proptérea benedíxit te Deus in ætérnum.'
+      - psalms:
+          - 47
+        antiphon: 'Suscépimus, * Deus, misericórdiam tuam in médio templi tui.'
+      - psalms:
+          - 71
+        antiphon: 'Oriétur * in diébus Dómini abundántia pacis, et dominábitur.'
+    versicle:
+      v: 'Tamquam sponsus.'
+      r: 'Dóminus procédens de thálamo suo.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 84
+        antiphon: 'Véritas de terra * orta est, et justítia de cælo prospéxit.'
+      - psalms:
+          - 88
+        antiphon: 'Ipse invocábit * me, allelúja: Pater meus es tu, allelúja.'
+      - psalms:
+          - 95
+        antiphon: 'Læténtur cæli, * et exsúltet terra ante fáciem Dómini, quóniam venit.'
+      - psalms:
+          - 96
+        antiphon: 'In princípio * et ante sǽcula Deus erat Verbum: ipse natus est nobis Salvátor mundi.'
+      - psalms:
+          - 97
+        antiphon: 'Notum fecit * Dóminus, allelúja, salutáre suum, allelúja.'
+      - psalms:
+          - 98
+        antiphon: 'Nato * Dómino Angelórum chorus canébat, dicens: Salus Deo nostro, allelúja.'
+    versicle:
+      v: 'Speciósus forma præ fíliis hóminum.'
+      r: 'Diffúsa est grátia in lábiis tuis.'
+  nocturn3:
+    antiphon: 'Párvulus * fílius hódie natus est nobis: et vocábitur Deus, Fortis, allelúja, allelúja.'
+    canticles:
+      - refs:
+          - book: isa
+            chapter: 9
+            verses: 2-7
+      - refs:
+          - book: isa
+            chapter: 26
+            verses: 1-12
+      - refs:
+          - book: isa
+            chapter: 66
+            verses: 10-16
+    versicle:
+      v: 'Ipse invocábit me, allelúja.'
+      r: 'Pater meus es tu, allelúja.'

@@ -39,3 +39,48 @@ vespers-psalmody:
     - psalms:
         - 141
       antiphon: 'I looked * on my right hand and beheld: but there was no man that would know me.'
+
+# Matins psalmody: engine render, Monastic Tridentinum 1617.
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 2
+        antiphon: 'The kings of the earth set themselves, * and the rulers take counsel together, against the Lord, and against His Anointed.'
+      - psalms:
+          - 21
+        antiphon: 'They part my garments among them, * and cast lots upon my vesture.'
+      - psalms:
+          - 26
+        antiphon: 'False witnesses are risen up against me, * and iniquity hath belied itself.'
+    versicle:
+      v: 'They part my garments among them.'
+      r: 'And cast lots upon my vesture.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 37
+        antiphon: 'They that sought after my life * have used violence against me.'
+      - psalms:
+          - 39
+        antiphon: 'Let them be ashamed and confounded together that seek after my soul, * to destroy it.'
+      - psalms:
+          - 53
+        antiphon: 'Strangers are risen up against me, * and oppressors seek after my soul.'
+    versicle:
+      v: 'False witnesses are risen up against me.'
+      r: 'And iniquity hath belied itself.'
+  nocturn3:
+    groups:
+      - psalms:
+          - 58
+        antiphon: 'O Lord, * defend me from them that rise up against me, for they lie in wait for my life.'
+      - psalms:
+          - 87
+        antiphon: 'Thou hast put away mine acquaintance far from me; * I am shut up, and cannot come forth.'
+      - psalms:
+          - 93
+        antiphon: 'They gather themselves together against the soul of the righteous, * and condemn the innocent blood.'
+    versicle:
+      v: 'They have spoken against me with a lying tongue.'
+      r: 'They compassed me about also with words of hatred, and fought against me without a cause.'

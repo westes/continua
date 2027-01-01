@@ -259,3 +259,70 @@ vespers-responsory:
     V. Glory be to the Father, and to the Son, * and to the Holy Ghost.
     R. The Word was made flesh. * Alleluia, alleluia.
   status: verified
+
+# Monastic Tridentinum 1617 Matins: SanctiM/01-01, Sancti/01-01 and 12-25; checked against the engine render.
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 2
+        antiphon: 'The Lord hath said unto Me: Thou art My Son, * this day have I begotten thee.'
+      - psalms:
+          - 18
+        antiphon: 'In the sun hath He set His tabernacle * and He is as a bridegroom coming out of his chamber.'
+      - psalms:
+          - 23
+        antiphon: 'Be ye lift up, ye everlasting doors, * and the King of glory shall come in.'
+      - psalms:
+          - 44
+        antiphon: 'Thou art fairer than the children of men, * grace is poured into thy lips.'
+      - psalms:
+          - 47
+        antiphon: 'We have drunk * in thy loving-kindness, O God, in the midst of thy temple.'
+      - psalms:
+          - 71
+        antiphon: 'In the Lord''s * days shall abundance of peace arise and flourish.'
+    versicle:
+      v: 'The Lord is as a bridegroom.'
+      r: 'Coming out of his chamber.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 84
+        antiphon: 'Truth is sprung out of the earth, * and righteousness hath looked down from heaven.'
+      - psalms:
+          - 86
+        antiphon: 'This man was born in her, * and the Highest Himself hath established her.'
+      - psalms:
+          - 95
+        antiphon: 'All the trees of the wood shall rejoice * before the Lord, for He cometh.'
+      - psalms:
+          - 96
+        antiphon: 'In the beginning, * and before the worlds, the Word was God, and this day is He born the Saviour of the world.'
+      - psalms:
+          - 97
+        antiphon: 'The Lord our Saviour, * begotten before the daystar, and before the worlds, hath this day vouchsafed to be born.'
+      - psalms:
+          - 98
+        antiphon: 'When the Lord was born the Angels sang together, * saying: Salvation to our God, Which sitteth upon the throne, and unto the Lamb.'
+    versicle:
+      v: 'Thou art fairer than the children of men.'
+      r: 'Grace is poured into thy lips.'
+  nocturn3:
+    antiphon: 'Blessed is the womb that bore thee, * and blessed be the paps which gave suck to the Lord and Saviour of the world, alleluia.'
+    canticles:
+      - refs:
+          - book: isa
+            chapter: 9
+            verses: 2-7
+      - refs:
+          - book: isa
+            chapter: 26
+            verses: 1-12
+      - refs:
+          - book: isa
+            chapter: 66
+            verses: 10-16
+    versicle:
+      v: 'The Lord hath made known, alleluia.'
+      r: 'His salvation, alleluia.'

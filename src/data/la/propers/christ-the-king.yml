@@ -356,3 +356,70 @@ nocturn-readings:
         V. Adorábunt in conspéctu ejus univérsæ famíliæ géntium; quóniam Dómini est regnum.
         R. Et regnábit in sǽcula sæculórum.
       status: verified
+
+# Matins psalmody: engine render, Monastic 1963 (the feast is not in 1617).
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 2
+        antiphon: 'Ego autem * constitútus sum Rex ab eo super Sion montem sanctum eius, prǽdicans præcéptum eius.'
+      - psalms:
+          - 8
+        antiphon: 'Glória * et honóre coronásti eum, Dómine: ómnia subiecísti sub pédibus eius.'
+      - psalms:
+          - 23
+        antiphon: 'Elevámini, * portæ æternáles, et introíbit Rex glóriæ.'
+      - psalms:
+          - 28
+        antiphon: 'Sedébit * Dóminus Rex in ætérnum: Dóminus benedícet pópulo suo in pace.'
+      - psalms:
+          - 44
+        antiphon: 'Virga directiónis, * virga regni tui: proptérea pópuli confitebúntur tibi in ætérnum, et in sǽculum sǽculi.'
+      - psalms:
+          - 46
+        antiphon: 'Psállite * Regi nostro, psállite: quóniam Rex magnus super omnem terram.'
+    versicle:
+      v: 'Data est mihi omnis potéstas.'
+      r: 'In cælo et in terra.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 47
+        antiphon: 'Hic est Deus, * Deus noster in ætérnum: ipse reget nos in sǽcula.'
+      - psalms:
+          - 71
+        antiphon: 'Benedicéntur * in ipso omnes tribus terræ; omnes Gentes magnificábunt eum.'
+      - psalms:
+          - 95
+        antiphon: 'Dícite in géntibus quia Dóminus regnávit; ipse iudicábit orbem terræ in æquitáte, et pópulos in veritáte sua.'
+      - psalms:
+          - 96
+        antiphon: 'Dóminus * regnávit, exsúltet terra: læténtur ínsulæ multæ.'
+      - psalms:
+          - 97
+        antiphon: 'Iubiláte * in conspéctu regis Dómini, quóniam venit iudicáre terram.'
+      - psalms:
+          - 98
+        antiphon: 'Exaltáte * Dóminum Deum nostrum, et adoráte in monte sancto eius.'
+    versicle:
+      v: 'Afférte Dómino, famíliæ populórum.'
+      r: 'Afférte Dómino glóriam et impérium.'
+  nocturn3:
+    antiphon: 'Christo * datus est principátus et honor regni: omnis pópulus et tribus et linguæ sérvient ei in ætérnum.'
+    canticles:
+      - refs:
+          - book: 1par
+            chapter: 29
+            verses: 10-13
+      - refs:
+          - book: 1reg
+            chapter: 2
+            verses: 1-8
+      - refs:
+          - book: 1reg
+            chapter: 2
+            verses: 9-16
+    versicle:
+      v: 'Adorábunt eum omnes reges terræ.'
+      r: 'Omnes gentes sérvient ei.'

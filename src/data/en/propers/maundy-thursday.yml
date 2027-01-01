@@ -39,3 +39,48 @@ vespers-psalmody:
     - psalms:
         - 141
       antiphon: 'I looked * on my right hand and beheld: but there was no man that would know me.'
+
+# Matins psalmody: engine render, Monastic Tridentinum 1617.
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 68
+        antiphon: 'The zeal of thine house hath eaten me up, * and the reproaches of them that reproached thee are fallen upon me.'
+      - psalms:
+          - 69
+        antiphon: 'Let them be turned backward and * put to confusion that desire my hurt.'
+      - psalms:
+          - 70
+        antiphon: 'Deliver me, * my God, out of the hand of the wicked.'
+    versicle:
+      v: 'Let them be turned backward and * put to confusion.'
+      r: 'That desire my hurt.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 71
+        antiphon: 'The Lord shall deliver the needy from the strong: * the poor also, that hath no helper.'
+      - psalms:
+          - 72
+        antiphon: 'The ungodly think and speak wickedness: * they speak loftily concerning oppression.'
+      - psalms:
+          - 73
+        antiphon: 'Arise, O Lord, * and judge my cause.'
+    versicle:
+      v: 'Deliver me, O my God, out of the hand of the wicked.'
+      r: 'Out of the hand of the unrighteous and cruel man.'
+  nocturn3:
+    groups:
+      - psalms:
+          - 74
+        antiphon: 'I said unto the wicked: * Speak not wickedness against God.'
+      - psalms:
+          - 75
+        antiphon: 'The earth trembled and was still, * when God arose to judgment.'
+      - psalms:
+          - 76
+        antiphon: 'In the day of my trouble * I sought God with my hands.'
+    versicle:
+      v: 'Arise, O Lord.'
+      r: 'Judge Thou my cause.'

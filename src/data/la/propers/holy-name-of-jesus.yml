@@ -233,3 +233,70 @@ nocturn-readings:
 
         Mérito sane, dum circumcíditur puer, qui natus est nobis, Salvátor vocátur; quod vidélicet ex hoc jam cœperit operári salútem nostram, immaculátum illum pro nobis sánguinem fundens. Neque enim jam quǽrere est Christiánis, cur volúerit Dóminus Christus circumcídi. Propter hoc síquidem circumcísus est, propter quod natus, propter quod passus. Nihil horum propter se, sed ómnia propter eléctos. Nec in peccáto génitus, nec a peccáto circumcísus, nec mórtuus est pro peccáto suo; magis autem propter delícta nostra. Quod vocátum est, inquit, ab Angelo, priúsquam in útero conciperétur. Vocátum plane, non impósitum: nempe hoc ei nomen est ab ætérno. A natúra própria habet, ut sit Salvátor: innátum est ei nomen hoc, non índitum ab humána vel angélica creatúra.
       status: verified
+
+# Matins psalmody: engine render, Monastic Divino 1930 (none in 1617).
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 8
+        antiphon: 'Dómine, Dóminus noster, * quam admirábile est nomen tuum in univérsa terra!'
+      - psalms:
+          - 18
+        antiphon: 'In nómine Jesu * omne genu flectátur cæléstium, terréstrium, et infernórum.'
+      - psalms:
+          - 23
+        antiphon: 'Confitémini * Dómino, et invocáte nomen ejus: mementóte, quóniam excélsum est nomen ejus.'
+      - psalms:
+          - 44
+        antiphon: 'Mémores erunt * nóminis tui, Dómine, in omni generatióne et generatiónem.'
+      - psalms:
+          - 45
+        antiphon: 'Magnificáte * Dóminum mecum, et exaltémus nomen ejus in idípsum.'
+      - psalms:
+          - 86
+        antiphon: 'Omnes gentes, * quascúmque fecísti, vénient, et adorábunt coram te, Dómine, et glorificábunt nomen tuum.'
+    versicle:
+      v: 'Propter nomen tuum, Dómine, propitiáberis peccáto meo.'
+      r: 'Multum est enim.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 84
+        antiphon: 'Sanctum et terríbile * nomen ejus, inítium sapiéntiæ timor Dómini.'
+      - psalms:
+          - 47
+        antiphon: 'Omnis * qui invocáverit nomen Dómini, salvus erit.'
+      - psalms:
+          - 95
+        antiphon: 'Cantáte Dómino * et benedícite nómini ejus: annuntiáte de die in diem salutáre ejus.'
+      - psalms:
+          - 96
+        antiphon: 'Secúndum nomen tuum, * Deus, sic et laus tua in fines terræ: justítia plena est déxtera tua.'
+      - psalms:
+          - 97
+        antiphon: 'Cantáte Deo, * psalmum dícite nómini ejus: iter fácite ei, qui ascéndit super occásum, Dóminus nomen illi.'
+      - psalms:
+          - 98
+        antiphon: 'Ego autem * in Dómino gaudébo, et exsultábo in Deo Jesu meo.'
+    versicle:
+      v: 'Hi in cúrribus, et hi in equis, nos autem in nómine Dómini, Dei nostri, invocábimus.'
+      r: 'Et propítius esto peccátis nostris propter nomen tuum.'
+  nocturn3:
+    antiphon: 'Sacrificábo * hóstiam laudis, et nomen Dómini invocábo.'
+    canticles:
+      - refs:
+          - book: isa
+            chapter: 9
+            verses: 2-7
+      - refs:
+          - book: isa
+            chapter: 26
+            verses: 1-12
+      - refs:
+          - book: isa
+            chapter: 66
+            verses: 10-16
+    versicle:
+      v: 'Afférte Dómino glóriam et honórem.'
+      r: 'Afférte Dómino glóriam nómini ejus.'

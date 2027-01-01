@@ -452,3 +452,82 @@ octave-readings/~-octave-day-8:
 matins-invitatory:
   text: "O come, and let us worship Christ, Of all the nations Lord, * Who doth, to them that feed on Him, The Bread of Life afford."
   status: verified
+
+# Matins psalmody: engine render, Monastic Tridentinum 1617.
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 1
+        antiphon: 'The Lord brought forth His fruit in the season of His death, * even that fruit whereof if any man eat, he shall live for ever.'
+      - psalms:
+          - 4
+        antiphon: 'His faithful ones which are increased by the fruit of His corn and His wine * do lay them down in peace and sleep in Christ.'
+      - psalms:
+          - 15
+        antiphon: 'Us, being many, hath the Lord made one body, * for we are all partakers of that one cup, which is not the communion of the blood of bulls, but of God Himself.'
+      - psalms:
+          - 19
+        antiphon: 'The Lord remember our offering, * and accept our burnt-sacrifice.'
+      - psalms:
+          - 22
+        antiphon: 'The Lord prepareth His Table before us * in the presence of our enemies.'
+      - psalms:
+          - 41
+        antiphon: 'Let them that keep holiday around the table of the Lord make the voice of joy and praise * to be heard [in the house of God.]'
+    versicle:
+      v: 'He gave them of the bread of heaven, alleluia.'
+      r: 'Man did eat Angels'' bread, alleluia.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 42
+        antiphon: 'I will go unto the Altar of God I will feed on Christ, * Which is the Renewer of my youth.'
+      - psalms:
+          - 80
+        antiphon: 'The Lord hath fed us with the finest of the wheat, * and with honey out of the Rock hath He satisfied us.'
+      - psalms:
+          - 83
+        antiphon: 'It is at thine Altar, * O Lord, that we do feed on Christ, for Whom our heart and our flesh crieth out.'
+      - psalms:
+          - 84
+        antiphon: 'The Lord gives goodness: * and our earth shall yield her fruit.'
+      - psalms:
+          - 86
+        antiphon: 'Christ the Lord will remember those who know him, * and his corn and wine will support them.'
+      - psalms:
+          - 98
+        antiphon: 'The Lord is great in Sion: * Moses and Aaron are among his priests.'
+    versicle:
+      v: 'He fed them with the finest of the wheat, alleluia.'
+      r: 'And with honey out of the Rock did He satisfy them, alleluia.'
+  nocturn3:
+    antiphon: 'For my flesh * is meat indeed: and my blood is drink indeed. He that eats my flesh, and drinks my blood shall have eternal life, says the Lord.'
+    canticles:
+      - refs:
+          - book: prov
+            chapter: 9
+            verses: 1-6
+          - book: prov
+            chapter: 9
+            verses: 10-12
+      - refs:
+          - book: jer
+            chapter: 31
+            verses: 10-18
+      - refs:
+          - book: sap
+            chapter: 16
+            verses: 20-21
+          - book: sap
+            chapter: 16
+            verses: '26'
+          - book: sap
+            chapter: 16
+            verses: '29'
+          - book: sap
+            chapter: 17
+            verses: '1'
+    versicle:
+      v: 'Thou bringest forth food out of the earth, alleluia.'
+      r: 'And wine that maketh glad the heart of man, alleluia.'

@@ -419,3 +419,70 @@ octave-readings/~-octave-day-6:
   responsory: |
     R. In the beginning was the Word, and the Word was with God, and the Word was God. * The same was in the beginning with God. V. All things were made by him: and without him nothing was made R. The same was in the beginning with God.
   status: verified
+
+# Monastic Tridentinum 1617 Matins: SanctiM/12-25 and Sancti/12-25; checked against the engine render.
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 2
+        antiphon: 'The Lord hath said unto Me: * Thou art My Son, this day have I begotten thee.'
+      - psalms:
+          - 18
+        antiphon: 'The Lord is as a bridegroom * coming out of his chamber.'
+      - psalms:
+          - 23
+        antiphon: 'Be ye lifted up, * O eternal gates: and the King of Glory shall enter in.'
+      - psalms:
+          - 44
+        antiphon: 'Grace is poured into thy lips, * therefore God hath blessed thee for ever.'
+      - psalms:
+          - 47
+        antiphon: 'We have drunk in thy loving-kindness, * O God, in the midst of thy temple.'
+      - psalms:
+          - 71
+        antiphon: 'In the Lord''s days * shall abundance of peace arise and flourish.'
+    versicle:
+      v: 'The Lord is as a bridegroom.'
+      r: 'Coming out of his chamber.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 84
+        antiphon: 'Truth is sprung out of the earth, * and righteousness hath looked down from heaven.'
+      - psalms:
+          - 88
+        antiphon: 'He shall cry unto Me, alleluia, * Thou art My Father, alleluia.'
+      - psalms:
+          - 95
+        antiphon: 'Let the heavens rejoice, * and let the earth be glad before the Lord, for He cometh.'
+      - psalms:
+          - 96
+        antiphon: 'In the beginning, * and before the worlds, the Word was God, and this day is He born the Saviour of the world.'
+      - psalms:
+          - 97
+        antiphon: 'The Lord hath made known, alleluia, * His salvation, alleluia.'
+      - psalms:
+          - 98
+        antiphon: 'When the Lord was born * the Angels sang together, saying Salvation to our God, Which sitteth upon the throne, and unto the Lamb. Alleluia.'
+    versicle:
+      v: 'Thou art fairer than the children of men.'
+      r: 'Grace is poured into thy lips.'
+  nocturn3:
+    antiphon: 'Unto us this day * a little Child is born, and His name shall be called the Mighty God. Alleluia, alleluia.'
+    canticles:
+      - refs:
+          - book: isa
+            chapter: 9
+            verses: 2-7
+      - refs:
+          - book: isa
+            chapter: 26
+            verses: 1-12
+      - refs:
+          - book: isa
+            chapter: 66
+            verses: 10-16
+    versicle:
+      v: 'He shall cry unto Me, alleluia.'
+      r: 'Thou art My Father, alleluia.'

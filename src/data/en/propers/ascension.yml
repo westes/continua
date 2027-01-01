@@ -456,3 +456,70 @@ octave-readings/~-octave-day-8:
 matins-invitatory:
   text: "Alleluia. The Lord Christ hath ascended up into heaven. * O come, let us worship Him. Alleluia."
   status: verified
+
+# Matins psalmody: engine render, Monastic Tridentinum 1617.
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 8
+        antiphon: 'Thy magnificence is elevated above the heavens, * O God, alleluia.'
+      - psalms:
+          - 10
+        antiphon: 'The Lord is in His holy Temple, * the Lord''s throne is in heaven, alleluia.'
+      - psalms:
+          - 18
+        antiphon: 'His going out is from the end of heaven, * and his circuit even to the end thereof, alleluia.'
+      - psalms:
+          - 20
+        antiphon: 'Be thou exalted, * O Lord, in thy own strength: we will sing and praise, alleluia.'
+      - psalms:
+          - 23
+        antiphon: 'Be lifted up, * O eternal gates: and the King of Glory shall enter in, alleluia.'
+      - psalms:
+          - 29
+        antiphon: 'I will extol thee, * O Lord, for thou hast upheld me, alleluia.'
+    versicle:
+      v: 'God is ascended with jubilee, alleluia.'
+      r: 'And the Lord with the sound of trumpet, alleluia.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 45
+        antiphon: 'I will be exalted among the nations, * and I will be exalted in the earth, alleluia.'
+      - psalms:
+          - 46
+        antiphon: 'God is ascended with jubilee, * and the Lord with the sound of trumpet, alleluia.'
+      - psalms:
+          - 95
+        antiphon: 'Let the heavens rejoice, * and let the earth be glad, for the Lord is coming, alleluia.'
+      - psalms:
+          - 96
+        antiphon: 'He is exalted exceedingly, * alleluia: above all gods, alleluia.'
+      - psalms:
+          - 98
+        antiphon: 'The Lord in Sion, * alleluia: is great and high, alleluia.'
+      - psalms:
+          - 102
+        antiphon: 'The Lord in heaven, * alleluia: hath prepared his throne, alleluia.'
+    versicle:
+      v: 'When Christ ascended up on high, alleluia.'
+      r: 'He led captivity captive, alleluia.'
+  nocturn3:
+    antiphon: 'But they going forth preached everywhere: * the Lord working with them, and confirming the word with signs that followed, alleluia, alleluia.'
+    canticles:
+      - refs:
+          - book: isa
+            chapter: 63
+            verses: 1-5
+      - refs:
+          - book: osee
+            chapter: 6
+            verses: 1-6
+      - refs:
+          - book: soph
+            chapter: 3
+            verses: 8-13
+    versicle:
+      v: 'I ascend to my Father and to your Father, alleluia.'
+      r: 'To my God and your God, alleluia.'

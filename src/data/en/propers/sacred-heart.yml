@@ -413,3 +413,70 @@ octave-readings/~-octave-day-8:
 matins-invitatory:
   text: "The Sacred Heart of Jesus, which was wounded for love of us, * O come, let us worship."
   status: verified
+
+# Matins psalmody: engine render, Monastic 1963 (the feast is not in 1617).
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 32
+        antiphon: 'The thoughts of his Heart shall endure * from generation to generation.'
+      - psalms:
+          - 33
+        antiphon: 'O taste and see that the Lord is sweet: * blessed is the man that hopes in him.'
+      - psalms:
+          - 35
+        antiphon: 'For with thee is the well of life, * O Lord; and thou shalt give them drink of thy pleasures.'
+      - psalms:
+          - 40
+        antiphon: 'Even mine own familiar friend who did eat of my Bread, * hath laid great wait for me.'
+      - psalms:
+          - 46
+        antiphon: 'God is King upon all the earth: * he reigneth over the heathen.'
+      - psalms:
+          - 60
+        antiphon: 'When my Heart was in heaviness, * thou didst set me up upon a rock.'
+    versicle:
+      v: 'Take my yoke upon you, and learn of me.'
+      r: 'For I am meek and lowly in Heart.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 84
+        antiphon: 'The Lord will give goodness, * he will speak peace unto his people.'
+      - psalms:
+          - 85
+        antiphon: 'You are sweet and mild O Lord: * and plenteous in mercy to all that call upon you.'
+      - psalms:
+          - 93
+        antiphon: 'In the multitude of the sorrows that I had in my Heart, * your comforts have given joy to my soul.'
+      - psalms:
+          - 96
+        antiphon: 'O ye that love the Lord, * give thanks for a remembrance of his holiness.'
+      - psalms:
+          - 97
+        antiphon: 'All the ends of the world * have seen the salvation of our God.'
+      - psalms:
+          - 107
+        antiphon: 'I will sing praises unto thee among the nations, * for thy mercy is greater than the heavens.'
+    versicle:
+      v: 'I said: Lord, be merciful unto me.'
+      r: 'Heal my soul, for I have sinned against thee.'
+  nocturn3:
+    antiphon: 'Praise the Lord, * and call upon his name: make his works known among the people.'
+    canticles:
+      - refs:
+          - book: isa
+            chapter: 12
+            verses: 1-7
+      - refs:
+          - book: 1reg
+            chapter: 2
+            verses: 1-8
+      - refs:
+          - book: 1reg
+            chapter: 2
+            verses: 9-16
+    versicle:
+      v: 'The merciful Lord hath instituted a memorial of his wondrous deeds.'
+      r: 'He hath given meat unto them that fear him.'

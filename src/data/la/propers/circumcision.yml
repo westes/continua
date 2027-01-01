@@ -368,3 +368,70 @@ vespers-responsory:
     V. Glória Patri, et Fílio, * et Spirítui Sancto.
     R. Verbum caro factum est, * Allelúia, allelúia.
   status: verified
+
+# Monastic Tridentinum 1617 Matins: SanctiM/01-01, Sancti/01-01 and 12-25; checked against the engine render.
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 2
+        antiphon: 'Dóminus dixit * ad me: Fílius meus es tu, ego hódie génui te.'
+      - psalms:
+          - 18
+        antiphon: 'In sole pósuit * tabernáculum suum: et ipse tamquam sponsus procédens de thálamo suo.'
+      - psalms:
+          - 23
+        antiphon: 'Elevámini, * portæ æternáles, et introíbit Rex glóriæ.'
+      - psalms:
+          - 44
+        antiphon: 'Speciósus forma * præ fíliis hóminum, diffúsa est grátia in lábiis tuis.'
+      - psalms:
+          - 47
+        antiphon: 'Suscépimus, * Deus, misericórdiam tuam in médio templi tui.'
+      - psalms:
+          - 71
+        antiphon: 'Oriétur * in diébus Dómini abundántia pacis, et dominábitur.'
+    versicle:
+      v: 'Tamquam sponsus.'
+      r: 'Dóminus procédens de thálamo suo.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 84
+        antiphon: 'Véritas * de terra orta est, et justítia de cælo prospéxit.'
+      - psalms:
+          - 86
+        antiphon: 'Homo natus est * in ea, et ipse fundávit eam Altíssimus.'
+      - psalms:
+          - 95
+        antiphon: 'Exsultábunt ómnia ligna * silvárum ante fáciem Dómini, quóniam venit.'
+      - psalms:
+          - 96
+        antiphon: 'In princípio, * et ante sǽcula Deus erat Verbum, et ipse natus est hódie Salvátor mundi.'
+      - psalms:
+          - 97
+        antiphon: 'Ante lucíferum génitus, * et ante sǽcula, Dóminus Salvátor noster hódie nasci dignátus est.'
+      - psalms:
+          - 98
+        antiphon: 'Nato Dómino, * Angelórum chorus canébat, dicens: Salus Deo nostro, sedénti super thronum, et Agno.'
+    versicle:
+      v: 'Speciósus forma præ fíliis hóminum.'
+      r: 'Diffúsa est grátia in lábiis tuis.'
+  nocturn3:
+    antiphon: 'Beátus * venter qui te portávit, et beata úbera, quæ te lactavérunt Dóminum et Salvatórem mundi, allelúja.'
+    canticles:
+      - refs:
+          - book: isa
+            chapter: 9
+            verses: 2-7
+      - refs:
+          - book: isa
+            chapter: 26
+            verses: 1-12
+      - refs:
+          - book: isa
+            chapter: 66
+            verses: 10-16
+    versicle:
+      v: 'Notum fecit Dóminus, allelúja.'
+      r: 'Salutáre suum, allelúja.'

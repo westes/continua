@@ -443,3 +443,50 @@ octave-readings/~-octave-day-7:
 matins-invitatory:
   text: "Alleluia, the Spirit of the Lord filleth the world: * O come, let us worship Him, alleluia."
   status: verified
+
+# Matins psalmody: engine render, Monastic Tridentinum 1617.
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 1
+          - 8
+          - 18
+          - 23
+          - 26
+          - 28
+        antiphon: 'Suddenly there came a sound from heaven * as of a rushing mighty wind, alleluia, alleluia.'
+    versicle:
+      v: 'The Spirit of the Lord filleth the world, alleluia.'
+      r: 'And That Which containeth all things hath knowledge of the voice, alleluia.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 32
+          - 45
+          - 46
+          - 47
+          - 95
+          - 97
+        antiphon: 'Strengthen, O God, that which Thou hast wrought for us, * because of thy holy Temple at Jerusalem, alleluia, alleluia.'
+    versicle:
+      v: 'The Comforter, Which is the Holy Ghost, alleluia.'
+      r: 'He shall teach you all things, alleluia.'
+  nocturn3:
+    antiphon: 'Send forth thy Spirit, and they shall be created * and Thou shalt renew the face of the earth, alleluia, alleluia.'
+    canticles:
+      - refs:
+          - book: isa
+            chapter: 63
+            verses: 1-5
+      - refs:
+          - book: osee
+            chapter: 6
+            verses: 1-6
+      - refs:
+          - book: soph
+            chapter: 3
+            verses: 8-13
+    versicle:
+      v: 'They were all filled with the Holy Ghost, alleluia.'
+      r: 'And began to speak, alleluia.'

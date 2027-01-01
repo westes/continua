@@ -791,7 +791,8 @@ describe('resolveOrdo("matins", ...) Sacred Triduum', () => {
     // off (see the "goes straight into Nocturn 1" test below). A versicle
     // further in belongs to the ferial nocturn's own antiphoned psalmody
     // (matins-ferial-antiphons.yml), not the dropped opening block.
-    expect(ordo.parts[0]?.kind).toBe('psalm');
+    expect(ordo.parts[0]).toMatchObject({ kind: 'section-heading', label: 'Nocturn I' });
+    expect(ordo.parts[1]?.kind).toBe('psalm');
     expect(ordo.parts.some((p) => p.kind === 'psalm' && p.psalmNumber === 3)).toBe(false);
     expect(ordo.parts.some((p) => p.kind === 'psalm' && p.psalmNumber === 94)).toBe(false);
     expect(ordo.parts.some((p) => p.kind === 'section-heading' && p.label === 'Invitatory')).toBe(false);
@@ -800,7 +801,7 @@ describe('resolveOrdo("matins", ...) Sacred Triduum', () => {
 
   it('goes straight into Nocturn 1 psalmody as the very first part', () => {
     const ordo = resolveOrdo('matins', HOLY_THURSDAY);
-    expect(ordo.parts[0]?.kind).toBe('psalm');
+    expect(ordo.parts[1]).toMatchObject({ kind: 'psalm', psalmNumber: 68 });
   });
 
   it("leaves an ordinary day's opening block untouched", () => {
@@ -1480,15 +1481,15 @@ describe('ferial Matins: closing versicle', () => {
     ['2027-06-10', 'Deus, in sancto via tua', 'Trinitytide, Thursday: the weekday versicle'],
     ['2027-10-22', 'Intret orátio', 'Trinitytide, Friday'],
     ['2027-11-27', 'Dómine, exáudi', 'Trinitytide, Saturday'],
-    ['2027-01-01', 'Tamquam sponsus', 'Circumcision (Christmastide always its first)'],
+    ['2027-01-01', 'Notum fecit', 'Circumcision: its own third nocturn'],
     ['2028-12-30', 'Tamquam sponsus', 'Christmastide on a Saturday still takes the first'],
-    ['2027-01-02', 'Propter nomen tuum', 'Holy Name'],
-    ['2026-05-14', 'Ascéndit Deus', 'Ascension Thursday'],
+    ['2027-01-02', 'Afférte Dómino glóriam', 'Holy Name: its own third nocturn'],
+    ['2026-05-14', 'Ascéndo ad Patrem', 'Ascension Thursday: its own third nocturn'],
     ['2026-05-15', 'Ascéndens Christus', 'Ascension octave Friday'],
-    ['2026-05-26', 'Spíritus Dómini replévit', 'Pentecost octave Tuesday'],
+    ['2026-05-26', 'Repléti sunt omnes', 'Pentecost Tuesday: the feast\'s third nocturn'],
     ['2027-05-19', 'Repléti sunt omnes', 'Pentecost Ember Wednesday'],
     ['2027-05-21', 'Spíritus Dómini replévit', 'Pentecost Ember Friday takes the octave versicle'],
-    ['2026-06-04', 'Panem cæli', 'Corpus Christi Thursday'],
+    ['2026-06-04', 'Edúcas panem', 'Corpus Christi Thursday: its own third nocturn'],
     ['2026-06-06', 'Edúcas panem', 'Corpus Christi octave Saturday'],
     ['2026-06-08', 'Panem cæli', 'Corpus Christi octave Monday (slot 1)'],
   ])('%s closes on "%s" (%s)', (date, incipit, _why) => {
@@ -1500,8 +1501,9 @@ describe('ferial Matins: closing versicle', () => {
     expect(text.text.en).toMatch(/^V\. .*\nR\. /s);
     expect(text.status).toEqual({ la: 'verified', en: 'verified' });
   });
-  it('has none in the Triduum (2027-03-25)', () => {
-    expect(closing('2027-03-25')?.kind).not.toBe('versicle');
+  it("closes on the third nocturn's own versicle in the Triduum (2027-03-25)", () => {
+    const part = closing('2027-03-25');
+    expect((part as { text: { text: Record<string, string> } }).text.text.la).toContain('Exsúrge, Dómine');
   });
 });
 
@@ -1526,5 +1528,40 @@ describe('octave homily order in the Matins reading pool', () => {
     const winner = lessons.findIndex((l) => l.includes('Dearly beloved brethren, ye have this da'));
     expect(octave).toBeGreaterThan(winner);
     expect(winner).toBeGreaterThan(-1);
+  });
+});
+
+describe('Matins: a temporal feast with proper psalmody uses it', () => {
+  // The nocturns only, leaving out the opening Ps 3 and the Invitatory.
+  const psalms = (date: string) => {
+    const parts = resolveOrdo('matins', date).parts;
+    const start = parts.findIndex((p) => p.kind === 'section-heading' && p.label === 'Nocturn I');
+    return parts.slice(start).flatMap((p) => (p.kind === 'psalm' ? [p.psalmNumber] : []));
+  };
+  it.each([
+    ['2026-12-25', [2, 18, 23, 44, 47, 71, 84, 88, 95, 96, 97, 98]],
+    ['2027-01-01', [2, 18, 23, 44, 47, 71, 84, 86, 95, 96, 97, 98]],
+    ['2027-01-02', [8, 18, 23, 44, 45, 86, 84, 47, 95, 96, 97, 98]],
+    ['2027-03-25', [68, 69, 70, 71, 72, 73, 74, 75, 76]],
+    ['2027-03-26', [2, 21, 26, 37, 39, 53, 58, 87, 93]],
+    ['2027-03-27', [4, 14, 15, 23, 26, 29, 53, 75, 87]],
+    ['2027-04-14', [1, 2, 4, 5, 8, 10, 14, 20, 23, 95, 96, 97]],
+    ['2027-05-06', [8, 10, 18, 20, 23, 29, 45, 46, 95, 96, 98, 102]],
+    ['2027-05-16', [1, 8, 18, 23, 26, 28, 32, 45, 46, 47, 95, 97]],
+    ['2027-05-23', [8, 18, 23, 28, 32, 45, 46, 47, 71, 95, 96, 97]],
+    ['2027-05-27', [1, 4, 15, 19, 22, 41, 42, 80, 83, 84, 86, 98]],
+    ['2027-06-04', [32, 33, 35, 40, 46, 60, 84, 85, 93, 96, 97, 107]],
+    ['2027-06-05', [8, 18, 23, 44, 45, 47, 84, 86, 95, 96, 97, 98]],
+    ['2027-10-31', [2, 8, 23, 28, 44, 46, 47, 71, 95, 96, 97, 98]],
+  ])('%s', (date, expected) => {
+    expect(psalms(date)).toEqual(expected);
+    const empty = resolveOrdo('matins', date).parts.filter((p) => p.kind === 'antiphon' && (!p.text.text.la || !p.text.text.en));
+    expect(empty).toEqual([]);
+  });
+
+  it('gives the Circumcision its own antiphons', () => {
+    const antiphons = resolveOrdo('matins', '2027-01-01').parts.flatMap((p) => (p.kind === 'antiphon' ? [p.text.text.la] : []));
+    expect(antiphons.join(' ')).toContain('Homo natus est');
+    expect(antiphons.join(' ')).not.toContain('†');
   });
 });

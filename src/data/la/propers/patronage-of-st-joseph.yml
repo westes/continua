@@ -442,3 +442,56 @@ octave-readings/~-octave-day-8:
   responsory: |
     R. Clamávit pópulus ad regem, aliménta petens: * Quibus ille respóndit: Ite ad Joseph, allelúia. V. Salus nostra in manu tua est: réspice nos tantum, et læti serviémus regi. R. Quibus ille respóndit: Ite ad Joseph, allelúia.
   status: verified
+
+# Matins psalmody: engine render, Monastic Divino 1930 (none in 1617).
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 1
+          - 2
+          - 4
+          - 5
+          - 8
+          - 10
+        antiphon: 'Ángelus Dómini * appáruit in somnis Joseph, dicens: Surge, et áccipe Púerum et Matrem ejus, et fuge in Ægýptum, et esto ibi usque dum dicam tibi, allelúja.'
+    versicle:
+      v: 'Confitébor nómini tuo, allelúja.'
+      r: 'Quóniam adjútor et protéctor factus es mihi, allelúja.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 14
+          - 20
+          - 23
+          - 95
+          - 96
+          - 97
+        antiphon: 'Ángelus Dómini * appáruit in somnis Joseph, dicens: Surge, et áccipe Púerum et Matrem ejus, et vade in terram Israël: defúncti sunt enim qui quærébant ánimam Púeri, allelúja.'
+    versicle:
+      v: 'Réspice de cælo, et vide, et vísita víneam istam, allelúja.'
+      r: 'Et pérfice eam, allelúja.'
+  nocturn3:
+    antiphon: 'Consúrgens Joseph, * accépit Púerum et Matrem ejus, et venit in terram Israël: et habitávit in civitáte quæ vocátur Názareth, allelúja.'
+    canticles:
+      - refs:
+          - book: sir
+            chapter: 14
+            verses: '22'
+          - book: sir
+            chapter: 15
+            verses: 3-4
+          - book: sir
+            chapter: 15
+            verses: '6'
+      - refs:
+          - book: jer
+            chapter: 17
+            verses: 7-8
+      - refs:
+          - book: sir
+            chapter: 31
+            verses: 8-11
+    versicle:
+      v: 'Invocávi Dóminum, Patrem Dómini mei, allelúja.'
+      r: 'Ut non derelínquat me in die tribulatiónis, allelúja.'

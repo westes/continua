@@ -78,3 +78,48 @@ vespers-psalmody:
     - psalms:
         - 141
       antiphon: Considerábam * ad déxteram, et vidébam, et non erat qui cognósceret me.
+
+# Matins psalmody: engine render, Monastic Tridentinum 1617.
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 68
+        antiphon: 'Zelus domus tuæ * comédit me, et oppróbria exprobrántium tibi cecidérunt super me.'
+      - psalms:
+          - 69
+        antiphon: 'Avertántur retrórsum, * et erubéscant, qui cógitant mihi mala.'
+      - psalms:
+          - 70
+        antiphon: 'Deus meus, * éripe me de manu peccatóris.'
+    versicle:
+      v: 'Avertántur retrórsum, et erubéscant.'
+      r: 'Qui cógitant mihi mala.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 71
+        antiphon: 'Liberávit Dóminus * páuperem a poténte, et ínopem, cui non erat adjútor.'
+      - psalms:
+          - 72
+        antiphon: 'Cogitavérunt ímpii, * et locúti sunt nequítiam: iniquitátem in excélso locúti sunt.'
+      - psalms:
+          - 73
+        antiphon: 'Exsúrge, Dómine, * et júdica causam meam.'
+    versicle:
+      v: 'Deus meus, éripe me de manu peccatóris.'
+      r: 'Et de manu contra legem agéntis et iníqui.'
+  nocturn3:
+    groups:
+      - psalms:
+          - 74
+        antiphon: 'Dixi iníquis: * Nolíte loqui advérsus Deum iniquitátem.'
+      - psalms:
+          - 75
+        antiphon: 'Terra trémuit * et quiévit, dum exsúrgeret in judício Deus.'
+      - psalms:
+          - 76
+        antiphon: 'In die tribulatiónis * meæ Deum exquisívi mánibus meis.'
+    versicle:
+      v: 'Exsúrge, Dómine.'
+      r: 'Et júdica causam meam.'

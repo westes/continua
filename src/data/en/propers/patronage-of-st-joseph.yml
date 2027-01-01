@@ -327,3 +327,56 @@ octave-readings/~-octave-day-8:
   responsory: |
     R. The people cried to Pharaoh for bread * And he answered them Go unto Joseph. Alleluia. V. The saving of our lives is in thy hand; only let us find grace in thy sight, and we will gladly be Pharaoh's servants. R. And he answered them Go unto Joseph. Alleluia.
   status: verified
+
+# Matins psalmody: engine render, Monastic Divino 1930 (none in 1617).
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 1
+          - 2
+          - 4
+          - 5
+          - 8
+          - 10
+        antiphon: 'The Angel of the Lord appeareth to Joseph in a dream, * saying Arise, and take the young Child and His Mother, and flee into Egypt, and be thou there until I bring thee word. Alleluia.'
+    versicle:
+      v: 'I will give praise unto thy Name, Alleluia.'
+      r: 'For Thou hast been mine Helper and Defender, Alleluia.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 14
+          - 20
+          - 23
+          - 95
+          - 96
+          - 97
+        antiphon: 'An Angel of the Lord appeareth in a dream to Joseph (in Egypt) saying Arise, * and take the young Child and His Mother, and go into the land of Israel for they are dead which sought the young Child''s life. Alleluia.'
+    versicle:
+      v: 'Look down from heaven, and behold, and visit this vine, Alleluia.'
+      r: 'And protect that (thy right hand hath planted.) Alleluia.'
+  nocturn3:
+    antiphon: 'Joseph arose, * and took the young Child and His Mother, and came into the land of Israel, and dwelt in a city called Nazareth. Alleluia.'
+    canticles:
+      - refs:
+          - book: sir
+            chapter: 14
+            verses: '22'
+          - book: sir
+            chapter: 15
+            verses: 3-4
+          - book: sir
+            chapter: 15
+            verses: '6'
+      - refs:
+          - book: jer
+            chapter: 17
+            verses: 7-8
+      - refs:
+          - book: sir
+            chapter: 31
+            verses: 8-11
+    versicle:
+      v: 'I called upon the Lord, the Father of my Lord, Alleluia.'
+      r: 'That He would not leave me in the days of my trouble. Alleluia.'

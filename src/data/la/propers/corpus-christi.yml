@@ -633,3 +633,82 @@ octave-readings/~-octave-day-8:
 matins-invitatory:
   text: "Christum Regem adorémus dominántem géntibus: * Qui se manducántibus dat spíritus pinguédinem."
   status: verified
+
+# Matins psalmody: engine render, Monastic Tridentinum 1617.
+matins-psalmody:
+  nocturn1:
+    groups:
+      - psalms:
+          - 1
+        antiphon: 'Fructum salutíferum * gustándum dedit Dóminus mortis suæ témpore.'
+      - psalms:
+          - 4
+        antiphon: 'A fructu fruménti * et vini multiplicáti fidéles in pace Christi requiéscunt.'
+      - psalms:
+          - 15
+        antiphon: 'Communióne cálicis, * quo Deus ipse súmitur, non vitulórum sánguine, congregávit nos Dóminus.'
+      - psalms:
+          - 19
+        antiphon: 'Memor sit Dóminus * sacrifícii nostri: et holocáustum nostrum pingue fiat.'
+      - psalms:
+          - 22
+        antiphon: 'Parátur * nobis mensa Dómini advérsus omnes, qui tríbulant nos.'
+      - psalms:
+          - 41
+        antiphon: 'In voce exsultatiónis * résonent epulántes in mensa Dómini.'
+    versicle:
+      v: 'Panem cæli dedit eis, allelúja.'
+      r: 'Panem Angelórum manducávit homo, allelúja.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 42
+        antiphon: 'Introíbo * ad altáre Dei: sumam Christum, qui rénovat juventútem meam.'
+      - psalms:
+          - 80
+        antiphon: 'Cibávit nos Dóminus * ex ádipe fruménti: et de petra, melle saturávit nos.'
+      - psalms:
+          - 83
+        antiphon: 'Ex altári tuo, * Dómine, Christum súmimus: in quem cor et caro nostra exsúltant.'
+      - psalms:
+          - 84
+        antiphon: 'Benignitátem * fecit Dóminus, et terra nostra dedit fructum suum.'
+      - psalms:
+          - 86
+        antiphon: 'Memor * Christus Dóminus sciéntium eum, fruménto et vino stabilívit eos.'
+      - psalms:
+          - 98
+        antiphon: 'Dóminus * in Sion magnus: Móyses et Aaron in sacerdótibus ejus.'
+    versicle:
+      v: 'Cibávit illos ex ádipe fruménti, allelúja.'
+      r: 'Et de petra, melle saturávit eos, allelúja.'
+  nocturn3:
+    antiphon: 'Caro mea * vere est cibus, et sanguis meus vere est potus. Qui mandúcat carnem meam, et bibit sánguinem meum, habet vitam ætérnam, dicit Dóminus.'
+    canticles:
+      - refs:
+          - book: prov
+            chapter: 9
+            verses: 1-6
+          - book: prov
+            chapter: 9
+            verses: 10-12
+      - refs:
+          - book: jer
+            chapter: 31
+            verses: 10-18
+      - refs:
+          - book: sap
+            chapter: 16
+            verses: 20-21
+          - book: sap
+            chapter: 16
+            verses: '26'
+          - book: sap
+            chapter: 16
+            verses: '29'
+          - book: sap
+            chapter: 17
+            verses: '1'
+    versicle:
+      v: 'Edúcas panem de terra, allelúja.'
+      r: 'Et vinum lætíficet cor hóminis, allelúja.'
