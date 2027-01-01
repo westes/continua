@@ -114,13 +114,8 @@ export interface FlexaMarked {
 /**
  * Applies the flexa boundary (see `computeFlexaBoundary`) to a psalm's
  * verses, per language, based on the antiphon actually being displayed for
- * it — and, so the same boundary reads consistently at both ends of it, also
- * appends the mark to the end of the displayed antiphon text itself (the
- * reference engine only ever marks the psalm side — `antetpsalm` in its
- * `specials/psalmi.pl` pushes the antiphon's own display line before ever
- * computing the psalm-side boundary — but showing the mark at the close of
- * the antiphon too, not just where it resumes in the psalm, is this
- * project's own deliberate addition, by direct instruction).
+ * it. Only the psalm is marked, never the antiphon, as the reference
+ * engine does.
  *
  * A no-op whenever there's no antiphon (only the first psalm in a set
  * carries one — see each hour's `resolvePart`) or no verses to mark.
@@ -132,7 +127,6 @@ export function applyFlexaMark(verses: ResolvedVerse[], antiphon: ResolvedText |
 
   let firstText = first.text;
   let secondText = second?.text;
-  let antiphonText = antiphon.text;
 
   for (const lang of Object.keys(antiphon.text)) {
     const rawAntText = antiphon.text[lang];
@@ -146,8 +140,6 @@ export function applyFlexaMark(verses: ResolvedVerse[], antiphon: ResolvedText |
     const boundary = computeFlexaBoundary(verseText, antText);
     if (boundary === null) continue;
 
-    antiphonText = { ...antiphonText, [lang]: `${rawAntText} ‡` };
-
     if (boundary === 'full') {
       const nextText = second?.text[lang];
       if (nextText) secondText = { ...secondText, [lang]: `‡ ${nextText}` };
@@ -156,13 +148,12 @@ export function applyFlexaMark(verses: ResolvedVerse[], antiphon: ResolvedText |
     firstText = { ...firstText, [lang]: `${verseText.slice(0, boundary)}‡ ${verseText.slice(boundary)}` };
   }
 
-  if (firstText === first.text && secondText === second?.text && antiphonText === antiphon.text) {
+  if (firstText === first.text && secondText === second?.text) {
     return { verses, antiphon };
   }
 
   const updated = [...verses];
   updated[0] = { ...first, text: firstText };
   if (second && secondText) updated[1] = { ...second, text: secondText };
-  const updatedAntiphon = antiphonText === antiphon.text ? antiphon : { ...antiphon, text: antiphonText };
-  return { verses: updated, antiphon: updatedAntiphon };
+  return { verses: updated, antiphon };
 }

@@ -64,11 +64,11 @@ describe('applyFlexaMark', () => {
     expect(result.verses[0]!.text.en).toBe('The king rejoices ‡ in thy strength, O Lord; * and in thy salvation he shall rejoice exceedingly.');
   });
 
-  it('also appends the mark to the end of the displayed antiphon text, in both languages', () => {
+  it('leaves the displayed antiphon text unmarked, in both languages', () => {
     const verses = [verse(2, 'Dómine, in virtúte tua lætábitur rex: * et super salutáre tuum exsultábit veheménter.', 'The king rejoices in thy strength, O Lord; * and in thy salvation he shall rejoice exceedingly.')];
     const result = applyFlexaMark(verses, antiphon('Ant. Dómine', 'Ant. The king rejoices'));
-    expect(result.antiphon?.text.la).toBe('Ant. Dómine ‡');
-    expect(result.antiphon?.text.en).toBe('Ant. The king rejoices ‡');
+    expect(result.antiphon?.text.la).toBe('Ant. Dómine');
+    expect(result.antiphon?.text.en).toBe('Ant. The king rejoices');
   });
 
   it('is a no-op when no antiphon is given', () => {
@@ -95,6 +95,6 @@ describe('applyFlexaMark', () => {
     expect(result.verses[0]!.text.la).toBe('Dixit Dóminus Dómino meo:');
     expect(result.verses[1]!.text.la).toBe('‡ Sede a dextris meis.');
     expect(result.verses[1]!.text.en).toBe('‡ Sit thou at my right hand.');
-    expect(result.antiphon?.text.la).toBe('Ant. Dixit Dóminus Dómino meo: ‡');
+    expect(result.antiphon?.text.la).toBe('Ant. Dixit Dóminus Dómino meo:');
   });
 });
