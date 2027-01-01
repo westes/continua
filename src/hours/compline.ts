@@ -8,7 +8,7 @@ import { getHymnDoxologyOverrideId } from './hymn-doxology';
 import { getOpeningVersicleId } from './opening-versicle';
 import { getMarianAntiphonId, getMarianAntiphonLabel } from './marian-antiphon';
 import { isDoubleOrHigher } from './antiphon';
-import { resolveCommon, resolveDayRubrics, getDayCollect, substituteDoxology, splitNamedAntiphon, openingAntiphon, resolveResponsory } from './resolve-common';
+import { resolveCommon, resolveDayRubrics, getDayCollect, substituteDoxology, splitNamedAntiphon, openingAntiphon, resolveResponsory, resolveOfficeWinner } from './resolve-common';
 import complineDefinitionData from '../data/hours/compline.yml';
 import complineDeadData from '../data/hours/compline-dead.yml';
 
@@ -83,7 +83,7 @@ function resolvePart(part: HourPart, day: LiturgicalDay): ResolvedPart[] {
       ];
     case 'nunc-dimittis': {
       const antiphonText = resolveCommon('nunc-dimittis-antiphon');
-      const opening = openingAntiphon(antiphonText, day.winner);
+      const opening = openingAntiphon(antiphonText, day.winner.kind === 'temporal' ? resolveOfficeWinner(day) : day.winner);
       const { full } = splitNamedAntiphon(antiphonText);
       return [
         { kind: 'canticle', canticleId: 'nunc-dimittis', text: resolveCommon('nunc-dimittis'), antiphon: opening },

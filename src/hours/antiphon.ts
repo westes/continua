@@ -1,5 +1,6 @@
 import type { DayWinner } from '../calendar/types';
 import { isAtLeast } from '../calendar/commemorations';
+import { temporalDayRank } from '../calendar/temporal-feasts';
 import type { ResolvedVerse, ResolvedText } from './types';
 
 export interface SplitAntiphon {
@@ -39,7 +40,10 @@ export function splitAntiphon(text: string): SplitAntiphon {
  * `TemporalCategory` question, not a `FeastClass` one.
  */
 export function isDoubleOrHigher(winner: DayWinner): boolean {
-  return winner.kind === 'sanctoral' && isAtLeast(winner.rank, 'duplex');
+  if (winner.celebratedRank) return isAtLeast(winner.celebratedRank, 'duplex');
+  if (winner.kind === 'sanctoral') return isAtLeast(winner.rank, 'duplex');
+  const rank = temporalDayRank(winner.id);
+  return rank !== undefined && isAtLeast(rank, 'duplex');
 }
 
 /**

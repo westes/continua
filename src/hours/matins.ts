@@ -104,7 +104,7 @@ import { getSaintRecord } from '../calendar/feasts';
 import { adventStart, easterOffsetOf, isInTriduum } from '../calendar/temporal';
 import { addDays } from '../calendar/date-math';
 import { lookupPart, lookupPartTiered } from './resolve-part';
-import { getTemporalFeastRecord } from '../calendar/temporal-feasts';
+import { getTemporalFeastRecord, temporalDayRank } from '../calendar/temporal-feasts';
 import { getBiblePlanReadings } from '../propers/bible-plan';
 import { getNocturnReadings, type NocturnReading } from '../propers/nocturn-readings';
 import { octaveReadingParts } from './octave-parts';
@@ -1352,9 +1352,10 @@ export function resolveOrdo(date: string, votive = false): ResolvedOrdo {
   // psalmody where there is one (the matins-psalmody section of data/<lang>/propers/,
   // or its `officeFrom`'s); every other temporal feast stays as it was.
   // Only on the feast itself, not on the later days of its octave, which
-  // borrow it as the office winner. Pentecost's runs Sunday to Tuesday: from
-  // Ember Wednesday the reference engine goes back to the ferial form.
-  const isFeastDay = winner.id === day.winner.id && (winner.id !== 'pentecost-sunday' || ['sunday', 'monday', 'tuesday'].includes(day.weekday));
+  // borrow it as the office winner, nor on a day sharing its id that ranks
+  // lower (Thursday in Pentecost week).
+  const dayRank = temporalDayRank(winner.id, day.weekday);
+  const isFeastDay = winner.id === day.winner.id && dayRank !== undefined && isAtLeast(dayRank, 'duplex-majus');
   const temporalMatinsSource =
     winner.kind === 'temporal' && isFeastDay
       ? (getMatinsSaintOverride(winner.id) ??

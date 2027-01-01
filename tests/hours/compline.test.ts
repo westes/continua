@@ -56,7 +56,8 @@ describe('resolveOrdo("compline", ...)', () => {
   });
 
   it('resolves the Nunc Dimittis as a canticle with an opening antiphon, plus a full antiphon reprise', () => {
-    const ordo = resolveOrdo('compline', MONDAY);
+    // A plain feria: MONDAY falls in the Sacred Heart octave, which doubles.
+    const ordo = resolveOrdo('compline', '2027-03-15');
     const canticle = ordo.parts.find((p) => p.kind === 'canticle');
     expect(canticle && canticle.kind === 'canticle' ? canticle.canticleId : undefined).toBe('nunc-dimittis');
     expect(canticle && canticle.kind === 'canticle' ? canticle.text.text.en : undefined).toContain(

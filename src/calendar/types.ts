@@ -218,7 +218,10 @@ export interface OctaveConfig {
 }
 
 export type DayWinner =
-  | { kind: 'temporal'; id: string }
+  // `celebratedRank`: set by hours/resolve-common.ts's resolveOfficeWinner when
+  // the day celebrated ranks differently from the feast whose office it takes
+  // (an octave day). It decides whether antiphons are doubled.
+  | { kind: 'temporal'; id: string; celebratedRank?: FeastClass }
   | ({
       kind: 'sanctoral';
       // Set by calendar/vespers.ts's resolveEveningDay when this feast's
@@ -231,6 +234,7 @@ export type DayWinner =
       // `decideOccurrence` `transfer` signal) — the ISO date it transferred
       // *from*. Absent for a feast winning on its own native date.
       transferredFrom?: string;
+      celebratedRank?: FeastClass;
     } & SanctoralIdentity);
 
 /**

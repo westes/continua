@@ -7,7 +7,7 @@ import type { ProperText } from '../propers';
 import { getCommonProper, getTemporalProper } from '../propers';
 import { getSaintRecord } from '../calendar/feasts';
 import { resolveActiveOctave, activeOctavesFor, octaveGoverningPrivilegedDay, isAtLeast, isSundayOrFeast, monthWeekId } from '../calendar';
-import { getTemporalFeastRecord } from '../calendar/temporal-feasts';
+import { getTemporalFeastRecord, temporalDayRank } from '../calendar/temporal-feasts';
 import { ensureSingleAlleluia } from './paschal-alleluia';
 import { resolveTemporalId } from '../calendar/temporal-id';
 import { sortCommemorations } from '../calendar/commemoration-order';
@@ -314,6 +314,11 @@ export const ALWAYS_OVERRIDE_TEMPORAL_IDS = new Set([
  * same choice for the display label, for the same reason.
  */
 export function resolveOfficeWinner(day: LiturgicalDay): DayWinner {
+  // One id can cover days of different rank (Pentecost week).
+  const weekdayRank = day.winner.kind === 'temporal' ? getTemporalFeastRecord(day.winner.id)?.weekdayRanks?.[day.weekday] : undefined;
+  if (weekdayRank) {
+    return { ...day.winner, celebratedRank: weekdayRank };
+  }
   // Christmastide's catch-all id is the one exception: the closing day of
   // St. John's / the Holy Innocents' octave (Jan 3/4) takes the office.
   const christmastideOctaveDay =
@@ -333,7 +338,7 @@ export function resolveOfficeWinner(day: LiturgicalDay): DayWinner {
   if (activeOctave) {
     const saint = getSaintRecord(activeOctave.id);
     if (saint) {
-      return { kind: 'sanctoral', id: saint.id, name: saint.name, rank: saint.rank };
+      return { kind: 'sanctoral', id: saint.id, name: saint.name, rank: saint.rank, celebratedRank: activeOctave.wins };
     }
     // A temporal-feast-only octave (Ascension's own — no saint record to
     // synthesize from, unlike Assumption's/St. Lawrence's) still needs its
@@ -343,7 +348,7 @@ export function resolveOfficeWinner(day: LiturgicalDay): DayWinner {
     // silently rendering the generic Paschaltide text throughout the whole
     // Ascension octave, not just a missing-content gap on the day itself.
     if (ALWAYS_OVERRIDE_TEMPORAL_IDS.has(activeOctave.id) && getTemporalFeastRecord(activeOctave.id)) {
-      return { kind: 'temporal', id: activeOctave.id };
+      return { kind: 'temporal', id: activeOctave.id, celebratedRank: activeOctave.wins };
     }
   }
   return day.winner;
@@ -1286,7 +1291,7 @@ export function resolveSuffrages(
   const isChristTheKing = day.winner.kind === 'temporal' && day.winner.id === 'christ-the-king';
   // Any other named temporal feast with its own record rank of Duplex or
   // higher (Epiphany, Ascension, Pentecost, ...) drops them the same way.
-  const temporalRank = day.winner.kind === 'temporal' ? getTemporalFeastRecord(day.winner.id)?.rank : undefined;
+  const temporalRank = day.winner.kind === 'temporal' ? temporalDayRank(day.winner.id, day.weekday) : undefined;
   const isHighTemporal = temporalRank !== undefined && isAtLeast(temporalRank, 'duplex');
   // Confirmed live against Monastic Tridentinum 1617 directly (this
   // isn't a Tridentine-1906-only quirk -- the same exclusions hold
