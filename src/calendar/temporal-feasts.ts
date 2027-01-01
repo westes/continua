@@ -5,6 +5,7 @@
 // don't need a record at all (they're just collect-text lookups via
 // propers/index.ts's getTemporalProper); this only exists for the ones
 // that do.
+import type { Weekday } from './types';
 import type { FeastClass, OctaveConfig } from './types';
 import { withRankOverride } from './rank-overrides';
 import { dateForAnchor } from './anchors';
@@ -60,6 +61,12 @@ export interface TemporalFeastRecord {
    * calendar/movable-feasts.ts). */
   suppressDisplacedCommemoration?: boolean;
   rank?: FeastClass;
+  /** The rank the day is celebrated at, where it has one but takes no part in
+   * the rank contest `rank` decides (the days of Easter week). */
+  celebratedRank?: FeastClass;
+  /** Weekdays sharing this record's id that rank differently from the feast
+   * itself (Thursday in Pentecost week). */
+  weekdayRanks?: Partial<Record<Weekday, FeastClass>>;
   anchor?: MovableAnchor;
   /** Where this feast's octave begins, for a feast with an `octave` but no
    * `anchor` (Pentecost is already found by the ordinary Sunday lookup;
@@ -110,6 +117,16 @@ for (const mod of Object.values(temporalFeastModules)) {
 export function getTemporalFeastRecord(id: string): TemporalFeastRecord | undefined {
   const feast = temporalFeastsById.get(id);
   return feast && withRankOverride(feast);
+}
+
+/** Easter Sunday is found by the Sunday lookup and has no record. */
+const UNRECORDED_RANKS: Record<string, FeastClass> = { 'easter-sunday': 'duplex-1-classis' };
+
+/** The rank a temporal day is celebrated at. Its heading, antiphon doubling,
+ * suffrages and Matins all read it from here. */
+export function temporalDayRank(id: string, weekday?: Weekday): FeastClass | undefined {
+  const feast = getTemporalFeastRecord(id);
+  return (weekday && feast?.weekdayRanks?.[weekday]) ?? feast?.celebratedRank ?? feast?.rank ?? UNRECORDED_RANKS[id];
 }
 
 /** Every temporal feast record carrying its own `anchor` -- the table

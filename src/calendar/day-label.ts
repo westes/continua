@@ -26,7 +26,7 @@ import type { Commemoration, FeastClass, LiturgicalDay, TemporalCategory, Weekda
 import { easterSunday } from './easter';
 import { adventStart, firstSundayStrictlyAfter, sundayOnOrBefore } from './temporal';
 import { addDays, daysBetween, toIsoDate } from './date-math';
-import { getTemporalFeastRecord, movableTemporalFeasts } from './temporal-feasts';
+import { getTemporalFeastRecord, movableTemporalFeasts, temporalDayRank } from './temporal-feasts';
 import { activeOctavesFor, octaveGoverningPrivilegedDay, resolveActiveOctave, type ActiveOctave } from './octaves';
 import { resolveTemporalId } from './temporal-id';
 import { compareCommemorations } from './commemoration-order';
@@ -863,8 +863,9 @@ export function getDayLabelItems(day: LiturgicalDay): Bi[] {
   const namedFeast = getTemporalFeastRecord(day.winner.id);
   if (namedFeast) {
     const name = biName(namedFeast.name, namedFeast.nameLa);
-    const primary = namedFeast.rank
-      ? bi(`${name.en} (${formatRank(namedFeast.rank).en})`, `${name.la} (${formatRank(namedFeast.rank).la})`)
+    const rank = temporalDayRank(day.winner.id, day.weekday);
+    const primary = rank
+      ? bi(`${name.en} (${formatRank(rank).en})`, `${name.la} (${formatRank(rank).la})`)
       : name;
     const commemorations = collectCommemorations(day);
     return withTransferNote(day, [primary, ...commemorations]);
