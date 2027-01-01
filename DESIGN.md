@@ -21,6 +21,17 @@ Handled more generously than any one historical rite. When multiple saints fall 
 day, each gets its own commemoration and reading, rather than a single "office winner" taking
 all and the rest being dropped. Every active octave gets its own reading, for the same reason.
 
+## Antiphon doubling
+
+If the thing being celebrated ranks Double or higher, its antiphons are doubled: said whole
+before the psalm or canticle as well as after. Below that, only the opening words (up to the
+`*`) are said before. It does not matter how the day came to be celebrated: a saint, a
+temporal feast, a transferred feast or a day within an octave all follow the rank the day's
+heading shows. This holds at every hour. The Office of the Dead also doubles.
+
+The `‡` mark, where the antiphon's words leave off in the psalm verse, goes in the psalm
+only, never on the antiphon.
+
 ## The Office of the Dead on any day
 
 It can be said on any date in place of the day's office, never alongside it on one page.
