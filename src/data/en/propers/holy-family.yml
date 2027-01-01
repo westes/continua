@@ -231,11 +231,6 @@ matins-psalmody:
       - psalms:
           - 23
         antiphon: "And the Child grew, * and waxed strong in spirit, filled with wisdom, and the grace of God was upon him."
-    versicle:
-      v: "He was rich, yet for our sakes he became poor."
-      r: "That we through his poverty might be rich."
-  nocturn2:
-    groups:
       - psalms:
           - 44
         antiphon: "When Joseph arose, * he took the young Child and his Mother by night, and departed into Egypt."
@@ -246,9 +241,9 @@ matins-psalmody:
           - 86
         antiphon: "And he came * and dwelt in a city called Nazareth, that it might be fulfilled which was spoken by the Prophets: He shall be called a Nazarene."
     versicle:
-      v: "The Lord shall teach us of his ways."
-      r: "And we will walk in his paths."
-  nocturn3:
+      v: "He was rich, yet for our sakes he became poor."
+      r: "That we through his poverty might be rich."
+  nocturn2:
     groups:
       - psalms:
           - 95
@@ -259,6 +254,39 @@ matins-psalmody:
       - psalms:
           - 97
         antiphon: "But when they found him not, * they turned back again to Jerusalem, seeking him."
+      - psalms:
+          - 2
+        antiphon: 'The shepherds came with haste, * and found Mary and Joseph, and the Babe lying in a manger.'
+      - psalms:
+          - 14
+        antiphon: 'When Joseph heard that Archelaus did reign in Judea in the room of his father Herod, * he was afraid to go thither.'
+      - psalms:
+          - 20
+        antiphon: 'Joseph, being warned of God in a dream, * turned aside into the parts of Galilee; and he came and dwelt in a city called Nazareth, that it might be fulfilled which was spoken by the Prophets He shall be called a Nazarene.'
+    versicle:
+      v: "The Lord shall teach us of his ways."
+      r: "And we will walk in his paths."
+  nocturn3:
+    antiphon: 'Philip findeth Nathanael, * and saith to him: We have found him of whom Moses in the law, and the prophets did write, Jesus the son of Joseph of Nazareth.'
+    canticles:
+      - refs:
+          - book: sir
+            chapter: 14
+            verses: '22'
+          - book: sir
+            chapter: 15
+            verses: 3-4
+          - book: sir
+            chapter: 15
+            verses: '6'
+      - refs:
+          - book: jer
+            chapter: 17
+            verses: 7-8
+      - refs:
+          - book: sir
+            chapter: 31
+            verses: 8-11
     versicle:
       v: "I am poor and needy, and in agony from my youth up."
       r: "Thy terrors have I suffered with a troubled mind."

@@ -193,11 +193,6 @@ matins-psalmody:
       - psalms:
           - 3
         antiphon: 'Ália Scriptúra dicit: Vidébunt in quem transfixérunt.'
-    versicle:
-      v: Quem tu percussísti, persecúti sunt.
-      r: Et super dolórem vúlnerum meórum addidérunt.
-  nocturn2:
-    groups:
       - psalms:
           - 4
         antiphon: Aspicient ad me, quem confixérunt; et plangent eum planctu quasi super unigenitum.
@@ -208,9 +203,9 @@ matins-psalmody:
           - 8
         antiphon: His plagatus sum in domo eórum qui diligebant me.
     versicle:
-      v: Ipse vulnerátus est propter iniquitátes nostras.
-      r: Attrítus est propter scélera nostra.
-  nocturn3:
+      v: Quem tu percussísti, persecúti sunt.
+      r: Et super dolórem vúlnerum meórum addidérunt.
+  nocturn2:
     groups:
       - psalms:
           - 95
@@ -221,9 +216,37 @@ matins-psalmody:
       - psalms:
           - 97
         antiphon: Infer dígitum tuum huc, et vide manus meas, et affer manum tuam, et mitte in latus meum.
+      - psalms:
+          - 22
+        antiphon: 'Pilátus, * volens pópulo satisfácere, trádidit illis Jesum flagéllis cæsum.'
+      - psalms:
+          - 73
+        antiphon: 'Exívit ergo Jesus * portans corónam spíneam et purpúreum vestiméntum. Et dixit eis: Ecce homo.'
+      - psalms:
+          - 87
+        antiphon: 'Et bájulans sibi crucem, * exívit in eum, qui dícitur Calváriæ, locum, ubi crucifixérunt eum.'
+    versicle:
+      v: Ipse vulnerátus est propter iniquitátes nostras.
+      r: Attrítus est propter scélera nostra.
+  nocturn3:
+    antiphon: 'Mihi autem absit gloriári, nisi in cruce Dómini nostri Jesu Christi: per quem mihi mundus crucifíxus est, et ego mundo.'
+    canticles:
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 1-6
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 7-12
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 13-19
     versicle:
       v: Disciplína pacis nostræ super eum.
       r: Et livóre ejus sanáti sumus.
+
 
 # Sourced from web/www/horas/Latin/Sancti/aliquibus locis/Quad1-5-LanceaDNJC.txt (Duplex majus, Friday of the first week of Lent). Lauds psalmody: Sunday psalms (92, 99, 62, canticle, Laudate) under this feast's own five antiphons. English is this project's own translation, marked draft.
 lauds-psalmody:

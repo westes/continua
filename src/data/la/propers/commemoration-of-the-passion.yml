@@ -233,11 +233,6 @@ matins-psalmody:
       - psalms:
           - 26
         antiphon: Insurrexérunt in me * testes iníqui, et mentíta est iníquitas sibi.
-    versicle:
-      v: Oblátus est quia ipse vóluit.
-      r: Et livóre ejus sanáti sumus.
-  nocturn2:
-    groups:
       - psalms:
           - 40
         antiphon: 'Inimíci mei dixérunt mala mihi: Quando moriétur, et períbit nomen ejus?'
@@ -248,9 +243,9 @@ matins-psalmody:
           - 55
         antiphon: Conculcavérunt me inimíci mei tota die; advérsum me omnes cogitatiónes eórum in malum.
     versicle:
-      v: Próprio Fílio suo non pepércit Deus.
-      r: Sed pro nobis ómnibus trádidit illum.
-  nocturn3:
+      v: Oblátus est quia ipse vóluit.
+      r: Et livóre ejus sanáti sumus.
+  nocturn2:
     groups:
       - psalms:
           - 56
@@ -261,9 +256,37 @@ matins-psalmody:
       - psalms:
           - 87
         antiphon: Factus sum * sicut homo sine adjutório, inter mórtuos liber.
+      - psalms:
+          - 15
+        antiphon: 'Judas, qui eum trádidit, * pœniténtia ductus rétulit trigínta argénteos, dicens: Peccávi tradens sánguinem justum.'
+      - psalms:
+          - 22
+        antiphon: 'Pilátus, * volens pópulo satisfácere, trádidit illis Jesum flagéllis cæsum.'
+      - psalms:
+          - 73
+        antiphon: 'Exívit ergo Jesus * portans corónam spíneam et purpúreum vestiméntum. Et dixit eis: Ecce homo.'
+    versicle:
+      v: Próprio Fílio suo non pepércit Deus.
+      r: Sed pro nobis ómnibus trádidit illum.
+  nocturn3:
+    antiphon: 'Mihi autem absit gloriári, nisi in cruce Dómini nostri Jesu Christi: per quem mihi mundus crucifíxus est, et ego mundo.'
+    canticles:
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 1-6
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 7-12
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 13-19
     versicle:
       v: Factus est obédiens usque ad mortem.
       r: Mortem autem crucis.
+
 
 # Sourced from web/www/horas/Latin/Sancti/aliquibus locis/Quadp2-2-PassionisDNJC.txt (Duplex majus, Tuesday after Sexagesima; its own Oratio and Lectio4-9, the rest "ex Commune/Votiva/V6", the votive office of the Passion). Lauds psalmody: Sunday psalms (92, 99, 62, canticle, Laudate) under this feast's own five antiphons. English is this project's own translation, marked draft.
 lauds-psalmody:

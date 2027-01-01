@@ -211,11 +211,6 @@ matins-psalmody:
       - psalms:
           - 10
         antiphon: 'Dóminus in templo sancto suo: Dóminus in cœlo sedes ejus.'
-    versicle:
-      v: Rédime me Dómine et miserére mei.
-      r: In ecclésiis benedícam te Dómine.
-  nocturn2:
-    groups:
       - psalms:
           - 19
         antiphon: Suscépimus Deus misericórdiam tuam in médio templi tui.
@@ -226,9 +221,9 @@ matins-psalmody:
           - 45
         antiphon: Ímmola Deo sacrifícium laudis, et redde Altíssimo vota tua.
     versicle:
-      v: Meménto nostri Dómine in beneplácito pópuli tui.
-      r: Vísita nos in salutári tuo.
-  nocturn3:
+      v: Rédime me Dómine et miserére mei.
+      r: In ecclésiis benedícam te Dómine.
+  nocturn2:
     groups:
       - psalms:
           - 60
@@ -239,9 +234,37 @@ matins-psalmody:
       - psalms:
           - 83
         antiphon: Protéctor noster áspice Deus, et réspice in fáciem Christi tui.
+      - psalms:
+          - 2
+        antiphon: 'Postquam consummáti sunt * dies octo, ut circumciderétur Puer, vocátum est nomen ejus Jesus.'
+      - psalms:
+          - 87
+        antiphon: 'Et bájulans sibi crucem, * exívit in eum, qui dícitur Calváriæ, locum, ubi crucifixérunt eum.'
+      - psalms:
+          - 93
+        antiphon: 'Ut vidérunt eum jam mórtuum, * non fregérunt ejus crura, sed unus mílitum láncea latus ejus apéruit, et contínuo exívit sanguis et aqua.'
+    versicle:
+      v: Meménto nostri Dómine in beneplácito pópuli tui.
+      r: Vísita nos in salutári tuo.
+  nocturn3:
+    antiphon: 'Mihi autem absit gloriári, nisi in cruce Dómini nostri Jesu Christi: per quem mihi mundus crucifíxus est, et ego mundo.'
+    canticles:
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 1-6
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 7-12
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 13-19
     versicle:
       v: Notam fecísti in Géntibus virtútem tuam.
       r: Redemísti in bráchio tuo pópulum tuum.
+
 
 # Sourced from web/www/horas/Latin/Sancti/aliquibus locis/10-23-Redemptor.txt ("Ss. Redemptoris", Duplex majus, nine lessons; no Common: every part is its own or named by an `@` include, read from the file it names). Lauds psalmody: the Common's own psalms (92, 99, 62, canticle, Laudate) under this feast's own five antiphons. English is this project's own translation, marked draft.
 lauds-psalmody:

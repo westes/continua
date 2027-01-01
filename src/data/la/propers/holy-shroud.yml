@@ -215,11 +215,6 @@ matins-psalmody:
       - psalms:
           - 14
         antiphon: Divisérunt sibi vestiménta mea, et super vestem meam misérunt sortem.
-    versicle:
-      v: Tuam sindonem veneramur Dómine.
-      r: Tuam recólimus passiónem.
-  nocturn2:
-    groups:
       - psalms:
           - 23
         antiphon: Quasi abscónditus vultus ejus, et despectus; unde nec reputavimus eum.
@@ -230,9 +225,9 @@ matins-psalmody:
           - 29
         antiphon: Trádidit in mortem ánimam suam, et ipse peccáta multórum tulit.
     versicle:
-      v: Adoramus te Christe, et benedícimus tibi.
-      r: Quia per crucem tuam redemísti mundum.
-  nocturn3:
+      v: Tuam sindonem veneramur Dómine.
+      r: Tuam recólimus passiónem.
+  nocturn2:
     groups:
       - psalms:
           - 52
@@ -243,9 +238,37 @@ matins-psalmody:
       - psalms:
           - 87
         antiphon: Factus sum sicut homo sine adiutorio, inter mórtuos liber.
+      - psalms:
+          - 22
+        antiphon: 'Pilátus, * volens pópulo satisfácere, trádidit illis Jesum flagéllis cæsum.'
+      - psalms:
+          - 73
+        antiphon: 'Exívit ergo Jesus * portans corónam spíneam et purpúreum vestiméntum. Et dixit eis: Ecce homo.'
+      - psalms:
+          - 93
+        antiphon: 'Ut vidérunt eum jam mórtuum, * non fregérunt ejus crura, sed unus mílitum láncea latus ejus apéruit, et contínuo exívit sanguis et aqua.'
+    versicle:
+      v: Adoramus te Christe, et benedícimus tibi.
+      r: Quia per crucem tuam redemísti mundum.
+  nocturn3:
+    antiphon: 'Mihi autem absit gloriári, nisi in cruce Dómini nostri Jesu Christi: per quem mihi mundus crucifíxus est, et ego mundo.'
+    canticles:
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 1-6
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 7-12
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 13-19
     versicle:
       v: Omnis terra adóret te, et psallat tibi.
       r: Psalmum dicat nómini tuo Dómine.
+
 
 # Sourced from web/www/horas/Latin/Sancti/aliquibus locis/Quad2-5-SindonDNJC.txt (Duplex majus, Friday of the second week of Lent). Lauds psalmody: Sunday psalms (92, 99, 62, canticle, Laudate) under this feast's own five antiphons. English is this project's own translation, marked draft.
 lauds-psalmody:

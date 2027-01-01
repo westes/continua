@@ -146,11 +146,6 @@ matins-psalmody:
       - psalms:
           - 23
         antiphon: I will go * to the mountain of myrrh, and to the hill of frankincense.
-    versicle:
-      v: Under thy protection we all take refuge.
-      r: O holy Mother of God.
-  nocturn2:
-    groups:
       - psalms:
           - 44
         antiphon: She found grace * and mercy before the king above all women.
@@ -161,9 +156,9 @@ matins-psalmody:
           - 86
         antiphon: Do thou call upon the Lord, * and speak to the King for us, and deliver us from death.
     versicle:
-      v: Despise not our petitions.
-      r: In our necessities.
-  nocturn3:
+      v: Under thy protection we all take refuge.
+      r: O holy Mother of God.
+  nocturn2:
     groups:
       - psalms:
           - 95
@@ -174,6 +169,36 @@ matins-psalmody:
       - psalms:
           - 97
         antiphon: 'Rule thou over us, * thou and thy Son: for thou hast delivered us from the hand of our enemies.'
+      - psalms:
+          - 47
+        antiphon: Your lips, * my spouse, are as a dropping honeycomb, honey and milk are under your tongue; and the smell of your garments, as the smell of frankincense.
+      - psalms:
+          - 84
+        antiphon: 'The fountain of gardens: * the well of living waters, which run with a strong stream from Libanus.'
+      - psalms:
+          - 98
+        antiphon: I went down * into the garden of nuts, to see the fruits of the valleys, and to look if the vineyard had flourished, and the pomegranates budded.
+    versicle:
+      v: Despise not our petitions.
+      r: In our necessities.
+  nocturn3:
+    antiphon: 'Thou art a garden enclosed, * O Mother of God, a garden enclosed, a fountain sealed: arise, make haste, my love, and come.'
+    canticles:
+      - refs:
+          - book: sir
+            chapter: 39
+            verses: 17-21
+      - refs:
+          - book: isa
+            chapter: 61
+            verses: 10-11
+          - book: isa
+            chapter: 62
+            verses: 1-3
+      - refs:
+          - book: isa
+            chapter: 62
+            verses: 4-7
     versicle:
       v: From all dangers deliver us ever.
       r: O glorious and blessed Virgin.

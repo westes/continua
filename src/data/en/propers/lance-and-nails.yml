@@ -167,11 +167,6 @@ matins-psalmody:
       - psalms:
           - 3
         antiphon: 'Another scripture saith: They shall look on him whom they pierced.'
-    versicle:
-      v: Whom thou hast smitten, they have persecuted.
-      r: And they have added to the grief of my wounds.
-  nocturn2:
-    groups:
       - psalms:
           - 4
         antiphon: They shall look upon me whom they have pierced; and they shall mourn for him as one mourneth for an only son.
@@ -182,9 +177,9 @@ matins-psalmody:
           - 8
         antiphon: With these I was wounded in the house of them that loved me.
     versicle:
-      v: He was wounded for our iniquities.
-      r: He was bruised for our sins.
-  nocturn3:
+      v: Whom thou hast smitten, they have persecuted.
+      r: And they have added to the grief of my wounds.
+  nocturn2:
     groups:
       - psalms:
           - 95
@@ -195,9 +190,37 @@ matins-psalmody:
       - psalms:
           - 97
         antiphon: Put in thy finger hither, and see my hands; and bring hither thy hand, and put it into my side.
+      - psalms:
+          - 22
+        antiphon: 'Pilate, * willing to content the people, delivered Jesus, when he had scourged Him, to be crucified.'
+      - psalms:
+          - 73
+        antiphon: 'Then came Jesus forth, * wearing the crown of thorns, and the purple robe. And Pilate saith unto them: Behold the Man.'
+      - psalms:
+          - 87
+        antiphon: 'And He, bearing His Cross, * went forth into a place called the place of a Skull, where they crucified Him.'
+    versicle:
+      v: He was wounded for our iniquities.
+      r: He was bruised for our sins.
+  nocturn3:
+    antiphon: But God forbid that I should glory, save in the cross of our Lord Jesus Christ; by whom the world is crucified to me, and I to the world.
+    canticles:
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 1-6
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 7-12
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 13-19
     versicle:
       v: The chastisement of our peace was upon him.
       r: And by his bruises we are healed.
+
 
 lauds-psalmody:
   groups:

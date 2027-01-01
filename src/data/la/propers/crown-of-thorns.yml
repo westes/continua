@@ -202,11 +202,6 @@ matins-psalmody:
       - psalms:
           - 4
         antiphon: In tribulatióne dilatásti mihi.
-    versicle:
-      v: Glória et honóre coronásti eum Dómine.
-      r: Et constituísti eum super ópera mánuum tuárum.
-  nocturn2:
-    groups:
       - psalms:
           - 5
         antiphon: Dómine, ut scuto bonæ voluntátis tuæ coronásti eum.
@@ -217,9 +212,9 @@ matins-psalmody:
           - 10
         antiphon: 'Peccatóres intendérunt arcum: paravérunt sagíttas suas in pháretra, ut sagíttent justum.'
     versicle:
-      v: Posuísti Dómine super caput ejus.
-      r: Corónam de lápide pretióso.
-  nocturn3:
+      v: Glória et honóre coronásti eum Dómine.
+      r: Et constituísti eum super ópera mánuum tuárum.
+  nocturn2:
     groups:
       - psalms:
           - 14
@@ -230,9 +225,37 @@ matins-psalmody:
       - psalms:
           - 22
         antiphon: Advérsus eos, qui tríbulant me, impinguásti in óleo caput meum.
+      - psalms:
+          - 29
+        antiphon: 'Videns autem * quia nihil profíceret, accépta aqua, lavit manus coram pópulo dicens: Innocens ego sum a sánguine Justi hujus.'
+      - psalms:
+          - 63
+        antiphon: 'Et respóndens * univérsus pópulus dixit: Sanguis ejus super nos et super fílios nostros.'
+      - psalms:
+          - 73
+        antiphon: 'Exívit ergo Jesus * portans corónam spíneam et purpúreum vestiméntum. Et dixit eis: Ecce homo.'
+    versicle:
+      v: Posuísti Dómine super caput ejus.
+      r: Corónam de lápide pretióso.
+  nocturn3:
+    antiphon: 'Mihi autem absit gloriári, nisi in cruce Dómini nostri Jesu Christi: per quem mihi mundus crucifíxus est, et ego mundo.'
+    canticles:
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 1-6
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 7-12
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 13-19
     versicle:
       v: Coróna áurea super caput ejus.
       r: Expréssa signo sanctitátis.
+
 
 # Sourced from web/www/horas/Latin/Sancti/aliquibus locis/Quadp3-5-SpinisDNJC.txt (Duplex majus, Friday after Ash Wednesday). Lauds psalmody: Sunday psalms (92, 99, 62, canticle, Laudate) under this feast's own five antiphons. English is this project's own translation, marked draft.
 lauds-psalmody:

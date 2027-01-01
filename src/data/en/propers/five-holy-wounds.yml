@@ -235,11 +235,6 @@ matins-psalmody:
       - psalms:
           - 23
         antiphon: I have trodden * the winepress alone, and of the Gentiles there is not a man with me.
-    versicle:
-      v: They have dug my hands and feet.
-      r: They have numbered all my bones.
-  nocturn2:
-    groups:
       - psalms:
           - 21
         antiphon: They have dug * my hands and feet; they have numbered all my bones.
@@ -250,9 +245,9 @@ matins-psalmody:
           - 75
         antiphon: Wound, * and bruise, and swelling sore, is not bound up, nor dressed with medicine, nor fomented with oil.
     versicle:
-      v: Surely he hath borne our infirmities.
-      r: And carried our sorrows.
-  nocturn3:
+      v: They have dug my hands and feet.
+      r: They have numbered all my bones.
+  nocturn2:
     groups:
       - psalms:
           - 95
@@ -263,9 +258,37 @@ matins-psalmody:
       - psalms:
           - 97
         antiphon: My speech is in bitterness, and the hand of my scourge is heavier than my groaning.
+      - psalms:
+          - 4
+        antiphon: 'And being in an agony He prayed more earnestly, * and His Sweat was as it were great drops of Blood falling down to the ground.'
+      - psalms:
+          - 87
+        antiphon: 'And He, bearing His Cross, * went forth into a place called the place of a Skull, where they crucified Him.'
+      - psalms:
+          - 93
+        antiphon: 'But when they came to Jesus, * and saw that He was dead already, they brake not His legs but one of the soldiers with a spear pierced His Side, and forthwith came thereout Blood and Water.'
+    versicle:
+      v: Surely he hath borne our infirmities.
+      r: And carried our sorrows.
+  nocturn3:
+    antiphon: But God forbid that I should glory, save in the cross of our Lord Jesus Christ; by whom the world is crucified to me, and I to the world.
+    canticles:
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 1-6
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 7-12
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 13-19
     versicle:
       v: He was wounded for our iniquities.
       r: He was bruised for our sins.
+
 
 lauds-psalmody:
   groups:

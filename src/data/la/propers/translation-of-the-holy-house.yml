@@ -169,11 +169,6 @@ matins-psalmody:
       - psalms:
           - 23
         antiphon: Quis ascendat in montem Dómini? aut quis stabit in loco sancto ejus? Ínnocens mánibus, et mundo corde.
-    versicle:
-      v: Hic domus Dei est, et porta cœli.
-      r: Et vocábitur aula Dei.
-  nocturn2:
-    groups:
       - psalms:
           - 44
         antiphon: Diffúsa est grátia in lábiis tuis, proptérea benedíxit te Deus in ætérnum, et in sǽculum sǽculi.
@@ -184,9 +179,9 @@ matins-psalmody:
           - 86
         antiphon: Homo natus est in ea, et ipse fundávit eam Altíssimus.
     versicle:
-      v: Dómine, diléxi decórem domus tuæ,
-      r: Et locum habitatiónis glóriæ tuæ.
-  nocturn3:
+      v: Hic domus Dei est, et porta cœli.
+      r: Et vocábitur aula Dei.
+  nocturn2:
     groups:
       - psalms:
           - 95
@@ -197,6 +192,36 @@ matins-psalmody:
       - psalms:
           - 97
         antiphon: Cantáte Dómino cánticum novum, quia mirabília fecit Dóminus, allelúia.
+      - psalms:
+          - 47
+        antiphon: 'Favus distíllans * lábia tua, Sponsa, mel et lac sub lingua tua: † et odor vestimentórum tuórum sicut odor thuris.'
+      - psalms:
+          - 84
+        antiphon: Fons hortórum, * púteus aquárum vivéntium, † quæ fluunt ímpetu de Líbano.
+      - psalms:
+          - 98
+        antiphon: Descéndi * in hortum nucum, ut vidérem poma convállium, † et inspícerem, si floruísset vinea, et germinássent mala púnica, allelúia.
+    versicle:
+      v: Dómine, diléxi decórem domus tuæ,
+      r: Et locum habitatiónis glóriæ tuæ.
+  nocturn3:
+    antiphon: 'Hortus conclúsus * es Dei Génitrix, hortus conclúsus, fons signátus: † surge própera, amíca mea, et veni.'
+    canticles:
+      - refs:
+          - book: sir
+            chapter: 39
+            verses: 17-21
+      - refs:
+          - book: isa
+            chapter: 61
+            verses: 10-11
+          - book: isa
+            chapter: 62
+            verses: 1-3
+      - refs:
+          - book: isa
+            chapter: 62
+            verses: 4-7
     versicle:
       v: Domum tuam, Dómine, decet sanctitúdo.
       r: In longitúdinem diérum.

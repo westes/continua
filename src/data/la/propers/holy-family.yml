@@ -232,11 +232,6 @@ matins-psalmody:
       - psalms:
           - 23
         antiphon: "Puer autem * crescébat, et confortabátur plenus sapiéntia, et grátia Dei erat in illo."
-    versicle:
-      v: "Propter nos egénus factus est cum esset dives."
-      r: "Ut illíus inópia nos dívites essémus."
-  nocturn2:
-    groups:
       - psalms:
           - 44
         antiphon: "Consúrgens Joseph * accépit púerum et matrem ejus nocte, et secéssit in Ægýptum."
@@ -247,9 +242,9 @@ matins-psalmody:
           - 86
         antiphon: "Et véniens * habitávit Názareth, ut adimplerétur quod dictum est per Prophétas: Quóniam Nazarǽus vocábitur."
     versicle:
-      v: "Dóminus vias suas docébit nos."
-      r: "Et ambulábimus in sémitis ejus."
-  nocturn3:
+      v: "Propter nos egénus factus est cum esset dives."
+      r: "Ut illíus inópia nos dívites essémus."
+  nocturn2:
     groups:
       - psalms:
           - 95
@@ -260,6 +255,39 @@ matins-psalmody:
       - psalms:
           - 97
         antiphon: "Non inveniéntes Jesum * regréssi sunt in Jerúsalem, requiréntes eum."
+      - psalms:
+          - 2
+        antiphon: 'Venérunt pastóres * festinántes; et invenérunt Maríam, et Joseph, et Infántem pósitum in præsépio.'
+      - psalms:
+          - 14
+        antiphon: 'Audiens Joseph, * quod Archeláus regnáret in Judǽa pro Heróde patre suo, tímuit illo ire.'
+      - psalms:
+          - 20
+        antiphon: 'Admónitus in somnis, * Joseph secéssit in partes Galilǽæ: et véniens habitávit in civitáte, quæ vocátur Názareth; ut adimplerétur quod dictum est per prophétas: Quóniam Nazarǽus vocábitur.'
+    versicle:
+      v: "Dóminus vias suas docébit nos."
+      r: "Et ambulábimus in sémitis ejus."
+  nocturn3:
+    antiphon: 'Invénit Philíppus * Nathánæl, et dicit ei: Quem scripsit Móyses in Lege, et Prophétæ, invénimus Jesum, fílium Joseph, a Názareth.'
+    canticles:
+      - refs:
+          - book: sir
+            chapter: 14
+            verses: '22'
+          - book: sir
+            chapter: 15
+            verses: 3-4
+          - book: sir
+            chapter: 15
+            verses: '6'
+      - refs:
+          - book: jer
+            chapter: 17
+            verses: 7-8
+      - refs:
+          - book: sir
+            chapter: 31
+            verses: 8-11
     versicle:
       v: "Pauper sum ego, et in labóribus a juventúte mea."
       r: "Exaltátus autem humiliátus sum, et conturbátus."

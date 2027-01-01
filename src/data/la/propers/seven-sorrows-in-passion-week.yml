@@ -187,11 +187,6 @@ matins-psalmody:
       - psalms:
           - 12
         antiphon: "Factum est cor meum * tamquam cera liquéscens in médio ventris mei."
-    versicle:
-      v: "Pósuit me desolátam."
-      r: "Tota die mæróre conféctam."
-  nocturn2:
-    groups:
       - psalms:
           - 40
         antiphon: "Inimíci mei * dixérunt mala mihi: Quando moriétur, et períbit nomen ejus?"
@@ -202,9 +197,9 @@ matins-psalmody:
           - 56
         antiphon: "Fílii hóminum, * dentes eórum arma et sagíttæ: et lingua eórum gládius acútus."
     versicle:
-      v: "Fácies mea intúmuit a fletu."
-      r: "Et pálpebræ meæ caligavérunt."
-  nocturn3:
+      v: "Pósuit me desolátam."
+      r: "Tota die mæróre conféctam."
+  nocturn2:
     groups:
       - psalms:
           - 63
@@ -215,9 +210,37 @@ matins-psalmody:
       - psalms:
           - 108
         antiphon: "Replévit me amaritúdine, * inebriávit me absýnthio."
+      - psalms:
+          - 22
+        antiphon: 'Pilátus, * volens pópulo satisfácere, trádidit illis Jesum flagéllis cæsum.'
+      - psalms:
+          - 73
+        antiphon: 'Exívit ergo Jesus * portans corónam spíneam et purpúreum vestiméntum. Et dixit eis: Ecce homo.'
+      - psalms:
+          - 93
+        antiphon: 'Ut vidérunt eum jam mórtuum, * non fregérunt ejus crura, sed unus mílitum láncea latus ejus apéruit, et contínuo exívit sanguis et aqua.'
+    versicle:
+      v: "Fácies mea intúmuit a fletu."
+      r: "Et pálpebræ meæ caligavérunt."
+  nocturn3:
+    antiphon: 'Mihi autem absit gloriári, nisi in cruce Dómini nostri Jesu Christi: per quem mihi mundus crucifíxus est, et ego mundo.'
+    canticles:
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 1-6
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 7-12
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 13-19
     versicle:
       v: "Deus vitam meam annuntiávi tibi."
       r: "Posuísti lácrimas meas in conspéctu tuo."
+
 
 lauds-psalmody:
   groups:

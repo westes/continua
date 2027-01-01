@@ -187,11 +187,6 @@ matins-psalmody:
       - psalms:
           - 12
         antiphon: "My heart is like melting wax in the midst of my bowels."
-    versicle:
-      v: "He hath made me desolate."
-      r: "And faint with sorrow all the day."
-  nocturn2:
-    groups:
       - psalms:
           - 40
         antiphon: "Mine enemies speak evil of me When shall he die, and his name perish."
@@ -202,9 +197,9 @@ matins-psalmody:
           - 56
         antiphon: "As for the sons of men, their teeth are spears and arrows, and their tongue a sharp sword."
     versicle:
-      v: "My face is swollen with weeping."
-      r: "And on mine eyelids is the shadow (of death."
-  nocturn3:
+      v: "He hath made me desolate."
+      r: "And faint with sorrow all the day."
+  nocturn2:
     groups:
       - psalms:
           - 63
@@ -215,9 +210,37 @@ matins-psalmody:
       - psalms:
           - 108
         antiphon: "He hath filled me with bitterness, he hath made me drunken with wormwood."
+      - psalms:
+          - 22
+        antiphon: 'Pilate, * willing to content the people, delivered Jesus, when he had scourged Him, to be crucified.'
+      - psalms:
+          - 73
+        antiphon: 'Then came Jesus forth, * wearing the crown of thorns, and the purple robe. And Pilate saith unto them: Behold the Man.'
+      - psalms:
+          - 93
+        antiphon: 'But when they came to Jesus, * and saw that He was dead already, they brake not His legs but one of the soldiers with a spear pierced His Side, and forthwith came thereout Blood and Water.'
+    versicle:
+      v: "My face is swollen with weeping."
+      r: "And on mine eyelids is the shadow (of death."
+  nocturn3:
+    antiphon: But God forbid that I should glory, save in the cross of our Lord Jesus Christ; by whom the world is crucified to me, and I to the world.
+    canticles:
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 1-6
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 7-12
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 13-19
     versicle:
       v: "O God, I have declared my life unto thee."
       r: "Thou hast put my tears in thy sight."
+
 
 lauds-psalmody:
   groups:

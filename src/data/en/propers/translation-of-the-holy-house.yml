@@ -155,11 +155,6 @@ matins-psalmody:
       - psalms:
           - 23
         antiphon: Who shall ascend into the mountain of the Lord? or who shall stand in his holy place? The innocent in hands and clean of heart.
-    versicle:
-      v: This is the house of God, and the gate of heaven.
-      r: And it shall be called the court of God.
-  nocturn2:
-    groups:
       - psalms:
           - 44
         antiphon: Grace is poured abroad in thy lips; therefore hath God blessed thee for ever, and for ever and ever.
@@ -170,9 +165,9 @@ matins-psalmody:
           - 86
         antiphon: A man is born in her, and the Most High himself hath founded her.
     versicle:
-      v: Lord, I have loved the beauty of thy house.
-      r: And the place where thy glory dwelleth.
-  nocturn3:
+      v: This is the house of God, and the gate of heaven.
+      r: And it shall be called the court of God.
+  nocturn2:
     groups:
       - psalms:
           - 95
@@ -183,6 +178,36 @@ matins-psalmody:
       - psalms:
           - 97
         antiphon: Sing ye to the Lord a new canticle, for the Lord hath done wonderful things, alleluia.
+      - psalms:
+          - 47
+        antiphon: Your lips, * my spouse, are as a dropping honeycomb, honey and milk are under your tongue; and the smell of your garments, as the smell of frankincense.
+      - psalms:
+          - 84
+        antiphon: 'The fountain of gardens: * the well of living waters, which run with a strong stream from Libanus.'
+      - psalms:
+          - 98
+        antiphon: I went down * into the garden of nuts, to see the fruits of the valleys, and to look if the vineyard had flourished, and the pomegranates budded.
+    versicle:
+      v: Lord, I have loved the beauty of thy house.
+      r: And the place where thy glory dwelleth.
+  nocturn3:
+    antiphon: 'Thou art a garden enclosed, * O Mother of God, a garden enclosed, a fountain sealed: arise, make haste, my love, and come.'
+    canticles:
+      - refs:
+          - book: sir
+            chapter: 39
+            verses: 17-21
+      - refs:
+          - book: isa
+            chapter: 61
+            verses: 10-11
+          - book: isa
+            chapter: 62
+            verses: 1-3
+      - refs:
+          - book: isa
+            chapter: 62
+            verses: 4-7
     versicle:
       v: Holiness becometh thy house, O Lord.
       r: For length of days.

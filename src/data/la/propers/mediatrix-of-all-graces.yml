@@ -165,11 +165,6 @@ matins-psalmody:
       - psalms:
           - 23
         antiphon: Vadam ad montem * myrrhæ, et ad collem thuris.
-    versicle:
-      v: Sub tuum præsídium omnes confúgimus.
-      r: Sancta Dei Génetrix.
-  nocturn2:
-    groups:
       - psalms:
           - 44
         antiphon: Hábuit grátiam * et misericórdiam coram Rege super omnes mulíeres.
@@ -180,9 +175,9 @@ matins-psalmody:
           - 86
         antiphon: Tu invoca Dóminum, * et lóquere Regi pro nobis, libera nos de morte.
     versicle:
-      v: Nostras deprecatiónes ne despícias.
-      r: In necessitátibus nostris.
-  nocturn3:
+      v: Sub tuum præsídium omnes confúgimus.
+      r: Sancta Dei Génetrix.
+  nocturn2:
     groups:
       - psalms:
           - 95
@@ -193,6 +188,36 @@ matins-psalmody:
       - psalms:
           - 97
         antiphon: 'Domináre nostri * tu, et Fílius tuus: quia liberásti nos de manu inimicórum nostrórum.'
+      - psalms:
+          - 47
+        antiphon: 'Favus distíllans * lábia tua, Sponsa, mel et lac sub lingua tua: † et odor vestimentórum tuórum sicut odor thuris.'
+      - psalms:
+          - 84
+        antiphon: Fons hortórum, * púteus aquárum vivéntium, † quæ fluunt ímpetu de Líbano.
+      - psalms:
+          - 98
+        antiphon: Descéndi * in hortum nucum, ut vidérem poma convállium, † et inspícerem, si floruísset vinea, et germinássent mala púnica, allelúia.
+    versicle:
+      v: Nostras deprecatiónes ne despícias.
+      r: In necessitátibus nostris.
+  nocturn3:
+    antiphon: 'Hortus conclúsus * es Dei Génitrix, hortus conclúsus, fons signátus: † surge própera, amíca mea, et veni.'
+    canticles:
+      - refs:
+          - book: sir
+            chapter: 39
+            verses: 17-21
+      - refs:
+          - book: isa
+            chapter: 61
+            verses: 10-11
+          - book: isa
+            chapter: 62
+            verses: 1-3
+      - refs:
+          - book: isa
+            chapter: 62
+            verses: 4-7
     versicle:
       v: A perículis cunctis líbera nos semper.
       r: Virgo gloriósa et benedícta.

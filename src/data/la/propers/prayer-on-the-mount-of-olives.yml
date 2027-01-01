@@ -207,11 +207,6 @@ matins-psalmody:
       - psalms:
           - 141
         antiphon: Ómnia quæcúmque petieritis in oratióne credéntes, accipietis.
-    versicle:
-      v: Tristis est ánima mea.
-      r: Usque ad mortem.
-  nocturn2:
-    groups:
       - psalms:
           - 42
         antiphon: Cum oratis, non éritis sicut hypocritæ, qui amant in synagogis et in angulis plateárum stantes oráre, ut videántur ab homínibus.
@@ -222,9 +217,9 @@ matins-psalmody:
           - 120
         antiphon: Factum est autem in illis diébus, exiit Jesus in montem oráre, et erat pernoctans in oratióne Dei.
     versicle:
-      v: Pater mi, si possíbile est.
-      r: Tránseat a me calix iste.
-  nocturn3:
+      v: Tristis est ánima mea.
+      r: Usque ad mortem.
+  nocturn2:
     groups:
       - psalms:
           - 3
@@ -235,9 +230,37 @@ matins-psalmody:
       - psalms:
           - 87
         antiphon: Adhǽsit paviménto ánima mea, vivífica me secúndum verbum tuum.
+      - psalms:
+          - 4
+        antiphon: 'Factus in agonía * prolíxius orábat, et factus est sudor ejus sicut guttæ sánguinis decurréntis in terram.'
+      - psalms:
+          - 15
+        antiphon: 'Judas, qui eum trádidit, * pœniténtia ductus rétulit trigínta argénteos, dicens: Peccávi tradens sánguinem justum.'
+      - psalms:
+          - 22
+        antiphon: 'Pilátus, * volens pópulo satisfácere, trádidit illis Jesum flagéllis cæsum.'
+    versicle:
+      v: Pater mi, si possíbile est.
+      r: Tránseat a me calix iste.
+  nocturn3:
+    antiphon: 'Mihi autem absit gloriári, nisi in cruce Dómini nostri Jesu Christi: per quem mihi mundus crucifíxus est, et ego mundo.'
+    canticles:
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 1-6
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 7-12
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 13-19
     versicle:
       v: Vigiláte et oráte.
       r: Ut non intrétis in tentatiónem.
+
 
 # Sourced from web/www/horas/Latin/Sancti/aliquibus locis/Quadp1-2-OratioDNJC.txt (Duplex majus, Tuesday after Septuagesima). Lauds psalmody: Sunday psalms (92, 99, 62, canticle, Laudate) under this feast's own five antiphons. English is this project's own translation, marked draft.
 lauds-psalmody:

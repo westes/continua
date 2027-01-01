@@ -177,11 +177,6 @@ matins-psalmody:
       - psalms:
           - 4
         antiphon: In tribulation thou hast enlarged me.
-    versicle:
-      v: Thou hast crowned him, O Lord, with glory and honour.
-      r: And hast set him over the works of thy hands.
-  nocturn2:
-    groups:
       - psalms:
           - 5
         antiphon: O Lord, thou hast crowned him as with a shield of thy good will.
@@ -192,9 +187,9 @@ matins-psalmody:
           - 10
         antiphon: The sinners have bent their bow, they have prepared their arrows in the quiver, to shoot the just.
     versicle:
-      v: Thou hast set, O Lord, upon his head.
-      r: A crown of precious stone.
-  nocturn3:
+      v: Thou hast crowned him, O Lord, with glory and honour.
+      r: And hast set him over the works of thy hands.
+  nocturn2:
     groups:
       - psalms:
           - 14
@@ -205,9 +200,37 @@ matins-psalmody:
       - psalms:
           - 22
         antiphon: Against them that trouble me, thou hast made my head fat with oil.
+      - psalms:
+          - 29
+        antiphon: 'When Pilate saw that he could prevail nothing, * he took water, and washed his hands before the multitude, saying: I am innocent of the Blood of this just Person.'
+      - psalms:
+          - 63
+        antiphon: 'Then answered all the people and said: * His Blood be on us, and on our children.'
+      - psalms:
+          - 73
+        antiphon: 'Then came Jesus forth, * wearing the crown of thorns, and the purple robe. And Pilate saith unto them: Behold the Man.'
+    versicle:
+      v: Thou hast set, O Lord, upon his head.
+      r: A crown of precious stone.
+  nocturn3:
+    antiphon: But God forbid that I should glory, save in the cross of our Lord Jesus Christ; by whom the world is crucified to me, and I to the world.
+    canticles:
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 1-6
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 7-12
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 13-19
     versicle:
       v: A crown of gold upon his head.
       r: Expressed with the sign of holiness.
+
 
 lauds-psalmody:
   groups:

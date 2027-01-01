@@ -183,11 +183,6 @@ matins-psalmody:
       - psalms:
           - 141
         antiphon: All things whatsoever you shall ask in prayer, believing, you shall receive.
-    versicle:
-      v: My soul is sorrowful.
-      r: Even unto death.
-  nocturn2:
-    groups:
       - psalms:
           - 42
         antiphon: When you pray, you shall not be as the hypocrites, that love to stand and pray in the synagogues and corners of the streets, that they may be seen by men.
@@ -198,9 +193,9 @@ matins-psalmody:
           - 120
         antiphon: And it came to pass in those days, that he went out into a mountain to pray, and he passed the whole night in the prayer of God.
     versicle:
-      v: My Father, if it be possible.
-      r: Let this chalice pass from me.
-  nocturn3:
+      v: My soul is sorrowful.
+      r: Even unto death.
+  nocturn2:
     groups:
       - psalms:
           - 3
@@ -211,9 +206,37 @@ matins-psalmody:
       - psalms:
           - 87
         antiphon: 'My soul hath cleaved to the pavement: quicken thou me according to thy word.'
+      - psalms:
+          - 4
+        antiphon: 'And being in an agony He prayed more earnestly, * and His Sweat was as it were great drops of Blood falling down to the ground.'
+      - psalms:
+          - 15
+        antiphon: 'Judas, which had betrayed Him, * repented himself, and brought again the thirty pieces of silver, saying: I have sinned, in that I have betrayed the innocent Blood.'
+      - psalms:
+          - 22
+        antiphon: 'Pilate, * willing to content the people, delivered Jesus, when he had scourged Him, to be crucified.'
+    versicle:
+      v: My Father, if it be possible.
+      r: Let this chalice pass from me.
+  nocturn3:
+    antiphon: But God forbid that I should glory, save in the cross of our Lord Jesus Christ; by whom the world is crucified to me, and I to the world.
+    canticles:
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 1-6
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 7-12
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 13-19
     versicle:
       v: Watch and pray.
       r: That ye enter not into temptation.
+
 
 lauds-psalmody:
   groups:
