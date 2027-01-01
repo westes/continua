@@ -105,3 +105,16 @@ for the concrete versioning/release mechanics.
 When extending Continua, treat the reference engine's raw files as a content/structure
 *source*, not a target to replicate — deviating from "the historical/reference-engine way" on
 purpose is expected and correct here, not a bug.
+
+## Matins psalmody is monastic twelve
+
+A feast with its own Matins psalmody says six psalms, six psalms and three
+canticles. Only the Office of the Dead and the Triduum say nine. Where the
+reference has no monastic form, Continua compiles one: the feast's own nine
+(six and three), three more psalms with their antiphons from the closest
+monastic office, and that office's canticles. `tests/data/matins-twelve.test.ts`
+holds the count.
+
+The Sunday within the Corpus Christi or Sacred Heart octave says the feast's
+Matins psalms and antiphons (`sundayInOctaveMatins`), and is otherwise said
+as a Sunday.
