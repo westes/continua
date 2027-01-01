@@ -541,6 +541,7 @@ octave-readings/~-octave-day-8-document:
 # ([Ant Matutinum], [Nocturn n Versum]), psalms 8/18/23, 44/45/86,
 # 95/96/97 as that source assigns them. Added 2026-12-09.
 
+# Matins psalmody: engine render, Monastic Divino 1930.
 matins-psalmody:
   nocturn1:
     groups:
@@ -553,11 +554,6 @@ matins-psalmody:
       - psalms:
           - 23
         antiphon: 'In Conceptióne sua * accépit María benedictiónem a Dómino, et misericórdiam a Deo salutári suo.'
-    versicle:
-      v: 'Deus omnípotens præcínxit me virtúte.'
-      r: 'Et pósuit immaculátam viam meam.'
-  nocturn2:
-    groups:
       - psalms:
           - 44
         antiphon: 'Diffúsa est * grátia in Conceptióne ejus, et speciósa appáruit inter fílias hóminum.'
@@ -565,13 +561,19 @@ matins-psalmody:
           - 45
         antiphon: 'Adjúvit eam * Deus mane dilúculo; sanctificávit tabernáculum suum Altíssimus.'
       - psalms:
+          - 47
+        antiphon: 'Fundátur * exsultatióne univérsæ terræ mons Sion, cívitas regis magni.'
+    versicle:
+      v: 'Deus omnípotens præcínxit me virtúte.'
+      r: 'Et pósuit immaculátam viam meam.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 84
+        antiphon: 'Misericórdia * et véritas obviavérunt sibi in Conceptióne Maríæ: justítia et pax osculátæ sunt.'
+      - psalms:
           - 86
         antiphon: 'Gloriósa * dicta sunt de te, cívitas Dei: fundávit te Dóminus in móntibus sanctis.'
-    versicle:
-      v: 'In hoc cognóvi quóniam voluísti me.'
-      r: 'Quóniam non gaudébit inimícus meus super me.'
-  nocturn3:
-    groups:
       - psalms:
           - 95
         antiphon: 'Sanctimónia et magnificéntia * in Conceptióne ejus: annuntiáte in ómnibus pópulis glóriam ejus.'
@@ -580,7 +582,31 @@ matins-psalmody:
         antiphon: 'Lætámini, omnes, * in Dómino: et confitémini memóriæ sanctitátis ejus.'
       - psalms:
           - 97
-        antiphon: 'Notum fecit * Dóminus opus suum: in conspéctu géntium revelávit glóriam Genetrícis suæ.'
+        antiphon: 'Notum fecit * Dóminus opus suum: in conspéctu géntium revelávit glóriam Genitrícis suæ.'
+      - psalms:
+          - 98
+        antiphon: 'Exaltáte * Dóminum Deum nostrum, et adoráte tabernáculum ejus, quóniam sanctus est.'
+    versicle:
+      v: 'In hoc cognóvi quóniam voluísti me.'
+      r: 'Quóniam non gaudébit inimícus meus super me.'
+  nocturn3:
+    antiphon: 'Benedícite * Dómino in ópere suo; quia índuit Maríam vestiméntis salútis: et induménto justítiæ circúmdedit eam.'
+    canticles:
+      - refs:
+          - book: sir
+            chapter: 39
+            verses: 17-21
+      - refs:
+          - book: isa
+            chapter: 61
+            verses: 10-11
+          - book: isa
+            chapter: 62
+            verses: 1-3
+      - refs:
+          - book: isa
+            chapter: 62
+            verses: 4-7
     versicle:
       v: 'Exaltábo te, Dómine, quóniam suscepísti me.'
       r: 'Nec delectásti inimícos meos super me.'

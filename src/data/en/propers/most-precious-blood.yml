@@ -281,49 +281,72 @@ nocturn-readings:
         That Blood was his own, and thereby he redeemed us. Yea, it was to this end that he took Flesh and Blood, namely that he might shed his Blood in order to redeem us. If thou wilt accept it, the Blood of thy Lord was given for thee. If thou wilt not accept it, it was not given for thee. For perchance thou sayest: My God had Blood, with which he redeemed me, but now since he hath suffered, he hath given it all; what hath remained to him, that he may also give any of it for me? This is a great thing, because he gave once, and he gave for all. The Blood of Christ is salvation to him that doth accept it, punishment to him that doth not accept it. Why therefore dost thou hesitate to be set free from the second death, thou who dost not wish to die? By this thou art set free, if thou art willing to take up thy Cross, and follow the Lord; for he took up his Cross and sought his servant.
       status: verified
 
+# Matins psalmody: engine render, Monastic Divino 1930.
 matins-psalmody:
   nocturn1:
     groups:
       - psalms:
           - 2
-        antiphon: And when eight days were accomplished * for the circumcising of the child, His Name was called Jesus.
+        antiphon: 'And when eight days were accomplished for the circumcising of the child, * His Name was called Jesus.'
       - psalms:
-          - 3
-        antiphon: And being in an agony * He prayed more earnestly, and His Sweat was as it were great drops of Blood falling down to the ground.
+          - 4
+        antiphon: 'And being in an agony He prayed more earnestly, * and His Sweat was as it were great drops of Blood falling down to the ground.'
       - psalms:
           - 15
         antiphon: 'Judas, which had betrayed Him, * repented himself, and brought again the thirty pieces of silver, saying: I have sinned, in that I have betrayed the innocent Blood.'
-    versicle:
-      v: Lord, Thou hast redeemed us.
-      r: By thy Blood.
-  nocturn2:
-    groups:
-      - psalms:
-          - 22
-        antiphon: Pilate, * willing to content the people, delivered Jesus, when he had scourged Him, to be crucified.
-      - psalms:
-          - 29
-        antiphon: 'When Pilate saw * that he could prevail nothing, he took water, and washed his hands before the multitude, saying: I am innocent of the Blood of this just Person.'
-      - psalms:
-          - 63
-        antiphon: 'Then answered * all the people and said: His Blood be on us, and on our children.'
-    versicle:
-      v: The blood of Jesus Christ, the Son of God.
-      r: Cleanseth us from all sin.
-  nocturn3:
-    groups:
       - psalms:
           - 73
         antiphon: 'Then came Jesus forth, * wearing the crown of thorns, and the purple robe. And Pilate saith unto them: Behold the Man.'
       - psalms:
           - 87
-        antiphon: And He, bearing His Cross, * went forth into a place called the place of a Skull, where they crucified Him.
+        antiphon: 'And He, bearing His Cross, * went forth into a place called the place of a Skull, where they crucified Him.'
       - psalms:
           - 93
-        antiphon: But when they came to Jesus, and saw that He was dead already, * they brake not His legs but one of the soldiers with a spear pierced His Side, and forthwith came thereout Blood and Water.
+        antiphon: 'But when they came to Jesus, * and saw that He was dead already, they brake not His legs but one of the soldiers with a spear pierced His Side, and forthwith came thereout Blood and Water.'
     versicle:
-      v: Christ loved us.
-      r: And washed us from our sins in His Own Blood.
+      v: 'Lord, Thou hast redeemed us.'
+      r: 'By thy Blood.'
+  nocturn2:
+    groups:
+      - psalms:
+          - 22
+        antiphon: 'Pilate, * willing to content the people, delivered Jesus, when he had scourged Him, to be crucified.'
+      - psalms:
+          - 29
+        antiphon: 'When Pilate saw that he could prevail nothing, * he took water, and washed his hands before the multitude, saying: I am innocent of the Blood of this just Person.'
+      - psalms:
+          - 63
+        antiphon: 'Then answered all the people and said: * His Blood be on us, and on our children.'
+      - psalms:
+          - 115
+        antiphon: 'The Blood of Jesus Christ, * the Son of God, cleanseth us.'
+      - psalms:
+          - 119
+        antiphon: 'You are bought with a price; * be not made the bondslaves of men.'
+      - psalms:
+          - 140
+        antiphon: 'One of the soldiers with a spear opened his side, * and immediately there came out blood and water.'
+    versicle:
+      v: 'The blood of Jesus Christ, the Son of God.'
+      r: 'Cleanseth us from all sin.'
+  nocturn3:
+    antiphon: 'I have trodden the winepress alone, * and of the Gentiles there is not a man with me.'
+    canticles:
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 1-6
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 7-12
+      - refs:
+          - book: hab
+            chapter: 3
+            verses: 1-6
+    versicle:
+      v: 'Christ loved us.'
+      r: 'And washed us from our sins in His Own Blood.'
 
 vespers-psalmody:
   groups:
