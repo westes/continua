@@ -1356,8 +1356,14 @@ export function resolveOrdo(date: string, votive = false): ResolvedOrdo {
   // lower (Thursday in Pentecost week).
   const dayRank = temporalDayRank(winner.id, day.weekday);
   const isFeastDay = winner.id === day.winner.id && dayRank !== undefined && isAtLeast(dayRank, 'duplex-majus');
-  const temporalMatinsSource =
-    winner.kind === 'temporal' && isFeastDay
+  // A Sunday within one of these octaves says the feast's psalmody.
+  const sundayOctaveId =
+    day.weekday === 'sunday' && winner.kind === 'temporal'
+      ? activeOctavesFor(day.date).find((o) => getTemporalFeastRecord(o.id)?.sundayInOctaveMatins)?.id
+      : undefined;
+  const temporalMatinsSource = sundayOctaveId
+    ? getMatinsSaintOverride(sundayOctaveId)
+    : winner.kind === 'temporal' && isFeastDay
       ? (getMatinsSaintOverride(winner.id) ??
           (getTemporalFeastRecord(winner.id)?.firstVespers ? getMatinsPsalmodyOverride(sharedOfficeId(winner.id)) : undefined))
       : undefined;

@@ -68,6 +68,9 @@ export interface TemporalFeastRecord {
    * itself (Thursday in Pentecost week). */
   weekdayRanks?: Partial<Record<Weekday, FeastClass>>;
   anchor?: MovableAnchor;
+  /** The Sunday within this feast's octave keeps its own office but takes the
+   * feast's Matins psalmody. */
+  sundayInOctaveMatins?: true;
   /** Where this feast's octave begins, for a feast with an `octave` but no
    * `anchor` (Pentecost is already found by the ordinary Sunday lookup;
    * Christmas is a plain fixed date) -- giving either an `anchor` would
